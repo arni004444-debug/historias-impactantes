@@ -8,8 +8,13 @@ Cuentas: Instagram `histo_riasimpactantes`, TikTok `@Arni0044_` (nombre: histo_r
 YouTube `histo_riasaltas`. Publicación a través del conector **Windsor.ai for Social Media**.
 
 ## 0. Preparar el entorno
-1. Clona este repositorio y ejecuta `bash engine/setup.sh` (instala la voz Kokoro, OpenCV, etc.).
-2. Lee `state.json`.
+1. Clona este repositorio y ejecuta `bash engine/setup.sh` (8–10 min la primera vez: profundidad, voz clonada, etc.).
+2. **Voz del canal = la voz del dueño, clonada.** Su muestra está en SU Google Drive (privada, NUNCA la subas al repo):
+   archivo `voz_referencia.ogg`, id `1-yW4H95SyVYF7wLHcV0Hd_rZ7P5MPj8A` (carpeta "Historias Impactantes").
+   Descárgala con el conector de Google Drive (`download_file_content`), guárdala como `/home/claude/voice/voz.ogg` y crea la referencia:
+   `ffmpeg -y -i /home/claude/voice/voz.ogg -ss 2 -t 14 -ac 1 -ar 24000 /home/claude/voice/ref.wav`
+   Estilo de voz elegido por el dueño: **B (dramática)** → exaggeration 0.75, cfg 0.35 (ya es el valor por defecto).
+3. Lee `state.json`.
 
 ## 1. Decidir qué toca
 `state.json` guarda la historia en curso, la última parte publicada, los IDs de cada publicación
@@ -34,23 +39,31 @@ y los IDs de los comentarios A/B de Instagram.
   el paso Diátlov — Urales 1959, el faro de las islas Flannan — 1900).
 - Alterna: caso real histórico ↔ situación cotidiana moderna. No repitas historias ya hechas (mira `stories/`).
 
-## 2. Escribir el guion (`stories/<id>/pN/story.json`)
-- Segunda persona ("Eres…", "Abres la puerta…"), frases cortas, gancho en los primeros 3 segundos.
-- 9–12 escenas, ~200–230 palabras de narración (≈ 85–100 s de vídeo).
-- Voces (Kokoro, español): narrador `em_alex`; otro hombre `em_santa`; mujer (la madre, etc.) `ef_dora`.
-  Los diálogos de personajes van en `lines` con su voz.
-- La última escena es `"image": "END"`: "¿Qué haces? La A: … O la B: … Sígueme para ver la parte N+1."
-  (en el final: cierra la historia y "Sígueme para la próxima historia").
-- Mensajes de móvil: usa el campo `phone` (ver `engine/render.py`), queda como en el vídeo de referencia.
-- Formato completo de campos en la cabecera de `engine/render.py`.
+## 2. Escribir el guion (`stories/<id>/pN/story.json`, formato v3 por "beats")
+Copia la estructura de `stories/el-faro/p1/story.json` (es la referencia de calidad). Reglas:
+- **Gancho brutal en la primera frase** (ej. "Tres hombres desaparecieron de esta isla en una sola noche.").
+- Segunda persona, frases cortas. **Un beat = una frase o media frase = un plano** de 1,5–4 s (25–32 beats,
+  ~200–230 palabras, 75–95 s). Nunca un plano de más de 5 s: si una frase es larga, pártela.
+- Cada beat: `img`, `crop` (encuadre dentro de la imagen), `move` (dolly_in, dolly_out, push_focus, truck_left,
+  truck_right, crane_up, crane_down, orbit_left, orbit_right): alterna movimientos, no repitas dos seguidos.
+- Efectos sincronizados con palabras (`fx` con `word`): `circle` (rodear en rojo un detalle clave), `title`
+  (lugar · año al principio), `lightning`, `flash`, `redflash`, `shake`, `phone` (notificación/chat de móvil con
+  `underline_word` para subrayar en rojo). Sonido (`sfx`): `impact` en revelaciones, `thump`, `heartbeat`, `riser`.
+  Comprueba siempre con `--stills` que los círculos caen encima del objeto.
+- `particles` (snow/rain/none; en interiores pon "none" en el beat), `fog`, `flicker` (luces cálidas que parpadean).
+- Voces: todo lo narra la voz clonada del dueño. Para un personaje que grita/habla, `voice: male2` (más intenso).
+  Si una frase sale con una palabra rara (la narración imprime la transcripción de cada frase), cambia `seed` en ese beat
+  o reescribe la frase y vuelve a ejecutar narrate.py (solo regenera las frases que cambian).
+- Final: beats con `"end": true` → "Alguien está arriba. ¿Qué haces?" / "La A: …" (`cards: "A"`) /
+  "O la B: …" (`cards: "AB"`) / "Sígueme para ver la parte N+1." En el final de la historia `"final": true`.
 
 ## 3. Ilustraciones (estilo OBLIGATORIO)
 Genera con Figma `generate_image`, **modelo `gemini-3.1-flash-image`**, width 1152 × height 2048, en el
 archivo Figma `aJ4oNwFqoO9xMG9szKrLCB` (crea sesión con `create_session` primero). Empieza SIEMPRE el prompt con:
 
-> Simple stylized 3D render like an indie game cutscene made in Blender: smooth untextured matte materials,
-> simplified low-detail models with clean bevelled shapes, characters with simple smooth faces and minimal
-> features, soft cinematic lighting, moody atmosphere (not photorealistic, not a comic, no outlines).
+> Stylized digital illustration for an animated storytelling short: clean simplified shapes, cel shading with soft
+> gradients, simple smooth cartoon faces with minimal features, thin dark outlines, warm cinematic moody lighting,
+> rich but muted colours (not photorealistic, no text).
 
 y después la escena + paleta + "Vertical 9:16, no text."
 
@@ -64,14 +77,18 @@ y después la escena + paleta + "Vertical 9:16, no text."
 
 ## 4. Montaje
 ```
-python3 engine/narrate.py stories/<id>/pN/story.json stories/<id>/pN
+python3 engine/thumbnail.py stories/<id>/pN stories/<id>/pN/thumb      # primero: el vídeo abre con la portada
+python3 engine/narrate.py stories/<id>/pN/story.json stories/<id>/pN   # voz clonada (≈12–15 min por vídeo en CPU)
 python3 engine/render.py stories/<id>/pN stories/<id>/pN/ig.mp4 --vote "Dale like al comentario A o B"
 python3 engine/render.py stories/<id>/pN stories/<id>/pN/yt.mp4 --vote "Comenta A o B"
-python3 engine/thumbnail.py stories/<id>/pN stories/<id>/pN/thumb
 ```
 (en un final usa `--vote "Síguenos para la próxima historia"`).
-Antes de publicar, revisa 4–5 fotogramas (`--stills`) mirándolos: subtítulos legibles, tarjetas A/B bien.
-**Sin marca de agua de ningún tipo.**
+El render hace cámara 3D con profundidad (MiDaS), cámara en mano, grano, agua que se mueve (`water`), cielo (`sky`),
+relámpagos (`storm`), personajes que respiran (`breath`), cortes con whoosh, música y efectos. Algo cambia en cada fotograma.
+Revisa con `stories/el-faro/p1/story.json` como modelo de cómo marcar cada beat. Antes de publicar,
+revisa 6–8 fotogramas (`--stills`) mirándolos. **Sin marca de agua de ningún tipo.** El render aplica además un filtro de dibujo (`toon`) a cada plano.
+No hagas planos que amplíen una cara a toda la pantalla: las imágenes son pequeñas y salen borrosas; usa planos medios.
+No pongas efectos 'whoosh' en los cortes (suenan a 'shhh' al final de cada frase).
 
 ## 5. Publicar
 Haz commit y push del vídeo, la portada y la miniatura. URL pública:

@@ -3,33 +3,506 @@
  "title": "El faro",
  "subtitle": "ISLAS FLANNAN · 1900",
  "part": 1,
- "voice": "em_alex",
- "speed": 0.95,
  "particles": "snow",
- "ambience": "wind",
- "cover_image": "img/island.png",
- "option_a": {"label": "Subes a la torre solo, con el farol", "image": "img/island.png", "crop": [0.25, 0.12, 0.85, 0.5]},
- "option_b": {"label": "Vuelves al barco a buscar ayuda", "image": "img/flare.png", "crop": [0.0, 0.3, 1.0, 0.95]},
- "sfx": [
-  {"scene": 5, "word": "bengala", "type": "riser", "offset": -0.3},
-  {"scene": 10, "word": "golpe", "type": "thump", "offset": -0.15},
-  {"scene": 10, "word": "otro", "type": "thump", "offset": -0.1}
+ "ambience": [
+  "wind",
+  "waves"
  ],
- "scenes": [
-  {"image": "img/harbour.png", "text": "Escocia, diciembre de mil novecientos. Eres Joseph Moore, farero de relevo. Llevas once días en tierra, porque la tormenta no deja salir al barco hacia las islas Flannan."},
-  {"image": "img/keepers.png", "text": "Allí, en mitad del Atlántico, tres hombres cuidan del faro. James Ducat. Thomas Marshall. Y Donald MacArthur."},
-  {"image": "img/deck.png", "text": "Pero un barco que pasó cerca avisó de algo extraño: la luz del faro estaba apagada."},
-  {"image": "img/island.png", "text": "El veintiséis de diciembre, por fin, llegáis a la isla."},
-  {"image": "img/jetty.png", "text": "Normalmente, los fareros bajan al muelle a recibiros. Hoy no hay nadie. Ni bandera. Ni cajas preparadas."},
-  {"image": "img/flare.png", "lines": [
-    {"voice": "em_alex", "text": "El capitán hace sonar la sirena. Lanza una bengala. Silencio."},
-    {"voice": "em_santa", "text": "¡Moore! Sube y mira qué está pasando."}
-  ]},
-  {"image": "img/jetty.png", "crop": [0.35, 0.25, 0.95, 0.7], "text": "Subes solo los escalones del acantilado, con el viento empujándote hacia el mar."},
-  {"image": "img/island.png", "crop": [0.2, 0.1, 0.9, 0.55], "text": "La verja está cerrada. La puerta, también. Nadie responde."},
-  {"image": "img/kitchen.png", "text": "Dentro, el fuego lleva días apagado. El reloj se ha parado. Hay comida en los platos."},
-  {"image": "img/kitchen.png", "crop": [0.0, 0.5, 0.75, 1.0], "text": "Y una silla tirada en el suelo. Como si alguien se hubiera levantado de golpe… y hubiera salido corriendo."},
-  {"image": "img/island.png", "crop": [0.33, 0.12, 0.73, 0.42], "text": "Gritas sus nombres. Solo responde el viento. Entonces, desde lo alto de la torre, oyes un golpe seco. Y luego, otro."},
-  {"image": "END", "text": "Alguien está arriba. ¿Qué haces? La A: subes a la torre, solo, con el farol. O la B: vuelves al barco a buscar ayuda. Sígueme para ver la parte dos."}
- ]
+ "music": true,
+ "cover_image": "img/island.png",
+ "option_a": {
+  "label": "Subes a la torre solo, con el farol",
+  "image": "img/island.png",
+  "crop": [
+   0.25,
+   0.12,
+   0.85,
+   0.5
+  ]
+ },
+ "option_b": {
+  "label": "Vuelves al barco a buscar ayuda",
+  "image": "img/flare.png",
+  "crop": [
+   0.0,
+   0.3,
+   1.0,
+   0.95
+  ]
+ },
+ "beats": [
+  {
+   "text": "Tres hombres desaparecieron de esta isla en una sola noche.",
+   "img": "img/island.png",
+   "move": "dolly_in",
+   "strength": 1.3,
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "desaparecieron",
+     "offset": -0.1
+    }
+   ],
+   "water": true,
+   "sky": true,
+   "storm": true
+  },
+  {
+   "text": "Y tú eres el primero en llegar.",
+   "img": "img/island.png",
+   "crop": [
+    0.1,
+    0.55,
+    0.9,
+    1.0
+   ],
+   "move": "push_focus",
+   "water": true,
+   "sky": true
+  },
+  {
+   "text": "Escocia, diciembre de mil novecientos.",
+   "img": "img/harbour.png",
+   "move": "crane_down",
+   "fx": [
+    {
+     "type": "title",
+     "text": "ESCOCIA · 1900",
+     "word": "Escocia",
+     "dur": 2.4
+    }
+   ],
+   "water": true,
+   "sky": true,
+   "storm": true
+  },
+  {
+   "text": "Eres Joseph Moore, farero de relevo.",
+   "img": "img/harbour.png",
+   "crop": [
+    0.4,
+    0.45,
+    0.9,
+    0.95
+   ],
+   "move": "dolly_in",
+   "flicker": true,
+   "water": true,
+   "sky": true,
+   "storm": true
+  },
+  {
+   "text": "Llevas once días sin poder zarpar por culpa de la tormenta.",
+   "img": "img/harbour.png",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    0.55
+   ],
+   "move": "truck_left",
+   "fx": [
+    {
+     "type": "lightning",
+     "word": "tormenta"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "tormenta",
+     "offset": 0.1
+    }
+   ],
+   "water": true,
+   "sky": true,
+   "storm": true,
+   "seed": 781
+  },
+  {
+   "text": "Al otro lado del mar, en las islas Flannan, tres hombres cuidan del faro.",
+   "img": "img/keepers.png",
+   "move": "orbit_left",
+   "sky": true,
+   "breath": 0.012
+  },
+  {
+   "text": "James Ducat.",
+   "img": "img/keepers.png",
+   "crop": [
+    0.0,
+    0.25,
+    0.5,
+    0.85
+   ],
+   "move": "dolly_in",
+   "pause": 0.25,
+   "sky": true,
+   "breath": 0.012
+  },
+  {
+   "text": "Thomas Marshall.",
+   "img": "img/keepers.png",
+   "crop": [
+    0.27,
+    0.25,
+    0.73,
+    0.85
+   ],
+   "move": "dolly_in",
+   "pause": 0.25,
+   "sky": true,
+   "breath": 0.012
+  },
+  {
+   "text": "Y Donald MacArthur.",
+   "img": "img/keepers.png",
+   "crop": [
+    0.5,
+    0.25,
+    1.0,
+    0.85
+   ],
+   "move": "dolly_in",
+   "pause": 0.3,
+   "sky": true,
+   "breath": 0.012
+  },
+  {
+   "text": "Pero un barco que pasó cerca avisó de algo extraño:",
+   "img": "img/deck.png",
+   "move": "truck_right",
+   "fog": true,
+   "water": true,
+   "sky": true
+  },
+  {
+   "text": "la luz del faro… estaba apagada.",
+   "img": "img/deck.png",
+   "crop": [
+    0.3,
+    0.12,
+    1.0,
+    0.55
+   ],
+   "move": "dolly_in",
+   "fog": true,
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.42,
+     "r": 0.16,
+     "word": "apagada"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "apagada"
+    }
+   ],
+   "water": true,
+   "sky": true
+  },
+  {
+   "text": "El veintiséis de diciembre, por fin, llegáis a la isla.",
+   "img": "img/island.png",
+   "move": "crane_up",
+   "strength": 1.2,
+   "water": true,
+   "sky": true
+  },
+  {
+   "text": "Normalmente, los fareros bajan al muelle a recibiros.",
+   "img": "img/jetty.png",
+   "move": "orbit_left",
+   "water": true,
+   "sky": true
+  },
+  {
+   "text": "Hoy no hay nadie.",
+   "img": "img/jetty.png",
+   "crop": [
+    0.05,
+    0.35,
+    0.7,
+    0.85
+   ],
+   "move": "push_focus",
+   "pause": 0.35,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "nadie",
+     "offset": 0.2
+    }
+   ],
+   "water": true,
+   "sky": true
+  },
+  {
+   "text": "Ni bandera. Ni cajas preparadas.",
+   "img": "img/jetty.png",
+   "crop": [
+    0.1,
+    0.2,
+    0.65,
+    0.65
+   ],
+   "move": "dolly_in",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.41,
+     "y": 0.6,
+     "r": 0.11,
+     "word": "bandera"
+    }
+   ],
+   "water": true,
+   "sky": true
+  },
+  {
+   "text": "El capitán lanza una bengala al cielo.",
+   "img": "img/flare.png",
+   "move": "dolly_in",
+   "fx": [
+    {
+     "type": "redflash",
+     "word": "bengala"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "capitán",
+     "offset": -0.3
+    }
+   ],
+   "water": true,
+   "sky": true,
+   "breath": 0.012
+  },
+  {
+   "text": "¡Moore! ¡Sube y mira qué está pasando!",
+   "voice": "male2",
+   "img": "img/flare.png",
+   "crop": [
+    0.05,
+    0.2,
+    0.95,
+    0.85
+   ],
+   "move": "push_focus",
+   "water": true,
+   "sky": true,
+   "breath": 0.012
+  },
+  {
+   "text": "Subes solo los escalones del acantilado…",
+   "img": "img/jetty.png",
+   "crop": [
+    0.45,
+    0.18,
+    0.98,
+    0.68
+   ],
+   "move": "crane_up",
+   "strength": 1.3,
+   "water": true,
+   "sky": true
+  },
+  {
+   "text": "con el viento empujándote hacia el mar.",
+   "img": "img/jetty.png",
+   "crop": [
+    0.4,
+    0.0,
+    1.0,
+    0.45
+   ],
+   "move": "truck_left",
+   "fog": true,
+   "water": true,
+   "sky": true
+  },
+  {
+   "text": "La puerta está cerrada. Nadie responde.",
+   "img": "img/island.png",
+   "crop": [
+    0.28,
+    0.1,
+    0.78,
+    0.48
+   ],
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "cerrada"
+    },
+    {
+     "type": "thump",
+     "word": "cerrada",
+     "offset": 0.35
+    }
+   ],
+   "water": true,
+   "sky": true
+  },
+  {
+   "text": "Dentro, el fuego lleva días apagado.",
+   "img": "img/kitchen.png",
+   "crop": [
+    0.0,
+    0.1,
+    0.6,
+    0.6
+   ],
+   "move": "push_focus",
+   "particles": "none",
+   "seed": 797
+  },
+  {
+   "text": "El reloj se ha parado.",
+   "img": "img/kitchen.png",
+   "crop": [
+    0.3,
+    0.0,
+    1.0,
+    0.45
+   ],
+   "move": "dolly_in",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.69,
+     "y": 0.21,
+     "r": 0.16,
+     "word": "parado"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "parado"
+    }
+   ],
+   "particles": "none"
+  },
+  {
+   "text": "Hay comida en los platos…",
+   "img": "img/kitchen.png",
+   "crop": [
+    0.45,
+    0.35,
+    1.0,
+    0.75
+   ],
+   "move": "truck_right",
+   "particles": "none"
+  },
+  {
+   "text": "y una silla tirada en el suelo.",
+   "img": "img/kitchen.png",
+   "crop": [
+    0.0,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "move": "dolly_in",
+   "particles": "none",
+   "seed": 901
+  },
+  {
+   "text": "Como si alguien se hubiera levantado de golpe… y hubiera salido corriendo.",
+   "img": "img/kitchen.png",
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "corriendo"
+    }
+   ],
+   "particles": "none"
+  },
+  {
+   "text": "Gritas sus nombres. Solo responde el viento.",
+   "img": "img/island.png",
+   "move": "truck_left",
+   "fog": true,
+   "water": true,
+   "sky": true,
+   "storm": true
+  },
+  {
+   "text": "Entonces, desde lo alto de la torre…",
+   "img": "img/island.png",
+   "crop": [
+    0.22,
+    0.04,
+    0.78,
+    0.5
+   ],
+   "move": "dolly_in",
+   "strength": 1.4,
+   "pause": 0.3,
+   "water": true,
+   "sky": true
+  },
+  {
+   "text": "oyes un golpe. Y luego, otro.",
+   "hold": true,
+   "fx": [
+    {
+     "type": "shake",
+     "word": "golpe"
+    },
+    {
+     "type": "flash",
+     "word": "golpe"
+    },
+    {
+     "type": "shake",
+     "word": "otro"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "golpe"
+    },
+    {
+     "type": "impact",
+     "word": "otro"
+    }
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "Alguien está arriba. ¿Qué haces?",
+   "end": true,
+   "cards": ""
+  },
+  {
+   "text": "La A: subes a la torre, solo, con el farol.",
+   "end": true,
+   "cards": "A",
+   "hold": true
+  },
+  {
+   "text": "O la B: vuelves al barco a buscar ayuda.",
+   "end": true,
+   "cards": "AB",
+   "hold": true
+  },
+  {
+   "text": "Sígueme para ver la parte dos.",
+   "end": true,
+   "hold": true
+  }
+ ],
+ "toon": true
 }

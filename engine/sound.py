@@ -1,0 +1,191 @@
+"""Procedural sound design: dark music bed, whooshes on cuts, impacts, risers, heartbeat, notification ping."""
+import numpy as np
+
+SR = 48000
+rng = np.random.default_rng(3)
+
+
+def _env(n, a, r):
+    e = np.ones(n)
+    na, nr = int(a * SR), int(r * SR)
+    if na:
+        e[:na] = np.linspace(0, 1, na)
+    if nr:
+        e[-nr:] *= np.linspace(1, 0, nr)
+    return e
+
+
+def lowpass(x, alpha):
+    # one-pole lowpass, vectorised via cumulative trick is unstable -> simple loop in blocks with numpy
+    y = np.empty_like(x)
+    acc = 0.0
+    for i in range(0, len(x), 4096):
+        blk = x[i:i + 4096]
+        out = np.empty_like(blk)
+        for j, v in enumerate(blk):
+            acc += alpha * (v - acc)
+            out[j] = acc
+        y[i:i + 4096] = out
+    return y
+
+
+def noise(n):
+    return rng.normal(0, 1, n)
+
+
+def pink(n):
+    w = np.fft.rfft(noise(n))
+    f = np.arange(len(w)) + 1
+    w = w / np.sqrt(f)
+    x = np.fft.irfft(w, n)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def band(x, lo, hi):
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    X[(f < lo) | (f > hi)] = 0
+    return np.fft.irfft(X, len(x))
+
+
+def whoosh(d=0.7):
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    x = pink(n)
+    # sweep: amplitude bell + spectral tilt via mixing bands
+    bell = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2
+    hi = band(x, 1500, 7000)
+    lo = band(x, 150, 1500)
+    mix = lo * (1 - t / d) + hi * (t / d)
+    return 0.55 * mix / (np.abs(mix).max() + 1e-9) * bell
+
+
+def impact(d=2.2):
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    sub = np.sin(2 * np.pi * (55 * np.exp(-t * 1.5) + 30) * t) * np.exp(-t * 2.2)
+    crack = band(noise(n), 200, 4000) * np.exp(-t * 25)
+    tail = band(pink(n), 60, 900) * np.exp(-t * 1.8) * 0.5
+    x = sub + 0.4 * crack / (np.abs(crack).max() + 1e-9) + tail
+    return 0.9 * x / (np.abs(x).max() + 1e-9)
+
+
+def thump():
+    n = int(0.45 * SR)
+    t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * (90 - 50 * t) * t) * np.exp(-t * 11) + 0.25 * band(noise(n), 100, 1500) * np.exp(-t * 35)
+    return 0.95 * x / np.abs(x).max()
+
+
+def riser(d=2.5):
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    f = 120 + 900 * (t / d) ** 2
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(ph) + 0.5 * np.sin(2.01 * ph)
+    hiss = band(noise(n), 2000, 9000)
+    x = (0.5 * tone + 0.3 * hiss / (np.abs(hiss).max() + 1e-9)) * (t / d) ** 2.2
+    return 0.6 * x
+
+
+def heartbeat(beats=3, bpm=70):
+    per = 60 / bpm
+    n = int(per * beats * SR)
+    out = np.zeros(n)
+    b = thump() * 0.8
+    for i in range(beats):
+        for off in (0.0, 0.28):
+            s = int((i * per + off) * SR)
+            e = min(n, s + len(b))
+            out[s:e] += b[:e - s] * (1.0 if off == 0 else 0.7)
+    return out
+
+
+def ping():
+    n = int(0.5 * SR)
+    t = np.arange(n) / SR
+    x = (np.sin(2 * np.pi * 1318 * t) + 0.6 * np.sin(2 * np.pi * 1760 * t)) * np.exp(-t * 9)
+    x[int(0.12 * SR):] += (np.sin(2 * np.pi * 1760 * t[:n - int(0.12 * SR)]) * np.exp(-t[:n - int(0.12 * SR)] * 9)) * 0.7
+    return 0.35 * x
+
+
+def music_bed(dur, mood="dark"):
+    """Slow minor pad + sparse piano motif + low pulse."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    # chord progression Am - F - Dm - E (8 s each)
+    chords = [[110.0, 130.81, 164.81], [87.31, 110.0, 130.81], [73.42, 87.31, 110.0], [82.41, 103.83, 123.47]]
+    pad = np.zeros(n)
+    seg = 8.0
+    for i in range(int(dur / seg) + 1):
+        ch = chords[i % 4]
+        s, e = int(i * seg * SR), min(n, int((i + 1) * seg * SR) + int(1.5 * SR))
+        if s >= n:
+            break
+        tt = np.arange(e - s) / SR
+        env = np.minimum(1, tt / 2.0) * np.clip((e - s) / SR - tt, 0, 1.5) / 1.5
+        v = sum(np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 1.003 * tt) + 0.25 * np.sin(2 * np.pi * f * 2.0 * tt) for f in ch)
+        pad[s:e] += v * env
+    pad /= np.abs(pad).max() + 1e-9
+    # piano motif (A minor), notes every 2 s with decay
+    notes = [440.0, 523.25, 659.25, 587.33, 523.25, 493.88, 440.0, 329.63]
+    pno = np.zeros(n)
+    for k, start in enumerate(np.arange(1.0, dur, 2.0)):
+        f = notes[k % len(notes)]
+        s = int(start * SR)
+        L = min(n - s, int(2.5 * SR))
+        tt = np.arange(L) / SR
+        v = (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * 2 * f * tt) + 0.15 * np.sin(2 * np.pi * 3 * f * tt)) * np.exp(-tt * 2.2)
+        pno[s:s + L] += v
+    pno /= np.abs(pno).max() + 1e-9
+    # simple reverb: a few delayed copies
+    rev = pno.copy()
+    for d, g in ((0.11, 0.4), (0.23, 0.3), (0.37, 0.22), (0.53, 0.15)):
+        k = int(d * SR)
+        rev[k:] += pno[:-k] * g
+    pulse = np.sin(2 * np.pi * 41 * t) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.5 * t)) ** 4
+    mix = 0.30 * pad + 0.14 * rev + 0.20 * pulse
+    fade = np.clip(np.minimum(t / 1.5, (dur - t) / 2.0), 0, 1)
+    return mix * fade
+
+
+def wind(dur):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    x = band(pink(n), 80, 1200)
+    x /= np.abs(x).max() + 1e-9
+    gust = 0.45 + 0.55 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.08 * t + 1.1)) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.031 * t))
+    return x * gust
+
+
+def waves(dur):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    x = band(pink(n), 100, 3000)
+    x /= np.abs(x).max() + 1e-9
+    sw = (0.5 + 0.5 * np.sin(2 * np.pi * t / 7.0)) ** 2
+    return x * (0.25 + 0.75 * sw)
+
+
+def mixdown(dur, events, ambience=("wind",), music=True):
+    """events: list of (time, kind). Returns float32 stereo-less mono at SR."""
+    n = int(dur * SR)
+    out = np.zeros(n)
+    if music:
+        out += 0.55 * music_bed(dur)
+    for a in ambience:
+        if a == "wind":
+            out += 0.035 * wind(dur)
+        elif a == "waves":
+            out += 0.03 * waves(dur)
+    fx = {"whoosh": lambda: 0.35 * whoosh(), "impact": impact, "thump": thump, "riser": riser,
+          "heartbeat": heartbeat, "ping": ping}
+    for at, kind in events:
+        if kind not in fx:
+            continue
+        x = fx[kind]()
+        s = int(max(at, 0) * SR)
+        e = min(n, s + len(x))
+        if s < n:
+            out[s:e] += x[:e - s]
+    return out.astype(np.float32)

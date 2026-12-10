@@ -1,78 +1,206 @@
-"""Narration: story.json -> narration.wav + timeline.json (scene and word timings).
+"""Narration for story.json (v3, beat based) -> narration.wav + timeline.json.
 
-Each scene has either "text" (read by the narrator, story["voice"]) or
-"lines": [{"voice": "ef_dora", "text": "..."}, ...] for character voices.
-Spanish voices available: em_alex (male narrator), em_santa (male), ef_dora (female).
+Each beat: {"text": "...", "voice": "narrator" | "male2" | "female", ...}.
+Voice engine: Microsoft neural voices via edge-tts when the host is reachable (much more human),
+otherwise Kokoro (offline). Word timings come from edge-tts word boundaries, or are estimated for Kokoro.
 """
-import json, re, sys
+import asyncio, json, math, os, re, subprocess, sys, tempfile
 import numpy as np
 import soundfile as sf
-from kokoro_onnx import Kokoro
 
-MODEL_DIR = "/home/claude/tts"
-SENT_GAP = 0.26
-SCENE_GAP = 0.42
-
-
-def split_sentences(text):
-    return [p for p in re.split(r"(?<=[\.\?\!…:])\s+", text.strip()) if p]
+SR = 24000
+EDGE_VOICES = {"narrator": "es-ES-AlvaroNeural", "male2": "es-MX-JorgeNeural", "female": "es-ES-ElviraNeural",
+               "female2": "es-MX-DaliaNeural", "kid": "es-ES-AlvaroNeural"}
+EDGE_STYLE = {"narrator": ("-4%", "-6Hz"), "male2": ("+0%", "-2Hz"), "female": ("-2%", "+0Hz"), "female2": ("+0%", "+0Hz")}
+KOKORO_VOICES = {"narrator": "em_alex", "male2": "em_santa", "female": "ef_dora", "female2": "ef_dora"}
+GAP = 0.18  # silence between beats (s); beats are already split on sentences/phrases
 
 
-def trim(samples, sr, thr=0.01):
-    idx = np.where(np.abs(samples) > thr)[0]
+def proxy():
+    return os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+
+
+async def _edge(text, voice, rate, pitch, mp3):
+    import edge_tts
+    kw = {"proxy": proxy()} if proxy() else {}
+    c = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary", **kw)
+    words = []
+    with open(mp3, "wb") as f:
+        async for ch in c.stream():
+            if ch["type"] == "audio":
+                f.write(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                words.append((ch["text"], ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7))
+    return words
+
+
+def edge_ok():
+    try:
+        tmp = tempfile.mktemp(suffix=".mp3")
+        asyncio.run(asyncio.wait_for(_edge("Hola.", EDGE_VOICES["narrator"], "+0%", "+0Hz", tmp), 15))
+        return os.path.getsize(tmp) > 1000
+    except Exception:
+        return False
+
+
+def decode(mp3):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                         capture_output=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+
+
+def trim(x, thr=0.008):
+    idx = np.where(np.abs(x) > thr)[0]
     if len(idx) == 0:
-        return samples
-    return samples[max(0, idx[0] - int(0.02 * sr)):min(len(samples), idx[-1] + int(0.06 * sr))]
+        return x, 0.0
+    a = max(0, idx[0] - int(0.015 * SR))
+    b = min(len(x), idx[-1] + int(0.05 * SR))
+    return x[a:b], a / SR
 
 
-def word_weights(words):
-    out = []
-    for x in words:
-        core = re.sub(r"[^\wáéíóúüñÁÉÍÓÚÜÑ]", "", x)
-        w = max(len(core), 2) + 1.5
-        if re.search(r"[,;:]$", x):
-            w += 2.5
-        out.append(w)
+def est_words(text, dur):
+    words = text.split()
+    ws = []
+    for w in words:
+        core = re.sub(r"[^\wáéíóúüñÁÉÍÓÚÜÑ]", "", w)
+        ws.append(max(len(core), 2) + 1.5 + (2.5 if re.search(r"[,;:]$", w) else 0))
+    tot, acc, out = sum(ws), 0.0, []
+    for w, k in zip(words, ws):
+        d = dur * k / tot
+        out.append((w, acc, acc + d))
+        acc += d
     return out
 
 
-def scene_lines(story, scene):
-    if "lines" in scene:
-        return [(l.get("voice", story["voice"]), l["text"], l.get("speed", story["speed"])) for l in scene["lines"]]
-    return [(story["voice"], scene["text"], story["speed"])]
+def align_display(text, bounds):
+    """edge-tts boundaries drop punctuation; map them back onto the display words of `text`."""
+    disp = text.split()
+    out, j = [], 0
+    for w in disp:
+        core = re.sub(r"[^\wáéíóúüñÁÉÍÓÚÜÑ]", "", w).lower()
+        if j < len(bounds):
+            s, e = bounds[j][1], bounds[j][2]
+            # a display word may cover several boundary tokens (rare) or none (pure punctuation)
+            if core:
+                j += 1
+            out.append((w, s, e))
+        else:
+            last = out[-1][2] if out else 0
+            out.append((w, last, last + 0.2))
+    return out
 
 
-def main(story_path, out_dir):
+VOICE_REF = os.environ.get("VOICE_REF", "/home/claude/voice/ref.wav")
+VC_PY = os.environ.get("VC_PY", "/home/claude/vc/bin/python")
+CLONE_STYLE = {"narrator": (0.75, 0.35), "male2": (0.95, 0.3), "female": (0.75, 0.35), "female2": (0.75, 0.35)}
+
+
+def map_words(text, ws, dur):
+    """Give each display word of `text` a time from whisper words `ws` ([w, s, e])."""
+    disp = text.split()
+    if not ws:
+        return est_words(text, dur)
+    if len(ws) == len(disp):
+        return [(d, w[1], w[2]) for d, w in zip(disp, ws)]
+    out = []
+    for i, d in enumerate(disp):
+        f = i * (len(ws) - 1) / max(len(disp) - 1, 1)
+        a, b = int(math.floor(f)), min(int(math.floor(f)) + 1, len(ws) - 1)
+        k = f - a
+        s = ws[a][1] * (1 - k) + ws[b][1] * k
+        e = ws[a][2] * (1 - k) + ws[b][2] * k
+        out.append((d, s, e))
+    return out
+
+
+def clone_all(story, out_dir):
+    beats = []
+    for b in story["beats"]:
+        ex, cfg = CLONE_STYLE.get(b.get("voice", "narrator"), (0.75, 0.35))
+        d = {"text": b["text"], "ex": b.get("ex", ex), "cfg": b.get("cfg", cfg)}
+        if "seed" in b:
+            d["seed"] = b["seed"]
+        beats.append(d)
+    work = os.path.join(out_dir, "_clone")
+    os.makedirs(work, exist_ok=True)
+    bj = os.path.join(work, "beats.json")
+    old = json.load(open(bj)) if os.path.exists(bj) else None
+    if old != beats:  # text changed: regenerate the beats that differ
+        for i, b in enumerate(beats):
+            if not old or i >= len(old) or old[i] != b:
+                p = os.path.join(work, f"beat_{i:03d}.wav")
+                if os.path.exists(p):
+                    os.remove(p)
+        if os.path.exists(os.path.join(work, "clone_words.json")):
+            os.remove(os.path.join(work, "clone_words.json"))
+    json.dump(beats, open(bj, "w"), ensure_ascii=False)
+    if not os.path.exists(os.path.join(work, "clone_words.json")):
+        subprocess.run([VC_PY, os.path.join(os.path.dirname(os.path.abspath(__file__)), "clone_beats.py"), bj, VOICE_REF, work], check=True)
+    return work, json.load(open(os.path.join(work, "clone_words.json")))
+
+
+def main(story_path, out_dir, engine="auto"):
     story = json.load(open(story_path))
-    k = Kokoro(f"{MODEL_DIR}/kokoro-v1.0.onnx", f"{MODEL_DIR}/voices.bin")
-    sr = 24000
+    if engine == "auto":
+        engine = "clone" if (os.path.exists(VOICE_REF) and os.path.exists(VC_PY)) else ("edge" if edge_ok() else "kokoro")
+    print("voice engine:", engine)
+    if engine == "kokoro":
+        from kokoro_onnx import Kokoro
+        k = Kokoro("/home/claude/tts/kokoro-v1.0.onnx", "/home/claude/tts/voices.bin")
+    if engine == "clone":
+        work, cw = clone_all(story, out_dir)
     audio, t = [], 0.0
-    tl = {"scenes": [], "words": []}
-    for si, scene in enumerate(story["scenes"]):
-        s_start = t
-        for voice, text, speed in scene_lines(story, scene):
-            for sent in split_sentences(text):
-                samples, sr = k.create(sent, voice=voice, speed=speed, lang="es")
-                samples = trim(samples, sr)
-                dur = len(samples) / sr
-                words = sent.split()
-                ws = word_weights(words)
-                tot, acc = sum(ws), t
-                for word, wgt in zip(words, ws):
-                    d = dur * wgt / tot
-                    tl["words"].append({"w": word, "s": round(acc, 3), "e": round(acc + d, 3), "scene": si, "voice": voice})
-                    acc += d
-                audio += [samples, np.zeros(int(SENT_GAP * sr), np.float32)]
-                t += dur + SENT_GAP
-        audio.append(np.zeros(int(SCENE_GAP * sr), np.float32))
-        t += SCENE_GAP
-        tl["scenes"].append({"i": si, "s": round(s_start, 3), "e": round(t, 3)})
+    tl = {"beats": [], "words": [], "engine": engine}
+    for bi, beat in enumerate(story["beats"]):
+        role = beat.get("voice", "narrator")
+        text = beat["text"]
+        if engine == "clone":
+            x = decode(os.path.join(work, f"beat_{bi:03d}.wav"))
+            x, off = trim(x)
+            ws = [[w, max(0.0, s - off), max(0.0, e - off)] for w, s, e in cw[bi]["words"]]
+            if ws:  # cut breaths / hiss after the last spoken word: follow the energy, not just whisper's time
+                end = min(len(x), int((ws[-1][2] + 0.35) * SR))
+                env = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, mode="same"))
+                body = np.percentile(env[:end], 90) + 1e-9
+                k = int((ws[-1][2] + 0.12) * SR)
+                while k < end and env[k] > body * 0.02:
+                    k += 120
+                x = x[:min(end, k + int(0.04 * SR))]
+                fade = min(len(x), int(0.06 * SR))
+                x[-fade:] *= np.linspace(1, 0, fade)
+            words = map_words(text, ws, len(x) / SR)
+        elif engine == "edge":
+            rate, pitch = EDGE_STYLE.get(role, ("+0%", "+0Hz"))
+            mp3 = os.path.join(out_dir, f"_b{bi}.mp3")
+            bounds = asyncio.run(_edge(text, EDGE_VOICES.get(role, EDGE_VOICES["narrator"]), beat.get("rate", rate), pitch, mp3))
+            x = decode(mp3)
+            os.remove(mp3)
+            x, off = trim(x)
+            words = [(w, max(0, s - off), max(0, e - off)) for w, s, e in align_display(text, bounds)]
+        else:
+            x, _ = k.create(text, voice=KOKORO_VOICES.get(role, "em_alex"), speed=beat.get("speed", 0.97), lang="es")
+            x, _ = trim(x)
+            words = est_words(text, len(x) / SR)
+        dur = len(x) / SR
+        for w, s, e in words:
+            tl["words"].append({"w": w, "s": round(t + s, 3), "e": round(t + min(e, dur), 3), "beat": bi, "voice": role})
+        pause = beat.get("pause", GAP)
+        tl["beats"].append({"i": bi, "s": round(t, 3), "speech_end": round(t + dur, 3), "e": round(t + dur + pause, 3)})
+        audio += [x.astype(np.float32), np.zeros(int(pause * SR), np.float32)]
+        t += dur + pause
     full = np.concatenate(audio)
-    sf.write(f"{out_dir}/narration.wav", full, sr)
-    tl["duration"] = round(len(full) / sr, 3)
-    json.dump(tl, open(f"{out_dir}/timeline.json", "w"), ensure_ascii=False, indent=1)
-    print("duration", tl["duration"], "s;", len(tl["words"]), "words")
+    full = full / (np.abs(full).max() + 1e-9) * 0.9
+    raw = os.path.join(out_dir, "_narr_raw.wav")
+    sf.write(raw, full, SR)
+    # voice polish: a touch more body and presence, gentle de-essing
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
+                    "highpass=f=70,afftdn=nr=14:nf=-40:tn=1,agate=threshold=0.006:ratio=3:attack=2:release=150:range=0.08,equalizer=f=140:t=q:w=1.2:g=2.5,equalizer=f=3500:t=q:w=1.5:g=1.5,deesser,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=150",
+                    "-ar", str(SR), os.path.join(out_dir, "narration.wav")], check=True)
+    os.remove(raw)
+    tl["duration"] = round(len(full) / SR, 3)
+    json.dump(tl, open(os.path.join(out_dir, "timeline.json"), "w"), ensure_ascii=False, indent=1)
+    print("duration", tl["duration"], "s;", len(story["beats"]), "beats;", len(tl["words"]), "words")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "auto")

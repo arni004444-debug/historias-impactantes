@@ -14,7 +14,7 @@
   "14:00 Europe/Madrid",
   "21:30 Europe/Madrid"
  ],
- "last_part_published": 1,
+ "last_part_published": 2,
  "published": [
   {
    "part": 1,
@@ -33,16 +33,24 @@
     "B": "Vuelves al barco a buscar ayuda"
    },
    "winner": "A"
+  },
+  {
+   "part": 2,
+   "branch": "A",
+   "date": "2026-12-10",
+   "commit": "82c68eff95683313833e4d4b2b26fffe5029790f",
+   "instagram": {
+    "media_id": "18106146122374174",
+    "comment_a": "18082114778429432",
+    "comment_b": "18159994375529316"
+   },
+   "youtube": {
+    "status": "pendiente: límite de 1 subida/día del plan gratis de Windsor; se sube el 11-dic a las 09:05"
+   },
+   "options": {
+    "A": "Bajas corriendo al embarcadero oeste",
+    "B": "Te quedas en la torre y enciendes el faro"
+   }
   }
- ],
- "next": {
-  "part": 2,
-  "branch": "A",
-  "folder": "stories/el-faro/p2",
-  "publish_at": "2026-12-10 21:30 Europe/Madrid",
-  "options": {
-   "A": "Bajas corriendo al embarcadero oeste",
-   "B": "Te quedas en la torre y enciendes el faro"
-  }
- }
+ ]
 }

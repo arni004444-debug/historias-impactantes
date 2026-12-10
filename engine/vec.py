@@ -1284,6 +1284,27 @@ def sc_lamp(ctx, t, o):
     for k in range(3):
         rrect(ctx, cx - 30 + k * 22, H * 0.485, 14, 22, 4)
         fill(ctx, hexc("f2ede2"))
+    if o.get("lit"):
+        fl = 1 + 0.08 * math.sin(t * 12)
+        for k in range(3):
+            ellipse(ctx, cx - 23 + k * 22, H * 0.47, 13 * fl, 34 * fl)
+            fill(ctx, (1, 0.75, 0.3, 1))
+            ellipse(ctx, cx - 23 + k * 22, H * 0.475, 6, 16)
+            fill(ctx, (1, 0.98, 0.85, 1))
+        glow(ctx, cx, H * 0.49, 760 * fl, hexc("ffd27a"), 0.85)
+        glow(ctx, cx, H * 0.49, 260 * fl, hexc("fff3d0"), 0.9)
+        ctx.rectangle(cx - 240, top, 480, bot - top)
+        fill(ctx, rad(cx, H * 0.5, 30, 300, [(0, (1, 0.85, 0.5, 0.45)), (1, (1, 0.85, 0.5, 0.0))]))
+        ang = t * 0.9
+        for side in (0, math.pi):
+            c_ = math.cos(ang + side)
+            if c_ > -0.2:
+                wbeam = 260 * (0.3 + 0.7 * max(0, c_))
+                ex = cx + math.sin(ang + side) * W * 1.2
+                poly(ctx, [(cx, H * 0.5 - 30), (ex, H * 0.5 - wbeam), (ex, H * 0.5 + wbeam), (cx, H * 0.5 + 30)])
+                fill(ctx, lin(cx, 0, ex, 0, [(0, (1, 0.92, 0.65, 0.7)), (1, (1, 0.92, 0.65, 0.0))]))
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, (1, 0.75, 0.4, 0.12))
     # dome
     ctx.arc(cx, top, 120, math.pi, TAU)
     fill(ctx, lin(cx - 120, 0, cx + 120, 0, [(0, hexc("2b2f36")), (1, hexc("121418"))]))
@@ -1496,6 +1517,30 @@ def sc_west(ctx, t, o):
             sy_ = cyw + 40 * rnd.random() + math.sin(ang) * d
             ctx.arc(sx_, sy_, 2 + rnd.random() * 8, 0, TAU)
             ctx.set_source_rgba(0.92, 0.96, 1, (0.2 + 0.5 * rnd.random()) * hgt)
+            ctx.fill()
+    if o.get("cap"):
+        kx, ky = W * 0.47, H * 0.572
+        ellipse(ctx, kx + 10, ky + 18, 120, 22)
+        fill(ctx, (0.6, 0.7, 0.85, 0.25))
+        ctx.save()
+        ctx.translate(kx, ky)
+        ctx.rotate(-0.25)
+        ellipse(ctx, 0, 0, 62, 26)
+        fill(ctx, lin(-62, 0, 62, 0, [(0, hexc("232c45")), (1, hexc("10142a"))]))
+        ctx.move_to(-58, 4)
+        ctx.curve_to(-40, -40, 40, -40, 58, 4)
+        ctx.close_path()
+        fill(ctx, hexc("1b2238"))
+        ctx.move_to(30, 10)
+        ctx.curve_to(60, 20, 90, 22, 100, 8)
+        ctx.curve_to(80, 2, 50, 0, 30, 10)
+        fill(ctx, hexc("07080c"))
+        ellipse(ctx, 0, -16, 11, 7)
+        fill(ctx, P["brass"])
+        ctx.restore()
+        for k in range(5):
+            ctx.arc(kx - 40 + k * 22, ky + 26 + (k % 2) * 6, 3, 0, TAU)
+            ctx.set_source_rgba(0.8, 0.88, 1, 0.5)
             ctx.fill()
     if o.get("light"):
         f = (t * 0.06) % 1.0

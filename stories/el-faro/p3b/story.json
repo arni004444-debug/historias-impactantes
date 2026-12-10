@@ -1,0 +1,569 @@
+{
+ "story_id": "el-faro",
+ "title": "El faro",
+ "subtitle": "ISLAS FLANNAN · 1900",
+ "part": 3,
+ "final": true,
+ "ambience": [
+  "wind",
+  "waves"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "beats": [
+  {
+   "text": "Elegisteis la B. Te quedas en la torre.",
+   "vscene": {
+    "scene": "lamp",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.5,
+      "y": 1.08,
+      "h": 0.55,
+      "view": "back",
+      "lantern": true,
+      "enter": "slide_up"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Enciendes las mechas, una a una.",
+   "vscene": {
+    "scene": "lamp",
+    "actors": [],
+    "opts": {
+     "lit": true,
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "crackle",
+     "word": "mechas"
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "word": "una"
+    }
+   ]
+  },
+  {
+   "text": "Y el faro de Flannan vuelve a brillar, por primera vez en once días.",
+   "vscene": {
+    "scene": "island",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lit": true
+    }
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "brillar",
+     "offset": -0.4
+    }
+   ]
+  },
+  {
+   "text": "Abajo, la luz del embarcadero se detiene.",
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "gallery": true,
+     "light": true,
+     "zoom": 1.4,
+     "focus": [
+      0.55,
+      0.55
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "detiene"
+    }
+   ]
+  },
+  {
+   "text": "Y se apaga.",
+   "pause": 0.4,
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "gallery": true,
+     "zoom": 1.4,
+     "focus": [
+      0.55,
+      0.55
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "apaga"
+    }
+   ]
+  },
+  {
+   "text": "Al amanecer, bajáis con los marineros al embarcadero.",
+   "vscene": {
+    "scene": "west",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.3,
+      "y": 0.52,
+      "h": 0.11,
+      "lantern": true
+     },
+     {
+      "name": "sailor1",
+      "x": 0.38,
+      "y": 0.525,
+      "h": 0.11
+     },
+     {
+      "name": "sailor2",
+      "x": 0.45,
+      "y": 0.53,
+      "h": 0.105
+     }
+    ],
+    "snow": true,
+    "opts": {}
+   },
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "bajáis"
+    }
+   ]
+  },
+  {
+   "text": "No hay nadie. Solo una gorra de farero, empapada.",
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "cap": true,
+     "zoom": 1.9,
+     "focus": [
+      0.47,
+      0.572
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.47,
+     "y": 0.572,
+     "r": 0.09,
+     "word": "gorra"
+    }
+   ]
+  },
+  {
+   "text": "Con un nombre cosido por dentro: Thomas Marshall.",
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "cap": true,
+     "zoom": 2.6,
+     "focus": [
+      0.47,
+      0.572
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "Marshall"
+    }
+   ]
+  },
+  {
+   "text": "Entonces lo entiendes.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "west",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "snow": true,
+    "bg_blur": 5,
+    "opts": {}
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "entiendes"
+    }
+   ]
+  },
+  {
+   "text": "El quince de diciembre, el mar llegó hasta aquí arriba.",
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "wave": true
+    }
+   },
+   "move": "dolly_out",
+   "strength": 1.3,
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "mar"
+    },
+    {
+     "type": "thunder",
+     "word": "arriba"
+    }
+   ],
+   "fx": [
+    {
+     "type": "lightning",
+     "word": "arriba"
+    }
+   ]
+  },
+  {
+   "text": "Los fareros bajaron a proteger el material.",
+   "vscene": {
+    "scene": "west",
+    "actors": [
+     {
+      "name": "james",
+      "x": 0.32,
+      "y": 0.52,
+      "h": 0.11
+     },
+     {
+      "name": "thomas",
+      "x": 0.4,
+      "y": 0.535,
+      "h": 0.11
+     }
+    ],
+    "snow": true,
+    "opts": {}
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "bajaron"
+    }
+   ]
+  },
+  {
+   "text": "Y una ola gigante se los llevó al mar.",
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "wave": true,
+     "zoom": 1.3,
+     "focus": [
+      0.6,
+      0.5
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "ola"
+    },
+    {
+     "type": "impact",
+     "word": "mar"
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "word": "ola"
+    },
+    {
+     "type": "flash",
+     "word": "mar"
+    }
+   ]
+  },
+  {
+   "text": "El tercero salió corriendo a ayudarles… sin abrigo.",
+   "vscene": {
+    "scene": "pegs",
+    "actors": [],
+    "opts": {
+     "focus": [
+      0.72,
+      0.42
+     ],
+     "zoom": 1.4
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "corriendo"
+    }
+   ]
+  },
+  {
+   "text": "Pero entonces… ¿quién llevaba esa luz?",
+   "pause": 0.4,
+   "vscene": {
+    "scene": "west",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "scared",
+      "look": 0.35
+     }
+    ],
+    "snow": true,
+    "bg_blur": 5,
+    "opts": {
+     "light": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "luz",
+     "offset": -0.5
+    },
+    {
+     "type": "impact",
+     "word": "luz"
+    }
+   ]
+  },
+  {
+   "text": "Nadie lo sabe.",
+   "pause": 0.4,
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.65
+     ]
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "sabe"
+    }
+   ]
+  },
+  {
+   "text": "James Ducat, Thomas Marshall y Donald MacArthur nunca aparecieron.",
+   "vscene": {
+    "scene": "hill",
+    "actors": [
+     {
+      "name": "james",
+      "x": 0.22,
+      "y": 0.93,
+      "h": 0.44,
+      "enter": "fade",
+      "word": "James"
+     },
+     {
+      "name": "thomas",
+      "x": 0.5,
+      "y": 0.95,
+      "h": 0.46,
+      "enter": "fade",
+      "word": "Thomas"
+     },
+     {
+      "name": "donald",
+      "x": 0.78,
+      "y": 0.93,
+      "h": 0.44,
+      "enter": "fade",
+      "word": "Donald"
+     }
+    ],
+    "snow": false
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Ni sus cuerpos. Ni una sola pista más.",
+   "vscene": {
+    "scene": "island",
+    "actors": [],
+    "snow": true,
+    "opts": {}
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "pista"
+    }
+   ]
+  },
+  {
+   "text": "En la cocina, el reloj sigue parado. Y los platos, en la mesa.",
+   "vscene": {
+    "scene": "kitchen",
+    "actors": [],
+    "snow": false,
+    "opts": {
+     "focus": [
+      0.72,
+      0.2
+     ],
+     "zoom": 2.0
+    }
+   },
+   "move": "truck_right",
+   "strength": 0.8,
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "cocina"
+    }
+   ]
+  },
+  {
+   "text": "Y desde entonces, los marineros dicen que en las noches de tormenta…",
+   "vscene": {
+    "scene": "island",
+    "actors": [],
+    "snow": true,
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "tormenta"
+    }
+   ],
+   "fx": [
+    {
+     "type": "lightning",
+     "word": "tormenta"
+    }
+   ]
+  },
+  {
+   "text": "una luz camina sola por el embarcadero oeste.",
+   "pause": 0.4,
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "light": true,
+     "zoom": 1.3,
+     "focus": [
+      0.55,
+      0.6
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "oeste"
+    }
+   ]
+  },
+  {
+   "text": "Es una historia real. Y sigue sin resolverse.",
+   "fx": [
+    {
+     "type": "title",
+     "text": "ISLAS FLANNAN · 1900",
+     "word": "real",
+     "dur": 2.6
+    }
+   ],
+   "vscene": {
+    "scene": "island",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lit": true
+    }
+   },
+   "move": "dolly_out",
+   "strength": 1.2,
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "resolverse"
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

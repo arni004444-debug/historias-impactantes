@@ -74,7 +74,7 @@ def vertical(story, D, out):
     brand_f = f(CINZEL, 40, 600)
     spaced(d, W / 2, BRAND, brand_f, (235, 235, 235), 9, 110)
     part_f = f(PLAYFAIR, 150, 500)
-    ptxt = f"PARTE {story['part']}"
+    ptxt = "FINAL" if story.get("final") else f"PARTE {story['part']}"
 
     def draw_part(dd, col, off):
         tw = part_f.getlength(ptxt)
@@ -121,7 +121,7 @@ def horizontal(story, D, out):
         d.text((xx, 70), c, font=brand_f, fill=(230, 230, 230))
         xx += brand_f.getlength(c) + 6
     part_f = f(PLAYFAIR, 110, 600)
-    ptxt = f"PARTE {story['part']}"
+    ptxt = "FINAL" if story.get("final") else f"PARTE {story['part']}"
     shadowed(bg, lambda dd, col, off: dd.text((x0 + off[0], 120 + off[1]), ptxt, font=part_f, fill=col or (255, 255, 255)))
     title_f = f(PLAYFAIR, 120, 500)
     tt = story["title"]

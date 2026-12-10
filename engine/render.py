@@ -576,7 +576,7 @@ def main():
                 if f["type"] == "lightning" and 0.1 < dt < 0.18:
                     k *= 0.15
                 col = (255, 235, 215) if f["type"] != "redflash" else (50, 50, 255)
-                fr = cv2.addWeighted(fr, 1.0, np.full_like(fr, col), 0.55 * k, 0)
+                fr = cv2.addWeighted(fr, 1.0, np.full_like(fr, col), (0.3 if f["type"] == "redflash" else 0.55) * k, 0)
         for f in fx_events:
             if f["type"] == "circle" and f["beat"] in sh["beats"] and t >= f["t"]:
                 pr = min((t - f["t"]) / 0.45, 1)

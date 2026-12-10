@@ -109,6 +109,77 @@ def ping():
     return 0.35 * x
 
 
+def thunder():
+    n = int(3.2 * SR)
+    t = np.arange(n) / SR
+    x = band(noise(n), 25, 400)
+    env = np.exp(-t * 1.3) * (0.4 + 0.6 * np.abs(np.sin(t * 7 + np.sin(t * 3) * 2)))
+    crack = band(noise(n), 800, 5000) * np.exp(-t * 18)
+    y = x / (np.abs(x).max() + 1e-9) * env + 0.25 * crack / (np.abs(crack).max() + 1e-9)
+    return 0.9 * y / np.abs(y).max()
+
+
+def footsteps(steps=6, gap=0.42):
+    n = int((steps * gap + 0.4) * SR)
+    out = np.zeros(n)
+    for k in range(steps):
+        L = int(0.18 * SR)
+        tt = np.arange(L) / SR
+        st = band(noise(L), 150 + 40 * (k % 2), 2500) * np.exp(-tt * 38) + 0.6 * np.sin(2 * np.pi * 85 * tt) * np.exp(-tt * 30)
+        s0 = int(k * gap * SR)
+        out[s0:s0 + L] += st / (np.abs(st).max() + 1e-9) * (0.8 + 0.2 * (k % 2))
+    return 0.6 * out
+
+
+def gate_rattle():
+    n = int(1.4 * SR)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    for k, at in enumerate((0.0, 0.18, 0.31, 0.55)):
+        s0 = int(at * SR)
+        L = n - s0
+        tt = t[:L]
+        ring = sum(np.sin(2 * np.pi * f * tt) for f in (523 + 40 * k, 1187, 2290)) * np.exp(-tt * 9)
+        hit = band(noise(L), 1500, 8000) * np.exp(-tt * 60)
+        out[s0:] += 0.5 * ring / 3 + 0.4 * hit / (np.abs(hit).max() + 1e-9)
+    return 0.55 * out / np.abs(out).max()
+
+
+def creak():
+    n = int(1.3 * SR)
+    t = np.arange(n) / SR
+    f = 180 + 70 * np.sin(t * 2.3) + 40 * t
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    saw = 2 * (ph / (2 * np.pi) % 1) - 1
+    grit = (np.random.default_rng(4).random(n) < 0.08) * 1.0
+    y = band(saw * (0.6 + 0.4 * grit), 200, 2500) * np.sin(np.pi * t / t[-1])
+    return 0.35 * y / (np.abs(y).max() + 1e-9)
+
+
+def crackle(d=2.5):
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    rng2 = np.random.default_rng(9)
+    clicks = (rng2.random(n) < 0.004) * rng2.uniform(0.3, 1, n)
+    y = band(clicks + 0.15 * noise(n) * 0.1, 900, 9000) + 0.35 * band(noise(n), 300, 3000)
+    y *= np.minimum(1, t / 0.1) * np.exp(-t * 0.6)
+    return 0.45 * y / (np.abs(y).max() + 1e-9)
+
+
+def splash():
+    n = int(1.2 * SR)
+    t = np.arange(n) / SR
+    y = band(noise(n), 300, 6000) * np.exp(-t * 4) * np.minimum(1, t / 0.03)
+    return 0.5 * y / (np.abs(y).max() + 1e-9)
+
+
+def gust():
+    n = int(2.6 * SR)
+    t = np.arange(n) / SR
+    y = band(pink(n), 150, 1500) * np.sin(np.pi * t / t[-1]) ** 2
+    return 0.5 * y / (np.abs(y).max() + 1e-9)
+
+
 def music_bed(dur, mood="dark"):
     """Slow minor pad + sparse piano motif + low pulse."""
     n = int(dur * SR)
@@ -172,14 +243,15 @@ def mixdown(dur, events, ambience=("wind",), music=True):
     n = int(dur * SR)
     out = np.zeros(n)
     if music:
-        out += 0.55 * music_bed(dur)
+        out += 0.28 * music_bed(dur)
     for a in ambience:
         if a == "wind":
             out += 0.035 * wind(dur)
         elif a == "waves":
             out += 0.03 * waves(dur)
     fx = {"whoosh": lambda: 0.35 * whoosh(), "impact": impact, "thump": thump, "riser": riser,
-          "heartbeat": heartbeat, "ping": ping}
+          "heartbeat": heartbeat, "ping": ping, "thunder": thunder, "footsteps": footsteps, "gate": gate_rattle,
+          "creak": creak, "crackle": crackle, "splash": splash, "gust": gust}
     for at, kind in events:
         if kind not in fx:
             continue

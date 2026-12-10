@@ -18,6 +18,11 @@
      "type": "impact",
      "word": "desaparecieron",
      "offset": -0.1
+    },
+    {
+     "type": "thunder",
+     "offset": -0.2,
+     "word": "noche"
     }
    ],
    "vscene": {
@@ -26,7 +31,13 @@
     "snow": true
    },
    "move": "dolly_in",
-   "strength": 1.3
+   "strength": 1.3,
+   "fx": [
+    {
+     "type": "lightning",
+     "word": "noche"
+    }
+   ]
   },
   {
    "text": "Y tú eres el primero en llegar.",
@@ -36,16 +47,26 @@
      {
       "name": "joseph",
       "x": 0.5,
-      "y": 1.04,
+      "y": 0.97,
       "h": 0.55,
       "view": "back",
       "lantern": true,
       "enter": "slide_up"
      }
     ],
-    "snow": true
+    "snow": true,
+    "opts": {
+     "fg": true
+    }
    },
-   "move": "push_focus"
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "splash",
+     "offset": 0.0,
+     "word": "primero"
+    }
+   ]
   },
   {
    "text": "Escocia, diciembre de mil novecientos.",
@@ -62,7 +83,14 @@
     "actors": [],
     "snow": true
    },
-   "move": "crane_down"
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "gust",
+     "offset": 0.0,
+     "word": "Escocia"
+    }
+   ]
   },
   {
    "text": "Eres Joseph Moore, farero de relevo.",
@@ -89,9 +117,9 @@
    "seed": 781,
    "sfx": [
     {
-     "type": "impact",
-     "word": "tormenta",
-     "offset": 0.1
+     "type": "thunder",
+     "offset": 0.0,
+     "word": "tormenta"
     }
    ],
    "fx": [
@@ -212,7 +240,14 @@
     "actors": [],
     "snow": true
    },
-   "move": "truck_right"
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "splash",
+     "offset": 0.0,
+     "word": "barco"
+    }
+   ]
   },
   {
    "text": "la luz del faro… estaba apagada.",
@@ -250,21 +285,25 @@
    "text": "El veintiséis de diciembre, por fin, llegáis a la isla.",
    "vscene": {
     "scene": "island",
-    "actors": [
-     {
-      "name": "joseph",
-      "x": 0.32,
-      "y": 0.86,
-      "h": 0.12,
-      "view": "back"
-     }
-    ],
+    "actors": [],
     "snow": true,
     "opts": {
      "boat": true
     }
    },
-   "move": "crane_up"
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "splash",
+     "offset": 0.0,
+     "word": "llegáis"
+    },
+    {
+     "type": "splash",
+     "offset": 0.3,
+     "word": "isla"
+    }
+   ]
   },
   {
    "text": "Normalmente, los fareros bajan al muelle a recibiros.",
@@ -298,7 +337,14 @@
     ],
     "snow": false
    },
-   "move": "orbit_left"
+   "move": "orbit_left",
+   "sfx": [
+    {
+     "type": "gust",
+     "offset": 0.0,
+     "word": "muelle"
+    }
+   ]
   },
   {
    "text": "Hoy no hay nadie.",
@@ -350,6 +396,11 @@
      "type": "riser",
      "word": "capitán",
      "offset": -0.3
+    },
+    {
+     "type": "crackle",
+     "offset": 0.05,
+     "word": "bengala"
     }
    ],
    "fx": [
@@ -405,9 +456,9 @@
     "actors": [
      {
       "name": "joseph",
-      "x": 0.55,
-      "y": 0.98,
-      "h": 0.38,
+      "x": 0.43,
+      "y": 0.75,
+      "h": 0.27,
       "view": "back",
       "lantern": true,
       "enter": "slide_up"
@@ -423,7 +474,14 @@
     }
    },
    "move": "crane_up",
-   "strength": 1.3
+   "strength": 1.3,
+   "sfx": [
+    {
+     "type": "footsteps",
+     "offset": 0.0,
+     "word": "Subes"
+    }
+   ]
   },
   {
    "text": "con el viento empujándote hacia el mar.",
@@ -439,7 +497,14 @@
      "zoom": 1.7
     }
    },
-   "move": "truck_left"
+   "move": "truck_left",
+   "sfx": [
+    {
+     "type": "gust",
+     "offset": 0.0,
+     "word": "viento"
+    }
+   ]
   },
   {
    "text": "La puerta está cerrada. Nadie responde.",
@@ -452,6 +517,11 @@
      "type": "thump",
      "word": "cerrada",
      "offset": 0.35
+    },
+    {
+     "type": "gate",
+     "offset": 0.1,
+     "word": "puerta"
     }
    ],
    "vscene": {
@@ -477,7 +547,14 @@
     }
    },
    "move": "push_focus",
-   "strength": 0.8
+   "strength": 0.8,
+   "sfx": [
+    {
+     "type": "creak",
+     "offset": 0.0,
+     "word": "Dentro"
+    }
+   ]
   },
   {
    "text": "El reloj se ha parado.",
@@ -537,14 +614,21 @@
     "snow": false,
     "opts": {
      "focus": [
-      0.22,
-      0.86
+      0.25,
+      0.84
      ],
-     "zoom": 2.4
+     "zoom": 1.9
     }
    },
    "move": "dolly_in",
-   "strength": 0.8
+   "strength": 0.8,
+   "sfx": [
+    {
+     "type": "creak",
+     "offset": 0.1,
+     "word": "silla"
+    }
+   ]
   },
   {
    "text": "Como si alguien se hubiera levantado de golpe… y hubiera salido corriendo.",
@@ -582,15 +666,25 @@
      {
       "name": "joseph",
       "x": 0.42,
-      "y": 1.04,
+      "y": 0.97,
       "h": 0.45,
       "view": "back",
       "lantern": true
      }
     ],
-    "snow": true
+    "snow": true,
+    "opts": {
+     "fg": true
+    }
    },
-   "move": "truck_left"
+   "move": "truck_left",
+   "sfx": [
+    {
+     "type": "gust",
+     "offset": 0.0,
+     "word": "viento"
+    }
+   ]
   },
   {
    "text": "Entonces, desde lo alto de la torre…",
@@ -609,7 +703,20 @@
     }
    },
    "move": "dolly_in",
-   "strength": 1.4
+   "strength": 1.4,
+   "sfx": [
+    {
+     "type": "thunder",
+     "offset": 0.2,
+     "word": "torre"
+    }
+   ],
+   "fx": [
+    {
+     "type": "lightning",
+     "word": "torre"
+    }
+   ]
   },
   {
    "text": "oyes un golpe. Y luego, otro.",

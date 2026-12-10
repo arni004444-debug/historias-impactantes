@@ -571,8 +571,15 @@ def sc_island(ctx, t, o):
     ix = W * 0.55
     rocks(ctx, [(ix - 330, H * 0.66), (ix - 250, H * 0.58), (ix - 160, H * 0.5), (ix - 60, H * 0.46), (ix + 60, H * 0.45),
                 (ix + 170, H * 0.5), (ix + 260, H * 0.57), (ix + 340, H * 0.65)], H * 0.72, ix - 380, ix + 400, 2)
-    lighthouse(ctx, ix, H * 0.465, 430, lit=o.get("lit", False), t=t)
-    cottage(ctx, ix - 230, H * 0.5, 120, 70)
+    # terrace for the cottage, rock continues down to the slope (nothing floats)
+    poly(ctx, [(ix - 300, H * 0.513), (ix - 120, H * 0.513), (ix - 90, H * 0.56), (ix - 150, H * 0.6), (ix - 330, H * 0.6), (ix - 345, H * 0.56)])
+    fill(ctx, lin(0, H * 0.51, 0, H * 0.6, [(0, P["rock2"]), (1, P["rock1"])]))
+    poly(ctx, [(ix - 300, H * 0.513), (ix - 120, H * 0.513), (ix - 128, H * 0.522), (ix - 296, H * 0.522)])
+    fill(ctx, hexc("5b616c"))
+    cottage(ctx, ix - 280, H * 0.514, 130, 72)
+    poly(ctx, [(ix - 110, H * 0.472), (ix + 110, H * 0.472), (ix + 130, H * 0.49), (ix - 130, H * 0.49)])
+    fill(ctx, P["rock1"])
+    lighthouse(ctx, ix, H * 0.478, 430, lit=o.get("lit", False), t=t)
     # splash at rocks
     for i in range(3):
         k = (t * 0.6 + i / 3) % 1
@@ -580,6 +587,22 @@ def sc_island(ctx, t, o):
         ellipse(ctx, ix - 340 + i * 330, H * 0.68 - k * 90, 40 + 60 * k, 20 + 40 * k)
         ctx.fill()
     sea(ctx, t + 3, H * 0.7, [P["sea1"], P["sea0"]], amp=22, bands=3, speed=1.3)
+    if o.get("fg"):  # rocky shore in the foreground where a character can stand
+        pts = [(-30, H * 0.8), (W * 0.12, H * 0.77), (W * 0.3, H * 0.79), (W * 0.5, H * 0.765), (W * 0.68, H * 0.79), (W * 0.88, H * 0.775), (W + 30, H * 0.8)]
+        poly(ctx, pts + [(W + 30, H + 30), (-30, H + 30)])
+        fill(ctx, lin(0, H * 0.76, 0, H, [(0, hexc("59606c")), (1, hexc("23262c"))]))
+        poly(ctx, pts + [(W + 30, H * 0.8 + 14)] + [(x, y + 14) for x, y in reversed(pts)])
+        fill(ctx, hexc("7a828f"))
+        for i in range(len(pts) - 1):
+            (ax, ay), (bx, by) = pts[i], pts[i + 1]
+            poly(ctx, [(ax, ay), (bx, by), ((ax + bx) / 2, max(ay, by) + 70)])
+            ctx.set_source_rgba(1, 1, 1, 0.05) if i % 2 else ctx.set_source_rgba(0, 0, 0, 0.18)
+            ctx.fill()
+        for i in range(4):
+            k = (t * 0.5 + i / 4) % 1
+            ctx.set_source_rgba(0.85, 0.9, 0.95, 0.45 * (1 - k))
+            ellipse(ctx, W * (0.1 + 0.27 * i), H * 0.77 - k * 50, 40 + 50 * k, 14 + 22 * k)
+            ctx.fill()
     if o.get("boat"):
         bx = W * 0.3 + math.sin(t * 0.5) * 10
         by = H * 0.83 + math.sin(t * 1.6) * 10
@@ -597,22 +620,27 @@ def sc_harbour(ctx, t, o):
         ctx.set_source_rgba(0.8, 0.85, 1, 0.25)
         ctx.fill()
     sea(ctx, t, H * 0.5, [P["sea2"], P["sea1"], P["sea0"]], amp=18)
-    lighthouse(ctx, W * 0.82, H * 0.5, 230, lit=True, t=t, beam=True)
-    # houses on the left
+    # breakwater + harbour lighthouse standing on it
+    poly(ctx, [(W * 0.66, H * 0.535), (W * 0.72, H * 0.5), (W * 0.93, H * 0.5), (W * 1.02, H * 0.535)])
+    fill(ctx, lin(0, H * 0.5, 0, H * 0.535, [(0, hexc("5a5e66")), (1, hexc("33363c"))]))
+    lighthouse(ctx, W * 0.82, H * 0.505, 230, lit=True, t=t, beam=True)
+    # stone quay on the left with the houses standing on it
+    poly(ctx, [(-20, H * 0.505), (W * 0.42, H * 0.505), (W * 0.45, H * 0.545), (-20, H * 0.56)])
+    fill(ctx, lin(0, H * 0.5, 0, H * 0.56, [(0, hexc("5d6168")), (1, hexc("2f3237"))]))
     for i, (hx, hw, hh) in enumerate([(0, 170, 230), (150, 140, 200), (270, 160, 250)]):
-        cottage(ctx, hx - 40, H * 0.52, hw, hh * 0.6, lit=(i != 1))
+        cottage(ctx, hx - 40, H * 0.512, hw, hh * 0.6, lit=(i != 1))
     steamship(ctx, W * 0.55, H * 0.56, 1.0, t)
     # stone pier (perspective)
-    poly(ctx, [(W * 0.05, H * 0.6), (W * 0.32, H * 0.6), (W * 0.72, H), (-W * 0.1, H)])
+    poly(ctx, [(W * 0.05, H * 0.55), (W * 0.32, H * 0.55), (W * 0.72, H), (-W * 0.1, H)])
     fill(ctx, lin(0, H * 0.6, 0, H, [(0, hexc("4c4f55")), (1, hexc("2a2c30"))]))
     ctx.set_line_width(2)
     ctx.set_source_rgba(0, 0, 0, 0.25)
     for k in range(1, 9):
-        yy = H * 0.6 + (H * 0.4) * (k / 9) ** 1.4
+        yy = H * 0.55 + (H * 0.45) * (k / 9) ** 1.4
         ctx.move_to(0, yy)
         ctx.line_to(W * 0.75, yy)
     ctx.stroke()
-    poly(ctx, [(W * 0.32, H * 0.6), (W * 0.36, H * 0.6), (W * 0.82, H), (W * 0.72, H)])
+    poly(ctx, [(W * 0.32, H * 0.55), (W * 0.36, H * 0.55), (W * 0.82, H), (W * 0.72, H)])
     fill(ctx, hexc("1d1f23"))
     # lamp post with flickering glow
     lx, ly = W * 0.12, H * 0.74
@@ -630,8 +658,8 @@ def sc_hill(ctx, t, o):
     clouds(ctx, t, 300, 7, (0.45, 0.52, 0.62, 0.7), 12, 1.4, 3.0)
     clouds(ctx, t, 520, 5, (0.55, 0.62, 0.72, 0.6), 18, 1.0, 6.0)
     sea(ctx, t, H * 0.57, [hexc("5b708b"), hexc("3a4d66")], amp=6, bands=3)
-    lighthouse(ctx, W * 0.62, H * 0.52, 520, lit=False, t=t)
-    cottage(ctx, W * 0.18, H * 0.555, 230, 130)
+    lighthouse(ctx, W * 0.62, H * 0.575, 560, lit=False, t=t)
+    cottage(ctx, W * 0.14, H * 0.565, 230, 150)
     ctx.move_to(-20, H * 0.56)
     ctx.curve_to(W * 0.3, H * 0.5, W * 0.7, H * 0.52, W + 20, H * 0.58)
     ctx.line_to(W + 20, H + 20)
@@ -702,27 +730,45 @@ def sc_jetty(ctx, t, o):
         poly(ctx, [(cx - r, cy), (cx - r * 0.3, cy - r * 0.8), (cx + r * 0.6, cy - r * 0.5), (cx + r, cy + r * 0.2), (cx, cy + r * 0.6)])
         ctx.set_source_rgba(1, 1, 1, 0.06) if i % 2 else ctx.set_source_rgba(0, 0, 0, 0.12)
         ctx.fill()
-    # zig-zag staircase with railing
-    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-    path = [(W * 0.42, H * 0.7), (W * 0.82, H * 0.56), (W * 0.5, H * 0.42), (W * 0.86, H * 0.28), (W * 0.62, H * 0.16), (W * 0.9, H * 0.06)]
-    for (ax, ay), (bx, by) in zip(path, path[1:]):
-        ctx.set_line_width(34)
-        ctx.set_source_rgba(0.72, 0.72, 0.7, 1)
-        ctx.move_to(ax, ay)
-        ctx.line_to(bx, by)
-        ctx.stroke()
-        n = int(math.hypot(bx - ax, by - ay) / 16)
-        ctx.set_line_width(3)
-        ctx.set_source_rgba(0.35, 0.35, 0.36, 1)
+    # switchback stone staircase carved into the cliff
+    flights = [((W * 0.44, H * 0.705), (W * 0.80, H * 0.585)), ((W * 0.80, H * 0.585), (W * 0.52, H * 0.455)),
+               ((W * 0.52, H * 0.455), (W * 0.84, H * 0.33)), ((W * 0.84, H * 0.33), (W * 0.6, H * 0.205)),
+               ((W * 0.6, H * 0.205), (W * 0.88, H * 0.09))]
+    th = 46  # stair width as seen from the side
+    for (ax, ay), (bx, by) in flights:
+        # retaining wall / carved shadow under the flight
+        poly(ctx, [(ax, ay), (bx, by), (bx, by + th + 30), (ax, ay + th + 30)])
+        fill(ctx, lin(0, min(ay, by), 0, max(ay, by) + th + 30, [(0, hexc("3c4048")), (1, hexc("23262b"))]))
+        n = max(4, int(math.hypot(bx - ax, by - ay) / 26))
         for k in range(n):
-            px, py = ax + (bx - ax) * k / n, ay + (by - ay) * k / n
-            ctx.move_to(px - 12, py - 6)
-            ctx.line_to(px + 12, py + 6)
-        ctx.stroke()
-        ctx.set_line_width(3)
-        ctx.set_source_rgba(0.12, 0.12, 0.14, 1)
-        ctx.move_to(ax, ay - 40)
-        ctx.line_to(bx, by - 40)
+            u0, u1 = k / n, (k + 1) / n
+            x0, y0 = ax + (bx - ax) * u0, ay + (by - ay) * u0
+            x1, y1 = ax + (bx - ax) * u1, ay + (by - ay) * u1
+            # stepped profile: tread (light, flat) then riser (darker, vertical)
+            up = y1 < y0
+            ty = min(y0, y1)
+            poly(ctx, [(x0, ty), (x1, ty), (x1, ty + th * 0.55), (x0, ty + th * 0.55)])
+            fill(ctx, hexc("b9bcc2") if k % 2 == 0 else hexc("aeb2b9"))
+            poly(ctx, [(x0, ty + th * 0.55), (x1, ty + th * 0.55), (x1, max(y0, y1) + th), (x0, max(y0, y1) + th)])
+            fill(ctx, hexc("7d8189"))
+            ctx.set_line_width(2)
+            ctx.set_source_rgba(0.25, 0.26, 0.3, 0.8)
+            ctx.move_to(x1 if up else x0, ty)
+            ctx.line_to(x1 if up else x0, max(y0, y1) + th)
+            ctx.stroke()
+        # landing at the end of the flight
+        rrect(ctx, bx - 40, by - 8, 80, th + 16, 6)
+        fill(ctx, hexc("a7abb2"))
+        # iron railing on the sea side
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(0.1, 0.1, 0.12, 1)
+        m = max(3, int(math.hypot(bx - ax, by - ay) / 70))
+        for k in range(m + 1):
+            px, py = ax + (bx - ax) * k / m, ay + (by - ay) * k / m
+            ctx.move_to(px, py)
+            ctx.line_to(px, py - 48)
+        ctx.move_to(ax, ay - 48)
+        ctx.line_to(bx, by - 48)
         ctx.stroke()
     # jetty block + empty flagpole
     poly(ctx, [(W * 0.0, H * 0.74), (W * 0.62, H * 0.7), (W * 0.7, H * 0.8), (W * 0.0, H * 0.86)])
@@ -773,14 +819,39 @@ def sc_kitchen(ctx, t, o):
     ctx.move_to(wx, wy + wh / 2)
     ctx.line_to(wx + ww, wy + wh / 2)
     ctx.stroke()
-    # stove (cold)
-    sx, sy = W * 0.06, H * 0.47
+    # stove: fire went out, charred logs, a thin thread of smoke still rising
+    sx, sy = W * 0.06, H * 0.51
+    ctx.rectangle(sx + 120, sy - 460, 60, 460)
+    fill(ctx, lin(sx + 120, 0, sx + 180, 0, [(0, hexc("2a2d32")), (1, hexc("15171a"))]))
     rrect(ctx, sx, sy, 300, 260, 14)
-    fill(ctx, lin(sx, 0, sx + 300, 0, [(0, hexc("2f3338")), (1, hexc("15171a"))]))
-    ctx.rectangle(sx + 120, sy - 420, 60, 420)
-    fill(ctx, hexc("1c1e22"))
-    rrect(ctx, sx + 40, sy + 110, 220, 100, 10)
-    fill(ctx, hexc("0c0d10"))
+    fill(ctx, lin(sx, 0, sx + 300, 0, [(0, hexc("3a3f46")), (1, hexc("181a1e"))]))
+    rrect(ctx, sx - 10, sy - 12, 320, 24, 6)
+    fill(ctx, hexc("2a2e34"))
+    for k in (0, 1):
+        rrect(ctx, sx + 30 + k * 220, sy + 255, 20, 30, 4)
+        fill(ctx, hexc("101114"))
+    fbx, fby, fbw, fbh = sx + 40, sy + 100, 220, 120
+    rrect(ctx, fbx, fby, fbw, fbh, 10)
+    fill(ctx, hexc("0a0b0d"))
+    for i, (lx, ly, lw, ang) in enumerate([(fbx + 40, fby + 88, 130, -0.12), (fbx + 70, fby + 72, 120, 0.18), (fbx + 30, fby + 100, 150, 0.02)]):
+        ctx.save()
+        ctx.translate(lx + lw / 2, ly)
+        ctx.rotate(ang)
+        rrect(ctx, -lw / 2, -12, lw, 24, 12)
+        fill(ctx, lin(0, -12, 0, 12, [(0, hexc("4a3a30")), (1, hexc("1c1512"))]))
+        ellipse(ctx, lw / 2 - 4, 0, 9, 11)
+        fill(ctx, hexc("6b5a4e"))
+        ctx.set_source_rgba(0.55, 0.55, 0.55, 0.5)
+        ellipse(ctx, -lw * 0.15, -8, lw * 0.25, 5)
+        ctx.fill()
+        ctx.restore()
+    ellipse(ctx, fbx + fbw / 2, fby + fbh - 8, fbw * 0.42, 10)
+    fill(ctx, (0.6, 0.6, 0.6, 0.45))
+    for i in range(7):
+        k = ((t * 0.18 + i / 7) % 1.0)
+        ctx.set_source_rgba(0.75, 0.78, 0.82, 0.22 * (1 - k) * min(1, k * 5))
+        ellipse(ctx, fbx + fbw * 0.55 + math.sin(t * 1.3 + i) * 18 + k * 30, fby + 60 - k * 260, 14 + 30 * k, 10 + 18 * k)
+        ctx.fill()
     # wall clock (stopped) -- kept still on purpose
     cx, cy, r = W * 0.72, H * 0.2, 95
     ctx.arc(cx, cy, r + 14, 0, TAU)
@@ -809,29 +880,60 @@ def sc_kitchen(ctx, t, o):
     for lx, ly in [(tx + 60, ty + 140), (tx + 600, ty + 85), (tx + 520, ty - 30)]:
         ctx.rectangle(lx - 12, ly, 24, 260)
         fill(ctx, hexc("3b2718"))
-    for px, py in [(tx + 170, ty + 50), (tx + 330, ty + 30), (tx + 480, ty + 5)]:
-        ellipse(ctx, px, py, 70, 26)
-        fill(ctx, hexc("e9e6df"))
-        ellipse(ctx, px - 8, py - 2, 34, 12)
-        fill(ctx, hexc("8b5a3c"))
-        ellipse(ctx, px + 20, py + 2, 16, 7)
-        fill(ctx, hexc("d4b14a"))
-    # chair knocked over
-    cx2, cy2 = W * 0.22, H * 0.86
-    ctx.save()
-    ctx.translate(cx2, cy2)
-    ctx.rotate(-1.45)
-    ctx.rectangle(-90, -20, 180, 26)
-    fill(ctx, P["wood1"])
-    for k in (-80, 70):
-        ctx.rectangle(k, 6, 16, 120)
-        fill(ctx, P["wood0"])
-    ctx.rectangle(-90, -170, 22, 160)
-    fill(ctx, P["wood0"])
+    for j, (px, py) in enumerate([(tx + 170, ty + 50), (tx + 330, ty + 30), (tx + 480, ty + 5)]):
+        ellipse(ctx, px, py + 4, 74, 28)
+        fill(ctx, (0, 0, 0, 0.25))
+        ellipse(ctx, px, py, 72, 27)
+        fill(ctx, hexc("ecebe6"))
+        ellipse(ctx, px, py, 52, 19)
+        fill(ctx, hexc("dcdad3"))
+        # salad: lettuce leaves, tomato slices, onion rings (half eaten: one plate emptier)
+        leaves = 6 if j != 1 else 3
+        for q in range(leaves):
+            a_ = q / leaves * TAU + j
+            ellipse(ctx, px + math.cos(a_) * 22, py + math.sin(a_) * 7, 20, 9)
+            fill(ctx, hexc("6aa84f") if q % 2 else hexc("8cc56a"))
+        for q in range(3 if j != 1 else 1):
+            tx2, ty2 = px - 16 + q * 15, py - 3 + (q % 2) * 6
+            ellipse(ctx, tx2, ty2, 10, 5.5)
+            fill(ctx, hexc("d9412f"))
+            ellipse(ctx, tx2, ty2, 6, 3.2)
+            fill(ctx, hexc("f0816e"))
+        ctx.set_line_width(2.2)
+        for q in range(2):
+            ctx.set_source_rgba(0.86, 0.75, 0.88, 1)
+            ellipse(ctx, px + 14 - q * 26, py + 2 + q * 3, 9, 4)
+            ctx.stroke()
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(0.7, 0.72, 0.75, 1)
+        ctx.move_to(px + 60, py + 14)
+        ctx.line_to(px + 92, py - 4)
+        ctx.stroke()
+    # chair knocked over: lying on its back, legs toward the viewer
+    cx2, cy2 = W * 0.2, H * 0.83
+    ellipse(ctx, cx2 + 40, cy2 + 70, 190, 26)
+    fill(ctx, (0, 0, 0, 0.3))
+    wood_l, wood_d = hexc("8a5d3c"), hexc("5a3b28")
+    # backrest flat on the floor
+    poly(ctx, [(cx2 - 170, cy2 + 40), (cx2 + 10, cy2 + 10), (cx2 + 30, cy2 + 52), (cx2 - 150, cy2 + 82)])
+    fill(ctx, wood_d)
     for k in range(3):
-        ctx.rectangle(-90 + 30 + k * 0, -150 + k * 50, 100, 12)
-        fill(ctx, P["wood1"])
-    ctx.restore()
+        f = 0.25 + k * 0.25
+        x0 = cx2 - 170 + 180 * f
+        poly(ctx, [(x0 - 6, cy2 + 40 - 30 * f), (x0 + 8, cy2 + 40 - 30 * f), (x0 + 28, cy2 + 82 - 30 * f), (x0 + 14, cy2 + 82 - 30 * f)])
+        fill(ctx, wood_l)
+    # seat standing up vertically
+    poly(ctx, [(cx2 + 10, cy2 + 10), (cx2 + 30, cy2 + 52), (cx2 + 34, cy2 - 120), (cx2 + 14, cy2 - 150)])
+    fill(ctx, lin(cx2, 0, cx2 + 40, 0, [(0, wood_l), (1, wood_d)]))
+    # four legs sticking out toward the viewer
+    for (lx, ly) in [(cx2 + 24, cy2 + 40), (cx2 + 30, cy2 - 105), (cx2 + 18, cy2 + 25), (cx2 + 22, cy2 - 130)]:
+        rrect(ctx, lx, ly - 9, 150, 18, 6)
+        fill(ctx, lin(0, ly - 9, 0, ly + 9, [(0, wood_l), (1, wood_d)]))
+    ctx.set_line_width(8)
+    ctx.set_source_rgba(*wood_d)
+    ctx.move_to(cx2 + 120, cy2 + 40)
+    ctx.line_to(cx2 + 125, cy2 - 105)
+    ctx.stroke()
     # cold blue light from the window
     poly(ctx, [(wx, wy), (wx + ww, wy), (wx + ww + 500, H * 0.9), (wx + 100, H * 0.95)])
     fill(ctx, lin(0, wy, 0, H, [(0, (0.6, 0.75, 0.95, 0.12)), (1, (0.6, 0.75, 0.95, 0.0))]))
@@ -839,44 +941,58 @@ def sc_kitchen(ctx, t, o):
 
 def sc_tower(ctx, t, o):
     sky(ctx, hexc("05080f"), hexc("1f2c42"), H)
-    clouds(ctx, t, 200, 8, (0.08, 0.11, 0.17, 0.9), 22, 1.4, 11.0)
-    clouds(ctx, t, 600, 6, (0.12, 0.16, 0.24, 0.7), 30, 1.1, 13.0)
-    # converging tower seen from below
-    poly(ctx, [(W * 0.12, H + 20), (W * 0.88, H + 20), (W * 0.62, H * 0.3), (W * 0.38, H * 0.3)])
-    fill(ctx, lin(W * 0.12, 0, W * 0.88, 0, [(0, P["white0"]), (0.55, P["white0"]), (0.56, P["white1"]), (1, hexc("7c8593"))]))
-    rrect(ctx, W * 0.47, H * 0.58, 56, 90, 8)
+    clouds(ctx, t, 140, 8, (0.08, 0.11, 0.17, 0.9), 22, 1.4, 11.0)
+    clouds(ctx, t, 560, 6, (0.12, 0.16, 0.24, 0.7), 30, 1.1, 13.0)
+    # tower seen from below, converging toward the top
+    poly(ctx, [(W * 0.1, H + 20), (W * 0.9, H + 20), (W * 0.64, H * 0.42), (W * 0.36, H * 0.42)])
+    fill(ctx, lin(W * 0.1, 0, W * 0.9, 0, [(0, P["white0"]), (0.55, P["white0"]), (0.56, P["white1"]), (1, hexc("7c8593"))]))
+    rrect(ctx, W * 0.47, H * 0.62, 56, 90, 8)
     fill(ctx, hexc("ffcf7a") if o.get("window_lit", True) else hexc("1a1f28"))
     if o.get("window_lit", True):
-        glow(ctx, W * 0.47 + 28, H * 0.58 + 45, 160, hexc("ffc46b"), 0.3)
-    ctx.rectangle(W * 0.3, H * 0.27, W * 0.4, 30)
+        glow(ctx, W * 0.47 + 28, H * 0.62 + 45, 160, hexc("ffc46b"), 0.3)
+    # gallery floor + railing
+    poly(ctx, [(W * 0.24, H * 0.43), (W * 0.76, H * 0.43), (W * 0.72, H * 0.4), (W * 0.28, H * 0.4)])
     fill(ctx, P["night0"])
-    ctx.rectangle(W * 0.36, H * 0.17, W * 0.28, H * 0.1)
-    fill(ctx, lin(W * 0.36, 0, W * 0.64, 0, [(0, hexc("3a4a60")), (1, hexc("1a2230"))]))
-    # a shadow passes behind the lantern glass
-    sxp = W * 0.36 + ((t * 0.25) % 1) * W * 0.28
+    ctx.set_line_width(5)
+    ctx.set_source_rgba(*P["night0"])
+    for k in range(13):
+        xx = W * 0.25 + k * W * 0.5 / 12
+        ctx.move_to(xx, H * 0.405)
+        ctx.line_to(xx, H * 0.35)
+    ctx.move_to(W * 0.25, H * 0.35)
+    ctx.line_to(W * 0.75, H * 0.35)
+    ctx.stroke()
+    # lantern room (dark glass), a shadow moves inside
+    ctx.rectangle(W * 0.33, H * 0.25, W * 0.34, H * 0.15)
+    fill(ctx, lin(W * 0.33, 0, W * 0.67, 0, [(0, hexc("3a4a60")), (1, hexc("1a2230"))]))
     if o.get("shadow", True):
+        sxp = W * 0.33 + (0.5 + 0.5 * math.sin(t * 0.7)) * W * 0.34
         ctx.save()
-        ctx.rectangle(W * 0.36, H * 0.17, W * 0.28, H * 0.1)
+        ctx.rectangle(W * 0.33, H * 0.25, W * 0.34, H * 0.15)
         ctx.clip()
-        ellipse(ctx, sxp, H * 0.23, 40, 90)
-        fill(ctx, (0, 0, 0, 0.75))
+        ellipse(ctx, sxp, H * 0.33, 45, 120)
+        fill(ctx, (0, 0, 0, 0.8))
+        ellipse(ctx, sxp, H * 0.27, 30, 34)
+        fill(ctx, (0, 0, 0, 0.8))
         ctx.restore()
     ctx.set_source_rgba(*P["night0"])
-    ctx.set_line_width(6)
+    ctx.set_line_width(7)
     for k in range(5):
-        xx = W * 0.36 + k * W * 0.07
-        ctx.move_to(xx, H * 0.17)
-        ctx.line_to(xx, H * 0.27)
+        xx = W * 0.33 + k * W * 0.34 / 4
+        ctx.move_to(xx, H * 0.25)
+        ctx.line_to(xx, H * 0.4)
     ctx.stroke()
-    poly(ctx, [(W * 0.33, H * 0.17), (W * 0.67, H * 0.17), (W * 0.5, H * 0.1)])
+    poly(ctx, [(W * 0.3, H * 0.25), (W * 0.7, H * 0.25), (W * 0.5, H * 0.17)])
+    fill(ctx, P["night0"])
+    ctx.arc(W * 0.5, H * 0.165, 14, 0, TAU)
     fill(ctx, P["night0"])
 
 
 def sc_gate(ctx, t, o):
     sky(ctx, hexc("1b2638"), hexc("4d5d75"), H * 0.5)
     clouds(ctx, t, 220, 7, (0.13, 0.17, 0.25, 0.85), 12, 1.3, 14.0)
-    lighthouse(ctx, W * 0.66, H * 0.62, 900, lit=False, t=t)
-    cottage(ctx, W * 0.05, H * 0.66, 560, 330)
+    lighthouse(ctx, W * 0.78, H * 0.69, 900, lit=False, t=t)
+    cottage(ctx, -W * 0.05, H * 0.67, 560, 330)
     # ground
     ctx.rectangle(0, H * 0.66, W, H * 0.34)
     fill(ctx, lin(0, H * 0.66, 0, H, [(0, hexc("3f4a3a")), (1, hexc("1e241c"))]))

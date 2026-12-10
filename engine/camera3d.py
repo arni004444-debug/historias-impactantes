@@ -74,13 +74,15 @@ class Shot:
         self.water = None
         if water:
             m = ((hsv[:, :, 0] > 85) & (hsv[:, :, 0] < 135) & (hsv[:, :, 1] > 25)).astype(np.float32)
-            m *= (self.gy > H * 0.3).astype(np.float32) * (Dd < 0.85)
+            m *= (self.gy > H * 0.3).astype(np.float32) * (Dd < 0.45)
+            m = cv2.erode(m, np.ones((25, 25), np.uint8))
             self.water = cv2.GaussianBlur(m, (0, 0), 9)
         self.sky = None
         if sky:
             m = (Dd < 0.06).astype(np.float32) * (self.gy < H * 0.6).astype(np.float32)
             self.sky = cv2.GaussianBlur(m, (0, 0), 15)
-        self.breath = breath
+        self.breath = 0.0  # disabled: it deformed faces
+        self.sky = None    # disabled: it bent buildings
 
     def frame(self, p, shake=0.0, t=0.0):
         tx, ty, z, e = self.params(p)
@@ -88,25 +90,15 @@ class Shot:
         cx, cy = W / 2.0, H * 0.5
         # backward map: source = dest shifted by depth-scaled parallax
         # near pixels (D~1) move/scale more than far ones (D~0)
-        par = 0.35 + 0.65 * D  # far layers still move a little
-        # approximate: use depth sampled at destination location (works for moderate motion)
+        # RIGID camera: the whole picture moves as one, so faces and bodies never stretch or wobble.
         Dd = D[int(self.oy):int(self.oy) + H, int(self.ox):int(self.ox) + W] if D.shape[0] >= H else cv2.resize(D, (W, H))
-        pard = 0.35 + 0.65 * Dd
-        scale = 1.0 + z * (0.5 + 1.5 * Dd)
-        b = getattr(self, "breath", 0.0)
-        if b:
-            # near layers (characters, objects in front) gently breathe / sway
-            scale = scale + b * np.clip(Dd - 0.45, 0, 1) * math.sin(t * 2.2)
-        sx = cx + (self.gx - cx) / scale - tx * pard + self.ox
-        sy = cy + (self.gy - cy) / scale - ty * pard + self.oy
-        if b:
-            sx = sx + 2.5 * np.clip(Dd - 0.45, 0, 1) * math.sin(t * 1.3)
+        scale = 1.0 + z * 1.2
+        sx = cx + (self.gx - cx) / scale - tx * 0.8 + self.ox
+        sy = cy + (self.gy - cy) / scale - ty * 0.8 + self.oy
         if getattr(self, "water", None) is not None:
             wv = self.water
-            sx = sx + wv * (3.2 * np.sin(self.gy / 14.0 + t * 2.6) + 1.6 * np.sin(self.gx / 37.0 - t * 1.7))
-            sy = sy + wv * (2.4 * np.sin(self.gx / 22.0 + t * 2.1))
-        if getattr(self, "sky", None) is not None:
-            sx = sx - self.sky * (p * 10.0)
+            sx = sx + wv * (2.6 * np.sin(self.gy / 14.0 + t * 2.6) + 1.3 * np.sin(self.gx / 37.0 - t * 1.7))
+            sy = sy + wv * (1.8 * np.sin(self.gx / 22.0 + t * 2.1))
         if shake:
             sx += shake * math.sin(t * 64.0) ; sy += shake * math.cos(t * 48.0)
         out = cv2.remap(self.img, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)

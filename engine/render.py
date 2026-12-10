@@ -321,6 +321,27 @@ def flicker_mask(img):
     return np.clip(warm * 3, 0, 1)
 
 
+def vcam(move, k, p):
+    """Rigid camera for vector scenes: returns (pan_x px, pan_y px, zoom)."""
+    e = ease(p)
+    z, tx, ty = 1.04, 0.0, 0.0
+    if move == "dolly_in":
+        z = 1.02 + 0.14 * k * e
+    elif move == "dolly_out":
+        z = 1.16 - 0.14 * k * e
+    elif move == "push_focus":
+        z = 1.03 + 0.09 * k * e
+    elif move in ("truck_left", "orbit_left"):
+        tx, z = 80 * k * (e - 0.5) * 2, 1.1
+    elif move in ("truck_right", "orbit_right"):
+        tx, z = -80 * k * (e - 0.5) * 2, 1.1
+    elif move == "crane_up":
+        ty, z = 90 * k * (e - 0.5) * 2, 1.1
+    elif move == "crane_down":
+        ty, z = -90 * k * (e - 0.5) * 2, 1.1
+    return tx, ty, z
+
+
 def word_time(words, beat, word, default):
     if not word:
         return default
@@ -368,6 +389,10 @@ def main():
         sp = sh["spec"]
         if sp.get("end"):
             sh["end"], sh["bg"] = True, last_real
+            continue
+        if sp.get("vscene"):
+            sh["vec"] = True
+            last_real = sh
             continue
         img, dep = get_img(sp["img"])
         im, dp = prepare(img, dep, crop=sp.get("crop"))
@@ -419,10 +444,75 @@ def main():
     title_cache = {}
     state = {"end_bg": None}
 
+    def actor_state(a, bi, t):
+        a = dict(a)
+        t_in = word_time(words, bi, a.get("word"), bt[bi]["s"])
+        dt = t - t_in
+        if dt < 0 and a.get("enter"):
+            a["alpha"] = 0.0
+            return a
+        en = a.get("enter")
+        u = min(max(dt / 0.5, 0), 1)
+        if en == "slide_up":
+            a["y"] = a["y"] + (1 - L.ease(u)) * 0.6
+        elif en == "slide_left":
+            a["x"] = a["x"] + (1 - L.ease(u)) * 0.8
+        elif en == "slide_right":
+            a["x"] = a["x"] - (1 - L.ease(u)) * 0.8
+        elif en == "pop":
+            k = 0.6 + 0.4 * L.back(min(max(dt / 0.35, 0), 1))
+            a["h"] = a["h"] * k
+        elif en == "fade":
+            a["alpha"] = L.ease(dt / 0.45)
+        if a.get("exit_word"):
+            te = word_time(words, bi, a["exit_word"], 1e9)
+            if t >= te:
+                a["alpha"] = a.get("alpha", 1.0) * (1 - L.ease((t - te) / 0.4))
+        if a.get("arm_word"):
+            ta = word_time(words, bi, a["arm_word"], 1e9)
+            a["arm"] = a.get("arm_to", 0.9) * L.ease((t - ta) / 0.5)
+            if t < ta:
+                a["flare"] = False
+        if a.get("expr_word"):
+            if t >= word_time(words, bi, a["expr_word"], 1e9):
+                a["expr"] = a.get("expr_to", "scared")
+        if a.get("walk"):
+            a["x"] = a["x"] + a["walk"] * dt
+        return a
+
+    def vec_frame(sh, t):
+        import vec
+        sp = sh["spec"]
+        v = sp["vscene"]
+        p = (t - sh["s"]) / max(sh["e"] - sh["s"], 0.1)
+        tx, ty, z = vcam(sp.get("move", "dolly_in"), sp.get("strength", 1.0), p)
+        actors = []
+        for bi in sh["beats"]:
+            src = beats[bi]["vscene"].get("actors", []) if beats[bi].get("vscene") else []
+            if bi != sh["beats"][0] and beats[bi].get("vscene"):
+                actors = []
+            actors += [actor_state(a, bi, t) for a in src]
+        if not actors:
+            actors = [actor_state(a, sh["beats"][0], t) for a in v.get("actors", [])]
+        return vec.render(v["scene"], t, (tx, ty, z, 0.0), actors, dict(v.get("opts", {}), bg_blur=v.get("bg_blur", 0)),
+                          snow=v.get("snow", False))
+
     def render_shot(sh, t):
+        if sh.get("vec"):
+            fr = vec_frame(sh, t)
+            dt = t - sh["s"]
+            zz = 1.0
+            if 0 <= dt < 0.2 and sh is not shots[0]:
+                zz += 0.05 * (1 - ease(dt / 0.2))
+            hx = 3.0 * math.sin(t * 0.83) + 1.6 * math.sin(t * 1.91 + 1.0)
+            hy = 2.6 * math.sin(t * 0.67 + 2.0) + 1.4 * math.sin(t * 2.33)
+            M = cv2.getRotationMatrix2D((W / 2, H / 2), 0.2 * math.sin(t * 0.5), zz * 1.01)
+            M[0, 2] += hx
+            M[1, 2] += hy
+            return cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
         if sh.get("end"):
             if state["end_bg"] is None:
-                src = sh["bg"]["cam"].frame(1.0)
+                src = vec_frame(sh["bg"], sh["s"]) if sh["bg"].get("vec") else sh["bg"]["cam"].frame(1.0)
                 state["end_bg"] = cv2.convertScaleAbs(cv2.GaussianBlur(src, (0, 0), 18), alpha=0.38)
             return state["end_bg"].copy()
         p = (t - sh["s"]) / max(sh["e"] - sh["s"], 0.1)
@@ -476,6 +566,8 @@ def main():
             if ph < 0.05 or 0.08 < ph < 0.1:
                 fr = cv2.addWeighted(fr, 1.0, np.full_like(fr, (255, 230, 210)), 0.35, 0)
         gp, gn = grain[int(t * FPS) % len(grain)]
+        if sh.get("vec"):  # clean vector art: lighter grain
+            gp, gn = gp // 2, gn // 2
         fr = cv2.subtract(cv2.add(fr, gp), gn)
         for f in fx_events:
             dt = t - f["t"]

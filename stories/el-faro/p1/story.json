@@ -1,0 +1,35 @@
+{
+ "story_id": "el-faro",
+ "title": "El faro",
+ "subtitle": "ISLAS FLANNAN · 1900",
+ "part": 1,
+ "voice": "em_alex",
+ "speed": 0.95,
+ "particles": "snow",
+ "ambience": "wind",
+ "cover_image": "img/island.png",
+ "option_a": {"label": "Subes a la torre solo, con el farol", "image": "img/island.png", "crop": [0.25, 0.12, 0.85, 0.5]},
+ "option_b": {"label": "Vuelves al barco a buscar ayuda", "image": "img/flare.png", "crop": [0.0, 0.3, 1.0, 0.95]},
+ "sfx": [
+  {"scene": 5, "word": "bengala", "type": "riser", "offset": -0.3},
+  {"scene": 10, "word": "golpe", "type": "thump", "offset": -0.15},
+  {"scene": 10, "word": "otro", "type": "thump", "offset": -0.1}
+ ],
+ "scenes": [
+  {"image": "img/harbour.png", "text": "Escocia, diciembre de mil novecientos. Eres Joseph Moore, farero de relevo. Llevas once días en tierra, porque la tormenta no deja salir al barco hacia las islas Flannan."},
+  {"image": "img/keepers.png", "text": "Allí, en mitad del Atlántico, tres hombres cuidan del faro. James Ducat. Thomas Marshall. Y Donald MacArthur."},
+  {"image": "img/deck.png", "text": "Pero un barco que pasó cerca avisó de algo extraño: la luz del faro estaba apagada."},
+  {"image": "img/island.png", "text": "El veintiséis de diciembre, por fin, llegáis a la isla."},
+  {"image": "img/jetty.png", "text": "Normalmente, los fareros bajan al muelle a recibiros. Hoy no hay nadie. Ni bandera. Ni cajas preparadas."},
+  {"image": "img/flare.png", "lines": [
+    {"voice": "em_alex", "text": "El capitán hace sonar la sirena. Lanza una bengala. Silencio."},
+    {"voice": "em_santa", "text": "¡Moore! Sube y mira qué está pasando."}
+  ]},
+  {"image": "img/jetty.png", "crop": [0.35, 0.25, 0.95, 0.7], "text": "Subes solo los escalones del acantilado, con el viento empujándote hacia el mar."},
+  {"image": "img/island.png", "crop": [0.2, 0.1, 0.9, 0.55], "text": "La verja está cerrada. La puerta, también. Nadie responde."},
+  {"image": "img/kitchen.png", "text": "Dentro, el fuego lleva días apagado. El reloj se ha parado. Hay comida en los platos."},
+  {"image": "img/kitchen.png", "crop": [0.0, 0.5, 0.75, 1.0], "text": "Y una silla tirada en el suelo. Como si alguien se hubiera levantado de golpe… y hubiera salido corriendo."},
+  {"image": "img/island.png", "crop": [0.33, 0.12, 0.73, 0.42], "text": "Gritas sus nombres. Solo responde el viento. Entonces, desde lo alto de la torre, oyes un golpe seco. Y luego, otro."},
+  {"image": "END", "text": "Alguien está arriba. ¿Qué haces? La A: subes a la torre, solo, con el farol. O la B: vuelves al barco a buscar ayuda. Sígueme para ver la parte dos."}
+ ]
+}

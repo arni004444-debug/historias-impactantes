@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from camera3d import Shot, prepare, ease  # noqa: E402
 from depth import cached as depth_cached  # noqa: E402
 from toon import toon  # noqa: E402
+import layers as L  # noqa: E402
 import sound  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
@@ -370,7 +371,7 @@ def main():
             continue
         img, dep = get_img(sp["img"])
         im, dp = prepare(img, dep, crop=sp.get("crop"))
-        if story.get("toon", True):  # hand-drawn / cel look, applied at screen resolution so strokes keep their size
+        if story.get("toon", False):  # hand-drawn / cel look, applied at screen resolution so strokes keep their size
             key = os.path.join(D, sp["img"]) + ".toon_" + "_".join(str(c) for c in (sp.get("crop") or [0, 0, 1, 1])) + ".png"
             if not os.path.exists(key):
                 cv2.imwrite(key, toon(im))
@@ -430,6 +431,20 @@ def main():
             if f["type"] == "shake" and f["beat"] in sh["beats"] and 0 <= t - f["t"] < 0.6:
                 shake = 16 * (1 - (t - f["t"]) / 0.6)
         fr = sh["cam"].frame(p, shake=shake, t=t)
+        sp = sh["spec"]
+        if sp.get("bg_blur"):
+            k = sp["bg_blur"]
+            small = cv2.resize(fr, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+            fr = cv2.resize(cv2.GaussianBlur(small, (0, 0), k), (W, H), interpolation=cv2.INTER_LINEAR)
+        lays = [dict(l, _t0=bt[bi]["s"]) for bi in sh["beats"] for l in beats[bi].get("layers", [])]
+        if lays:
+            tx, ty, z, _ = sh["cam"].params(p)
+            cam = (tx * 0.8, ty * 0.8, 1.0 + z * 1.2)
+            bidx = {id(l): bi for bi in sh["beats"] for l in beats[bi].get("layers", [])}
+            for bi in sh["beats"]:
+                ls = [dict(l, _t0=bt[bi]["s"]) for l in beats[bi].get("layers", [])]
+                if ls:
+                    L.draw_layers(fr, ls, t, sh["e"], D, lambda b, w, d: word_time(words, b, w, d), bi, cam)
         if sh.get("flicker") is not None:
             fl = 0.82 + 0.18 * (0.6 * math.sin(t * 13.1) + 0.4 * math.sin(t * 29.7 + 1.3))
             fr = np.clip(fr.astype(np.float32) * (1 + (fl - 1) * sh["flicker"][:, :, None] * 1.5), 0, 255).astype(np.uint8)

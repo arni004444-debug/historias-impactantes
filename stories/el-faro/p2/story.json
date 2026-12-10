@@ -77,6 +77,11 @@
      "type": "creak",
      "word": "cruje",
      "offset": 0
+    },
+    {
+     "type": "gate",
+     "word": "hierro",
+     "offset": 0
     }
    ]
   },
@@ -116,7 +121,7 @@
    "move": "truck_right",
    "sfx": [
     {
-     "type": "footsteps",
+     "type": "stairs",
      "word": "paso",
      "offset": 0
     }
@@ -138,7 +143,7 @@
    "move": "push_focus",
    "sfx": [
     {
-     "type": "impact",
+     "type": "bang",
      "word": "golpes"
     }
    ],
@@ -168,15 +173,15 @@
    "move": "dolly_in",
    "sfx": [
     {
-     "type": "impact",
+     "type": "bang",
      "word": "golpe"
     },
     {
-     "type": "impact",
+     "type": "bang",
      "word": "Otro"
     },
     {
-     "type": "impact",
+     "type": "bang",
      "word": "más"
     }
    ],
@@ -217,7 +222,7 @@
    "move": "crane_up",
    "sfx": [
     {
-     "type": "creak",
+     "type": "door",
      "word": "trampilla",
      "offset": 0
     }
@@ -256,8 +261,12 @@
    "move": "push_focus",
    "sfx": [
     {
-     "type": "thump",
+     "type": "bang",
      "word": "golpeando"
+    },
+    {
+     "type": "glass",
+     "word": "rota"
     },
     {
      "type": "gust",
@@ -321,7 +330,7 @@
    "move": "crane_down",
    "sfx": [
     {
-     "type": "creak",
+     "type": "paper",
      "word": "diario",
      "offset": 0
     }
@@ -348,6 +357,13 @@
      "y": 0.53,
      "r": 0.07,
      "word": "quince"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "última",
+     "offset": 0
     }
    ]
   },
@@ -459,7 +475,7 @@
    ]
   },
   {
-   "text": "Entonces… ¿por qué escribirían eso?",
+   "text": "Entonces, ¿por qué escribirían eso?",
    "vscene": {
     "scene": "lamp",
     "actors": [
@@ -473,7 +489,8 @@
     "bg_blur": 5,
     "opts": {}
    },
-   "move": "push_focus"
+   "move": "push_focus",
+   "seed": 1252
   },
   {
    "text": "Sales a la galería. El viento casi te tira.",

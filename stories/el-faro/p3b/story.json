@@ -15,7 +15,7 @@
  "branch": "B",
  "beats": [
   {
-   "text": "Elegisteis la B. Te quedas en la torre.",
+   "text": "En el vídeo anterior elegisteis la opción B: quedarte en la torre y encender el faro.",
    "vscene": {
     "scene": "lamp",
     "actors": [

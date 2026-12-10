@@ -10,5 +10,28 @@
   "parts": []
  },
  "finished_stories": [],
- "schedule": ["14:00 Europe/Madrid", "21:30 Europe/Madrid"]
+ "schedule": [
+  "14:00 Europe/Madrid",
+  "21:30 Europe/Madrid"
+ ],
+ "last_part_published": 1,
+ "published": [
+  {
+   "part": 1,
+   "date": "2026-12-10",
+   "instagram": {
+    "media_id": "18237782878322129",
+    "comment_a": "18122348464792317",
+    "comment_b": "17977478778195299"
+   },
+   "youtube": {
+    "video_id": "hhrnnJO9-H4",
+    "url": "https://www.youtube.com/watch?v=hhrnnJO9-H4"
+   },
+   "options": {
+    "A": "Subes a la torre solo, con el farol",
+    "B": "Vuelves al barco a buscar ayuda"
+   }
+  }
+ ]
 }

@@ -219,6 +219,59 @@ def lighthouse(ctx, x, base, h, lit=False, t=0.0, beam=False):
             ctx.restore()
 
 
+def station(ctx, tx, base, th, t=0.0, lit=False, house_lit=False):
+    """The Flannan lighthouse station, always the same design: white tower (height th) with the long, low
+    keepers' house attached to its left side. (tx, base) = centre of the tower base on the ground."""
+    hw, hh = th * 0.78, th * 0.2
+    hx = tx - th * 0.17 - hw + th * 0.02
+    # house body
+    ctx.rectangle(hx, base - hh, hw, hh)
+    fill(ctx, lin(hx, 0, hx + hw, 0, [(0, hexc("d6d9de")), (1, hexc("a9afb8"))]))
+    # roof
+    poly(ctx, [(hx - th * 0.03, base - hh), (hx + hw + th * 0.01, base - hh), (hx + hw - th * 0.06, base - hh - th * 0.1), (hx + th * 0.04, base - hh - th * 0.1)])
+    fill(ctx, lin(0, base - hh - th * 0.1, 0, base - hh, [(0, hexc("2b313c")), (1, hexc("434b58"))]))
+    # chimney
+    ctx.rectangle(hx + hw * 0.18, base - hh - th * 0.15, th * 0.04, th * 0.07)
+    fill(ctx, hexc("3a404b"))
+    # windows + door
+    for k in range(3):
+        ctx.rectangle(hx + hw * (0.12 + k * 0.27), base - hh * 0.72, hw * 0.1, hh * 0.38)
+        fill(ctx, hexc("ffcf7a") if house_lit else hexc("1c222c"))
+    ctx.rectangle(hx + hw * 0.82, base - hh * 0.7, hw * 0.09, hh * 0.7)
+    fill(ctx, P["wood0"])
+    # garden wall in front
+    ctx.rectangle(hx - th * 0.05, base - hh * 0.22, hw + th * 0.05, hh * 0.22)
+    fill(ctx, hexc("8b9098"))
+    lighthouse(ctx, tx, base, th, lit=lit, t=t)
+
+
+def island_mass(ctx, cx, top, w, t=0.0, grass=True, lit=False, station_scale=1.0):
+    """Big rocky island: steep faceted cliffs, grassy plateau on top, the station standing on the plateau."""
+    h = w * 0.42
+    sea_y = top + h
+    pts = [(cx - w * 0.62, sea_y), (cx - w * 0.55, top + h * 0.55), (cx - w * 0.46, top + h * 0.22), (cx - w * 0.36, top + h * 0.06),
+           (cx - w * 0.15, top), (cx + w * 0.12, top - h * 0.02), (cx + w * 0.34, top + h * 0.05), (cx + w * 0.46, top + h * 0.2),
+           (cx + w * 0.55, top + h * 0.5), (cx + w * 0.63, sea_y)]
+    poly(ctx, pts)
+    fill(ctx, lin(0, top, 0, sea_y, [(0, P["rock2"]), (1, P["rock0"])]))
+    rnd = np.random.default_rng(21)
+    for i in range(len(pts) - 1):
+        (ax, ay), (bx, by) = pts[i], pts[i + 1]
+        for j in range(3):
+            fy = 0.25 + j * 0.25
+            px, py = ax + (bx - ax) * 0.5, ay + (sea_y - ay) * fy
+            r = w * 0.05
+            poly(ctx, [(px - r, py), (px - r * 0.2, py - r * 0.9), (px + r * 0.8, py - r * 0.3), (px + r * 0.5, py + r * 0.6)])
+            ctx.set_source_rgba(1, 1, 1, 0.06) if (i + j) % 2 else ctx.set_source_rgba(0, 0, 0, 0.14)
+            ctx.fill()
+    if grass:
+        gp = [(cx - w * 0.38, top + h * 0.07), (cx - w * 0.15, top), (cx + w * 0.12, top - h * 0.02), (cx + w * 0.34, top + h * 0.05)]
+        poly(ctx, gp + [(cx + w * 0.3, top + h * 0.11), (cx, top + h * 0.06), (cx - w * 0.33, top + h * 0.13)])
+        fill(ctx, lin(0, top - h * 0.02, 0, top + h * 0.13, [(0, hexc("6e8a5a")), (1, hexc("3e5536"))]))
+    th = w * 0.5 * station_scale
+    station(ctx, cx + w * 0.1, top + h * 0.03, th, t=t, lit=lit)
+
+
 def cottage(ctx, x, base, w, h, lit=False):
     ctx.rectangle(x, base - h, w, h)
     fill(ctx, lin(x, 0, x + w, 0, [(0, hexc("8d8f94")), (1, hexc("63666d"))]))
@@ -568,23 +621,13 @@ def sc_island(ctx, t, o):
     clouds(ctx, t, 260, 8, (0.09, 0.13, 0.2, 0.9), 10, 1.3, 1.0)
     clouds(ctx, t, 520, 6, (0.18, 0.24, 0.33, 0.75), 16, 1.0, 4.0)
     sea(ctx, t, H * 0.6, [P["sea2"], P["sea1"], P["sea0"]], amp=16)
-    ix = W * 0.55
-    rocks(ctx, [(ix - 330, H * 0.66), (ix - 250, H * 0.58), (ix - 160, H * 0.5), (ix - 60, H * 0.46), (ix + 60, H * 0.45),
-                (ix + 170, H * 0.5), (ix + 260, H * 0.57), (ix + 340, H * 0.65)], H * 0.72, ix - 380, ix + 400, 2)
-    # terrace for the cottage, rock continues down to the slope (nothing floats)
-    poly(ctx, [(ix - 300, H * 0.513), (ix - 120, H * 0.513), (ix - 90, H * 0.56), (ix - 150, H * 0.6), (ix - 330, H * 0.6), (ix - 345, H * 0.56)])
-    fill(ctx, lin(0, H * 0.51, 0, H * 0.6, [(0, P["rock2"]), (1, P["rock1"])]))
-    poly(ctx, [(ix - 300, H * 0.513), (ix - 120, H * 0.513), (ix - 128, H * 0.522), (ix - 296, H * 0.522)])
-    fill(ctx, hexc("5b616c"))
-    cottage(ctx, ix - 280, H * 0.514, 130, 72)
-    poly(ctx, [(ix - 110, H * 0.472), (ix + 110, H * 0.472), (ix + 130, H * 0.49), (ix - 130, H * 0.49)])
-    fill(ctx, P["rock1"])
-    lighthouse(ctx, ix, H * 0.478, 430, lit=o.get("lit", False), t=t)
+    island_mass(ctx, W * 0.5, H * 0.42, W * 1.2, t, lit=o.get("lit", False), station_scale=0.85)
+    ix = W * 0.5
     # splash at rocks
     for i in range(3):
         k = (t * 0.6 + i / 3) % 1
         ctx.set_source_rgba(0.85, 0.9, 0.95, 0.5 * (1 - k))
-        ellipse(ctx, ix - 340 + i * 330, H * 0.68 - k * 90, 40 + 60 * k, 20 + 40 * k)
+        ellipse(ctx, W * (0.05 + 0.45 * i), H * 0.7 - k * 90, 40 + 60 * k, 20 + 40 * k)
         ctx.fill()
     sea(ctx, t + 3, H * 0.7, [P["sea1"], P["sea0"]], amp=22, bands=3, speed=1.3)
     if o.get("fg"):  # rocky shore in the foreground where a character can stand
@@ -623,7 +666,13 @@ def sc_harbour(ctx, t, o):
     # breakwater + harbour lighthouse standing on it
     poly(ctx, [(W * 0.66, H * 0.535), (W * 0.72, H * 0.5), (W * 0.93, H * 0.5), (W * 1.02, H * 0.535)])
     fill(ctx, lin(0, H * 0.5, 0, H * 0.535, [(0, hexc("5a5e66")), (1, hexc("33363c"))]))
-    lighthouse(ctx, W * 0.82, H * 0.505, 230, lit=True, t=t, beam=True)
+    # small harbour beacon on the breakwater (not the island lighthouse)
+    ctx.rectangle(W * 0.8, H * 0.43, 34, H * 0.075)
+    fill(ctx, lin(W * 0.8, 0, W * 0.8 + 34, 0, [(0, hexc("c74b3d")), (1, hexc("8e2f26"))]))
+    ctx.rectangle(W * 0.8 - 6, H * 0.415, 46, 22)
+    fill(ctx, hexc("1a1d24"))
+    fl = 0.6 + 0.4 * (math.sin(t * 3.0) > 0)
+    glow(ctx, W * 0.8 + 17, H * 0.425, 120 * fl, hexc("ffcf7a"), 0.5)
     # stone quay on the left with the houses standing on it
     poly(ctx, [(-20, H * 0.505), (W * 0.42, H * 0.505), (W * 0.45, H * 0.545), (-20, H * 0.56)])
     fill(ctx, lin(0, H * 0.5, 0, H * 0.56, [(0, hexc("5d6168")), (1, hexc("2f3237"))]))
@@ -658,10 +707,9 @@ def sc_hill(ctx, t, o):
     clouds(ctx, t, 300, 7, (0.45, 0.52, 0.62, 0.7), 12, 1.4, 3.0)
     clouds(ctx, t, 520, 5, (0.55, 0.62, 0.72, 0.6), 18, 1.0, 6.0)
     sea(ctx, t, H * 0.57, [hexc("5b708b"), hexc("3a4d66")], amp=6, bands=3)
-    lighthouse(ctx, W * 0.62, H * 0.575, 560, lit=False, t=t)
-    cottage(ctx, W * 0.14, H * 0.565, 230, 150)
-    ctx.move_to(-20, H * 0.56)
-    ctx.curve_to(W * 0.3, H * 0.5, W * 0.7, H * 0.52, W + 20, H * 0.58)
+    station(ctx, W * 0.66, H * 0.575, 600, t=t)
+    ctx.move_to(-20, H * 0.6)
+    ctx.curve_to(W * 0.3, H * 0.575, W * 0.7, H * 0.565, W + 20, H * 0.6)
     ctx.line_to(W + 20, H + 20)
     ctx.line_to(-20, H + 20)
     ctx.close_path()
@@ -690,9 +738,7 @@ def sc_deck(ctx, t, o):
     ctx.rotate(roll)
     ctx.translate(-W / 2, -H * 0.55)
     sea(ctx, t, H * 0.5, [hexc("22374f"), hexc("13233a"), hexc("08111e")], amp=16)
-    ix = W * 0.68
-    rocks(ctx, [(ix - 150, H * 0.52), (ix - 90, H * 0.48), (ix - 20, H * 0.46), (ix + 60, H * 0.47), (ix + 150, H * 0.52)], H * 0.53, ix - 170, ix + 170, 1)
-    lighthouse(ctx, ix - 10, H * 0.465, 150, lit=False, t=t)
+    island_mass(ctx, W * 0.66, H * 0.462, W * 0.42, t, lit=False)
     ctx.restore()
     # deck + railing (foreground, rolls a bit more)
     ctx.save()
@@ -991,8 +1037,7 @@ def sc_tower(ctx, t, o):
 def sc_gate(ctx, t, o):
     sky(ctx, hexc("1b2638"), hexc("4d5d75"), H * 0.5)
     clouds(ctx, t, 220, 7, (0.13, 0.17, 0.25, 0.85), 12, 1.3, 14.0)
-    lighthouse(ctx, W * 0.78, H * 0.69, 900, lit=False, t=t)
-    cottage(ctx, -W * 0.05, H * 0.67, 560, 330)
+    station(ctx, W * 0.8, H * 0.69, 960, t=t)
     # ground
     ctx.rectangle(0, H * 0.66, W, H * 0.34)
     fill(ctx, lin(0, H * 0.66, 0, H, [(0, hexc("3f4a3a")), (1, hexc("1e241c"))]))

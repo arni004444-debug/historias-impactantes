@@ -31,7 +31,18 @@
    "options": {
     "A": "Subes a la torre solo, con el farol",
     "B": "Vuelves al barco a buscar ayuda"
-   }
+   },
+   "winner": "A"
   }
- ]
+ ],
+ "next": {
+  "part": 2,
+  "branch": "A",
+  "folder": "stories/el-faro/p2",
+  "publish_at": "2026-12-10 21:30 Europe/Madrid",
+  "options": {
+   "A": "Bajas corriendo al embarcadero oeste",
+   "B": "Te quedas en la torre y enciendes el faro"
+  }
+ }
 }

@@ -199,13 +199,19 @@
    "text": "Empujas la trampilla de la linterna…",
    "vscene": {
     "scene": "lamp",
-    "actors": [],
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.5,
+      "y": 1.08,
+      "h": 0.55,
+      "view": "back",
+      "lantern": true,
+      "enter": "slide_up"
+     }
+    ],
     "opts": {
-     "zoom": 1.3,
-     "focus": [
-      0.5,
-      0.7
-     ]
+     "zoom": 1.0
     }
    },
    "move": "crane_up",
@@ -241,7 +247,7 @@
     "actors": [],
     "opts": {
      "focus": [
-      0.9,
+      0.3,
       0.25
      ],
      "zoom": 1.4
@@ -261,7 +267,7 @@
    "fx": [
     {
      "type": "circle",
-     "x": 0.9,
+     "x": 0.3,
      "y": 0.25,
      "r": 0.12,
      "word": "rota"
@@ -380,7 +386,8 @@
      "zoom": 1.7
     }
    },
-   "move": "truck_right"
+   "move": "truck_right",
+   "caption_y": 1000
   },
   {
    "text": "Tormenta terminada. Mar en calma. Dios está sobre todo.",
@@ -403,7 +410,8 @@
      "word": "Dios",
      "offset": -0.4
     }
-   ]
+   ],
+   "caption_y": 1290
   },
   {
    "text": "Pero esa noche, no hubo ninguna calma.",

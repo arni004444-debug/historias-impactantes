@@ -1221,20 +1221,19 @@ def sc_lamp(ctx, t, o):
         poly(ctx, [(x + 40, 0), (x + 90, 0), (x + 20, H * 0.78), (x - 30, H * 0.78)])
         fill(ctx, (0.8, 0.88, 1, 0.04))
     # the broken pane (top right), swinging and banging
-    hx, hy, pw, ph = W * 0.8 + 14, H * 0.06 + 22, W / 5 - 28, H * 0.44 - H * 0.06 - 22
-    bang = abs(math.sin(t * 2.3)) ** 0.35
-    open_k = 0.15 + 0.75 * bang
+    hx, hy, pw, ph = W * 0.2 + 14, H * 0.06 + 22, W / 5 - 28, H * 0.44 - H * 0.06 - 22
+    open_k = 0.45 + 0.35 * math.sin(t * 2.3)
     ctx.rectangle(hx, hy, pw, ph)
-    fill(ctx, (0.02, 0.03, 0.05, 0.55))
+    fill(ctx, (0.01, 0.015, 0.03, 0.9))
     w2 = pw * (1 - open_k)
     poly(ctx, [(hx, hy), (hx + w2, hy - 30 * open_k), (hx + w2, hy + ph + 30 * open_k), (hx, hy + ph)])
-    fill(ctx, (0.65, 0.75, 0.9, 0.55))
+    fill(ctx, (0.72, 0.8, 0.94, 0.7))
     ctx.set_source_rgba(0.05, 0.06, 0.08, 1)
     ctx.set_line_width(14)
     poly(ctx, [(hx, hy), (hx + w2, hy - 30 * open_k), (hx + w2, hy + ph + 30 * open_k), (hx, hy + ph)])
     ctx.stroke()
     # crack lines on the pane
-    ctx.set_line_width(2)
+    ctx.set_line_width(4)
     ctx.set_source_rgba(0.9, 0.95, 1, 0.5)
     for (a, b) in [((0.2, 0.3), (0.6, 0.1)), ((0.2, 0.3), (0.7, 0.55)), ((0.2, 0.3), (0.1, 0.8))]:
         ctx.move_to(hx + w2 * a[0], hy + ph * a[1])

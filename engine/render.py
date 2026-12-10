@@ -624,7 +624,7 @@ def main():
                     if t >= words[j]["s"] - 0.03:
                         active = j
                 cb, ca = caps.render(idxs, active)
-                y = 470 if in_end else 420
+                y = sh.get("spec", {}).get("caption_y", 470 if in_end else 420)
                 blit(fr, cb, ca, (W - ca.shape[1]) // 2, y - ca.shape[0] // 2)
                 break
         if cover is not None and t < 0.45:

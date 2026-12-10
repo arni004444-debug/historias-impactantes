@@ -242,7 +242,7 @@ def station(ctx, tx, base, th, t=0.0, lit=False, house_lit=False):
     # garden wall in front
     ctx.rectangle(hx - th * 0.05, base - hh * 0.22, hw + th * 0.05, hh * 0.22)
     fill(ctx, hexc("8b9098"))
-    lighthouse(ctx, tx, base, th, lit=lit, t=t)
+    lighthouse(ctx, tx, base, th, lit=lit, t=t, beam=lit)
 
 
 def island_mass(ctx, cx, top, w, t=0.0, grass=True, lit=False, station_scale=1.0):
@@ -269,7 +269,7 @@ def island_mass(ctx, cx, top, w, t=0.0, grass=True, lit=False, station_scale=1.0
         poly(ctx, gp + [(cx + w * 0.3, top + h * 0.11), (cx, top + h * 0.06), (cx - w * 0.33, top + h * 0.13)])
         fill(ctx, lin(0, top - h * 0.02, 0, top + h * 0.13, [(0, hexc("6e8a5a")), (1, hexc("3e5536"))]))
     th = w * 0.5 * station_scale
-    station(ctx, cx + w * 0.1, top + h * 0.03, th, t=t, lit=lit)
+    station(ctx, cx + w * 0.1, top + h * 0.03, th, t=t, lit=lit, house_lit=lit)
 
 
 def cottage(ctx, x, base, w, h, lit=False):
@@ -332,6 +332,10 @@ CHAR = {
                    stubble=False, skin=hexc("f0c4a0"), skin2=hexc("cf9a78"), age=0.35, badge=True),
     "donald": dict(coat=hexc("1f2b4a"), coat2=hexc("151d33"), cap=hexc("161c2c"), hair=hexc("a9adb3"), beard=None, moustache=hexc("b8bcc2"),
                    stubble=False, skin=hexc("dcaa86"), skin2=hexc("b98363"), age=0.75, badge=True),
+    "sailor1": dict(coat=hexc("3a4640"), coat2=hexc("26302b"), cap=hexc("20262e"), hair=hexc("4a2e1c"), beard=hexc("5a3a22"),
+                    stubble=False, skin=hexc("e0ad88"), skin2=hexc("bf8565"), age=0.3),
+    "sailor2": dict(coat=hexc("4a3b2e"), coat2=hexc("30261d"), cap=hexc("20262e"), hair=hexc("1e1a18"), beard=None, stubble=True,
+                    skin=hexc("d29c78"), skin2=hexc("ad7656"), age=0.25),
     "captain": dict(coat=hexc("1b2850"), coat2=hexc("121a36"), cap=hexc("f2f2ee"), capband=hexc("161c2c"), hair=hexc("e6e6e6"),
                     beard=hexc("ececea"), stubble=False, skin=hexc("e6b38e"), skin2=hexc("c48a68"), age=0.7, gold=True),
 }
@@ -1082,8 +1086,593 @@ def sc_black(ctx, t, o):
     fill(ctx, hexc("06080c"))
 
 
+# ------------------------------------------------------------------ part 2 scenes
+def _text(ctx, txt, x, y, size, col, font="Caveat", italic=False, rot=0.0, bold=False):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(rot)
+    ctx.select_font_face(font, cairo.FONT_SLANT_ITALIC if italic else cairo.FONT_SLANT_NORMAL,
+                         cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
+    ctx.set_font_size(size)
+    ctx.set_source_rgba(*col)
+    ctx.move_to(0, 0)
+    ctx.show_text(txt)
+    ctx.restore()
+
+
+def sc_stair(ctx, t, o):
+    """Inside the tower: iron spiral staircase around a central column, rising into darkness."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("05070b")), (0.45, hexc("1c2330")), (1, hexc("343c49"))]))
+    # curved wall shading (cylinder) + mortar rings
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, W, 0, [(0, (0, 0, 0, 0.55)), (0.3, (0, 0, 0, 0.0)), (0.7, (0, 0, 0, 0.0)), (1, (0, 0, 0, 0.6))]))
+    ctx.set_line_width(2.5)
+    for k in range(26):
+        y = H * 1.02 - k * 78
+        a = max(0.0, 0.16 - k * 0.005)
+        ctx.set_source_rgba(0, 0, 0, a)
+        ctx.move_to(-20, y)
+        ctx.curve_to(W * 0.3, y + 34, W * 0.7, y + 34, W + 20, y)
+        ctx.stroke()
+    # narrow slit window with cold light
+    wx, wy = W * 0.8, H * 0.42
+    rrect(ctx, wx, wy, 46, 190, 20)
+    fill(ctx, lin(0, wy, 0, wy + 190, [(0, hexc("8fa7c6")), (1, hexc("4d6584"))]))
+    poly(ctx, [(wx, wy), (wx + 46, wy), (wx - 160, wy + 760), (wx - 420, wy + 700)])
+    fill(ctx, lin(wx, wy, wx - 300, wy + 700, [(0, (0.6, 0.72, 0.9, 0.16)), (1, (0.6, 0.72, 0.9, 0.0))]))
+    cx = W * 0.5
+    N = 24
+    R = W * 0.42
+    ellipse(ctx, cx, H * 0.985, W * 0.62, 90)
+    fill(ctx, lin(0, H * 0.94, 0, H, [(0, hexc("3e4652")), (1, hexc("1c2027"))]))
+    steps = []
+    for i in range(N):
+        a = i * 0.62
+        y = H * 1.0 - i * H * 0.052
+        sc = 1.0 - i * 0.018
+        steps.append((math.cos(a), a, y, sc, i))
+    def draw_step(c, a, y, sc, i):
+        r = R * sc
+        x_out = cx + math.sin(a) * r
+        th = 34 * sc
+        dark = 0.45 + 0.55 * (c * 0.5 + 0.5)
+        fade = max(0.0, 1 - i / N * 1.05)
+        col = mix(hexc("15181d"), hexc("8a95a3"), dark * fade)
+        poly(ctx, [(cx, y - 14 * sc), (x_out, y - th * 0.4), (x_out, y + th * 0.6), (cx, y + 14 * sc)])
+        fill(ctx, col)
+        # tread highlight
+        ctx.set_source_rgba(0.9, 0.93, 0.97, 0.55 * dark * fade)
+        ctx.set_line_width(4 * sc)
+        ctx.move_to(cx, y - 14 * sc)
+        ctx.line_to(x_out, y - th * 0.4)
+        ctx.stroke()
+        # baluster + rail post
+        ctx.set_source_rgba(*mix(hexc("0c0e12"), hexc("3a414b"), dark * fade)[:3], 1)
+        ctx.set_line_width(5 * sc)
+        ctx.move_to(x_out, y - th * 0.4)
+        ctx.line_to(x_out, y - 120 * sc)
+        ctx.stroke()
+        return (x_out, y - 120 * sc)
+    back = [s for s in steps if s[0] < 0]
+    front = [s for s in steps if s[0] >= 0]
+    rail_pts = {}
+    for c, a, y, sc, i in back:
+        rail_pts[i] = draw_step(c, a, y, sc, i)
+    # central column
+    ctx.rectangle(cx - 34, -10, 68, H + 20)
+    fill(ctx, lin(cx - 34, 0, cx + 34, 0, [(0, hexc("2b3039")), (0.4, hexc("6c7480")), (1, hexc("1d2128"))]))
+    ctx.rectangle(cx - 34, -10, 68, H * 0.45)
+    fill(ctx, lin(0, 0, 0, H * 0.45, [(0, (0.02, 0.03, 0.05, 1)), (1, (0.02, 0.03, 0.05, 0))]))
+    for c, a, y, sc, i in front:
+        rail_pts[i] = draw_step(c, a, y, sc, i)
+    # handrail following the outer edge
+    ctx.set_line_width(7)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(N - 1):
+        (x0, y0), (x1, y1) = rail_pts[i], rail_pts[i + 1]
+        fade = max(0.0, 1 - i / N * 1.15)
+        ctx.set_source_rgba(0.62, 0.68, 0.76, fade * 0.9)
+        ctx.move_to(x0, y0)
+        ctx.line_to(x1, y1)
+        ctx.stroke()
+    # darkness above
+    ctx.rectangle(0, 0, W, H * 0.3)
+    fill(ctx, lin(0, 0, 0, H * 0.3, [(0, (0.01, 0.01, 0.02, 1)), (1, (0.01, 0.01, 0.02, 0))]))
+    # dust motes in the cold light
+    rnd = np.random.default_rng(5)
+    for k in range(40):
+        px = (rnd.random() * W * 0.6 + W * 0.3 + math.sin(t * 0.4 + k) * 30)
+        py = (rnd.random() * H + t * 18 * (0.3 + rnd.random())) % H
+        ctx.arc(px, py, 1.5 + rnd.random() * 2.5, 0, TAU)
+        ctx.set_source_rgba(0.85, 0.9, 1, 0.15 + 0.2 * rnd.random())
+        ctx.fill()
+
+
+def sc_lamp(ctx, t, o):
+    """Inside the lantern room: windows all round onto the storm, the big brass-and-glass lens, one window pane banging."""
+    # storm outside
+    sky(ctx, hexc("05080f"), hexc("243246"), H * 0.7)
+    clouds(ctx, t, 260, 8, (0.1, 0.13, 0.2, 0.9), 40, 1.4, 21.0)
+    clouds(ctx, t, 700, 6, (0.14, 0.18, 0.26, 0.8), 55, 1.2, 23.0)
+    sea(ctx, t, H * 0.72, [P["sea1"], P["sea0"]], amp=22, bands=4, speed=1.5)
+    # rain streaks
+    ctx.set_line_width(2)
+    rnd = np.random.default_rng(8)
+    for k in range(90):
+        x = (rnd.random() * W * 1.3 - t * 260 * (0.8 + rnd.random() * 0.4)) % (W * 1.3) - W * 0.15
+        y = (rnd.random() * H + t * 1400 * (0.7 + rnd.random() * 0.5)) % H
+        ctx.set_source_rgba(0.75, 0.82, 0.95, 0.25)
+        ctx.move_to(x, y)
+        ctx.line_to(x - 18, y + 60)
+        ctx.stroke()
+    # window frame: mullions and sill
+    ctx.set_source_rgba(*hexc("0d1016")[:3], 1)
+    for k in range(6):
+        x = k * W / 5
+        ctx.rectangle(x - 14, 0, 28, H * 0.78)
+    ctx.fill()
+    ctx.rectangle(0, H * 0.06, W, 22)
+    ctx.rectangle(0, H * 0.44, W, 18)
+    ctx.fill()
+    # glass sheen
+    for k in range(5):
+        x = k * W / 5
+        poly(ctx, [(x + 40, 0), (x + 90, 0), (x + 20, H * 0.78), (x - 30, H * 0.78)])
+        fill(ctx, (0.8, 0.88, 1, 0.04))
+    # the broken pane (top right), swinging and banging
+    hx, hy, pw, ph = W * 0.8 + 14, H * 0.06 + 22, W / 5 - 28, H * 0.44 - H * 0.06 - 22
+    bang = abs(math.sin(t * 2.3)) ** 0.35
+    open_k = 0.15 + 0.75 * bang
+    ctx.rectangle(hx, hy, pw, ph)
+    fill(ctx, (0.02, 0.03, 0.05, 0.55))
+    w2 = pw * (1 - open_k)
+    poly(ctx, [(hx, hy), (hx + w2, hy - 30 * open_k), (hx + w2, hy + ph + 30 * open_k), (hx, hy + ph)])
+    fill(ctx, (0.65, 0.75, 0.9, 0.55))
+    ctx.set_source_rgba(0.05, 0.06, 0.08, 1)
+    ctx.set_line_width(14)
+    poly(ctx, [(hx, hy), (hx + w2, hy - 30 * open_k), (hx + w2, hy + ph + 30 * open_k), (hx, hy + ph)])
+    ctx.stroke()
+    # crack lines on the pane
+    ctx.set_line_width(2)
+    ctx.set_source_rgba(0.9, 0.95, 1, 0.5)
+    for (a, b) in [((0.2, 0.3), (0.6, 0.1)), ((0.2, 0.3), (0.7, 0.55)), ((0.2, 0.3), (0.1, 0.8))]:
+        ctx.move_to(hx + w2 * a[0], hy + ph * a[1])
+        ctx.line_to(hx + w2 * b[0], hy + ph * b[1])
+    ctx.stroke()
+    # floor of the lantern room
+    poly(ctx, [(0, H * 0.78), (W, H * 0.78), (W, H), (0, H)])
+    fill(ctx, lin(0, H * 0.78, 0, H, [(0, hexc("2b2f36")), (1, hexc("121418"))]))
+    ctx.set_source_rgba(0, 0, 0, 0.3)
+    ctx.set_line_width(3)
+    for k in range(9):
+        ctx.move_to(W * 0.5 + (k - 4) * 60, H * 0.78)
+        ctx.line_to(W * 0.5 + (k - 4) * 300, H)
+    ctx.stroke()
+    # pedestal
+    cx = W * 0.5
+    poly(ctx, [(cx - 170, H * 0.78), (cx + 170, H * 0.78), (cx + 230, H * 0.95), (cx - 230, H * 0.95)])
+    fill(ctx, lin(cx - 230, 0, cx + 230, 0, [(0, hexc("2c3a2f")), (0.5, hexc("4a5e4d")), (1, hexc("1c241e"))]))
+    ellipse(ctx, cx, H * 0.78, 175, 28)
+    fill(ctx, hexc("5c705f"))
+    # the lens: stacked glass bands and brass rings (beehive)
+    top, bot = H * 0.3, H * 0.76
+    n = 13
+    for k in range(n):
+        f = k / (n - 1)
+        y = top + (bot - top) * f
+        wdt = 230 * math.sin(0.25 + f * 2.65) + 40
+        hgt = (bot - top) / n
+        rrect(ctx, cx - wdt, y, wdt * 2, hgt * 0.78, 10)
+        fill(ctx, lin(cx - wdt, 0, cx + wdt, 0, [(0, (0.55, 0.7, 0.75, 0.55)), (0.45, (0.9, 0.97, 1, 0.75)),
+                                                (0.55, (0.6, 0.78, 0.82, 0.6)), (1, (0.3, 0.42, 0.48, 0.6))]))
+        ctx.rectangle(cx - wdt, y + hgt * 0.78, wdt * 2, hgt * 0.22)
+        fill(ctx, P["brass"])
+    # vertical brass ribs
+    ctx.set_source_rgba(*mix(P["brass"], (0, 0, 0, 1), 0.25)[:3], 1)
+    ctx.set_line_width(8)
+    for sx in (-0.55, 0, 0.55):
+        ctx.move_to(cx + sx * 200, top)
+        ctx.line_to(cx + sx * 260, bot)
+    ctx.stroke()
+    # moving glints
+    for k in range(3):
+        gy = top + ((t * 0.12 + k / 3) % 1) * (bot - top)
+        glow(ctx, cx - 60 + k * 50, gy, 70, hexc("ffffff"), 0.25)
+    # the lamp inside: brass burner with clean wicks, unlit
+    rrect(ctx, cx - 50, H * 0.5, 100, 70, 14)
+    fill(ctx, lin(cx - 50, 0, cx + 50, 0, [(0, hexc("f0c76a")), (1, hexc("8c6a25"))]))
+    for k in range(3):
+        rrect(ctx, cx - 30 + k * 22, H * 0.485, 14, 22, 4)
+        fill(ctx, hexc("f2ede2"))
+    # dome
+    ctx.arc(cx, top, 120, math.pi, TAU)
+    fill(ctx, lin(cx - 120, 0, cx + 120, 0, [(0, hexc("2b2f36")), (1, hexc("121418"))]))
+    # oil can on the floor
+    rrect(ctx, W * 0.14, H * 0.86, 90, 110, 10)
+    fill(ctx, lin(W * 0.14, 0, W * 0.14 + 90, 0, [(0, hexc("b03a2e")), (1, hexc("5e1d16"))]))
+    poly(ctx, [(W * 0.14 + 80, H * 0.87), (W * 0.14 + 150, H * 0.83), (W * 0.14 + 150, H * 0.84), (W * 0.14 + 85, H * 0.89)])
+    fill(ctx, hexc("3a3a3a"))
+    # cold storm light
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, (0.05, 0.08, 0.15, 0.18))
+
+
+def sc_log(ctx, t, o):
+    """Desk seen from above: the open logbook, a candle, and the slate with chalk."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, W, H, [(0, hexc("6b4630")), (1, hexc("3b2517"))]))
+    ctx.set_line_width(2)
+    for k in range(14):
+        y = k * 140 + 30
+        ctx.set_source_rgba(0, 0, 0, 0.16)
+        ctx.move_to(0, y)
+        ctx.line_to(W, y + 20)
+        ctx.stroke()
+        ctx.set_source_rgba(1, 0.9, 0.7, 0.05)
+        ctx.move_to(0, y + 60)
+        ctx.curve_to(W * 0.3, y + 40, W * 0.6, y + 90, W, y + 70)
+        ctx.stroke()
+    # slate (top right)
+    sx, sy, sw, sh = W * 0.52, H * 0.12, 470, 330
+    ctx.save()
+    ctx.translate(sx + sw / 2, sy + sh / 2)
+    ctx.rotate(0.06)
+    rrect(ctx, -sw / 2 - 22, -sh / 2 - 22, sw + 44, sh + 44, 10)
+    fill(ctx, lin(0, -sh / 2, 0, sh / 2, [(0, hexc("a5784e")), (1, hexc("6b4a2d"))]))
+    ctx.rectangle(-sw / 2, -sh / 2, sw, sh)
+    fill(ctx, lin(0, -sh / 2, 0, sh / 2, [(0, hexc("2f3536")), (1, hexc("1d2222"))]))
+    for k in range(5):
+        ctx.set_source_rgba(1, 1, 1, 0.04)
+        ellipse(ctx, -sw * 0.2 + k * 60, -sh * 0.1 + (k % 2) * 60, 120, 40)
+        ctx.fill()
+    chalk = (0.93, 0.94, 0.92, 0.92)
+    for i, line in enumerate(["Tormenta terminada.", "Mar en calma.", "Dios está sobre todo."]):
+        _text(ctx, line, -sw / 2 + 30, -sh / 2 + 85 + i * 90, 64, chalk)
+    ctx.restore()
+    # candle (top left)
+    cx, cy = W * 0.18, H * 0.2
+    ellipse(ctx, cx, cy + 60, 110, 40)
+    fill(ctx, hexc("7a5a2e"))
+    rrect(ctx, cx - 38, cy - 120, 76, 180, 10)
+    fill(ctx, lin(cx - 38, 0, cx + 38, 0, [(0, hexc("f4ecd6")), (1, hexc("c9bc98"))]))
+    fl = 1 + 0.12 * math.sin(t * 11) + 0.06 * math.sin(t * 23)
+    glow(ctx, cx, cy - 160, 420 * fl, hexc("ffc46b"), 0.32)
+    ellipse(ctx, cx + math.sin(t * 7) * 3, cy - 160, 18 * fl, 42 * fl)
+    fill(ctx, (1, 0.8, 0.35, 0.95))
+    ellipse(ctx, cx, cy - 150, 8, 20)
+    fill(ctx, (1, 0.97, 0.85, 1))
+    # the ledger
+    bx, by, bw, bh = W * 0.08, H * 0.4, W * 0.84, H * 0.5
+    rrect(ctx, bx - 20, by - 16, bw + 40, bh + 34, 16)
+    fill(ctx, hexc("3a1a14"))
+    for side in (0, 1):
+        px = bx + side * bw / 2
+        rrect(ctx, px, by, bw / 2, bh, 6)
+        fill(ctx, lin(px, 0, px + bw / 2, 0, [(0, hexc("efe5cc") if side else hexc("d9cda9")), (1, hexc("d9cda9") if side else hexc("efe5cc"))]))
+        ctx.set_line_width(1.5)
+        for k in range(18):
+            y = by + 120 + k * 46
+            ctx.set_source_rgba(0.35, 0.45, 0.6, 0.35)
+            ctx.move_to(px + 30, y)
+            ctx.line_to(px + bw / 2 - 30, y)
+            ctx.stroke()
+    ctx.rectangle(bx + bw / 2 - 6, by, 12, bh)
+    fill(ctx, (0, 0, 0, 0.25))
+    ink = (0.12, 0.13, 0.22, 0.9)
+    _text(ctx, "Diciembre 1900", bx + 40, by + 80, 52, ink, bold=True)
+    left = ["9 — Viento fuerte del O.", "10 — Mar muy agitada.", "11 — Tormenta. Olas enormes.", "12 — Sigue la tormenta.",
+            "    Nunca vi algo así.", "13 — Tormenta. Todos", "    rezamos."]
+    for i, l in enumerate(left):
+        _text(ctx, l, bx + 40, by + 155 + i * 92, 44, ink, rot=-0.01)
+    right = ["14 — Tormenta.", "15 —"]
+    for i, l in enumerate(right):
+        _text(ctx, l, bx + bw / 2 + 40, by + 155 + i * 92, 44, ink, rot=-0.01)
+    # empty lines after 15: nothing else written
+    _text(ctx, "15 dic.", bx + bw / 2 + 140, by + 250, 44, (0.12, 0.13, 0.22, 0.0))
+    # pen and inkwell
+    ellipse(ctx, W * 0.86, H * 0.33, 60, 56)
+    fill(ctx, hexc("111216"))
+    ellipse(ctx, W * 0.86, H * 0.33, 30, 26)
+    fill(ctx, hexc("050608"))
+    ctx.save()
+    ctx.translate(W * 0.62, H * 0.86)
+    ctx.rotate(-0.55)
+    rrect(ctx, -170, -9, 340, 18, 8)
+    fill(ctx, hexc("1d1d24"))
+    poly(ctx, [(170, -9), (215, 0), (170, 9)])
+    fill(ctx, P["brass"])
+    ctx.restore()
+    # warm vignette from the candle
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, rad(W * 0.2, H * 0.15, 200, H * 1.1, [(0, (0, 0, 0, 0)), (1, (0, 0, 0, 0.55))]))
+
+
+def sc_west(ctx, t, o):
+    """The west landing: cliff face, twisted railings, the torn crane box, the moved boulder; huge waves."""
+    sky(ctx, hexc("070b14"), hexc("2c3a50"), H * 0.45)
+    clouds(ctx, t, 200, 8, (0.09, 0.12, 0.18, 0.95), 35, 1.5, 31.0)
+    clouds(ctx, t, 520, 6, (0.13, 0.17, 0.25, 0.8), 48, 1.2, 33.0)
+    sea(ctx, t, H * 0.42, [P["sea2"], P["sea1"], P["sea0"]], amp=34, bands=7, speed=1.6)
+    # cliff mass on the left, plateau edge on top
+    poly(ctx, [(-20, H * 0.3), (W * 0.35, H * 0.32), (W * 0.62, H * 0.38), (W * 0.78, H * 0.48), (W * 0.85, H * 0.62),
+               (W * 0.95, H * 0.8), (W + 20, H + 20), (-20, H + 20)])
+    fill(ctx, lin(0, H * 0.3, 0, H, [(0, P["rock2"]), (1, P["rock0"])]))
+    rnd = np.random.default_rng(41)
+    for k in range(40):
+        x, y = rnd.random() * W * 0.9, H * 0.36 + rnd.random() * H * 0.62
+        r = 30 + rnd.random() * 70
+        poly(ctx, [(x - r, y), (x - r * 0.3, y - r * 0.8), (x + r * 0.7, y - r * 0.4), (x + r * 0.4, y + r * 0.5)])
+        ctx.set_source_rgba(1, 1, 1, 0.05) if k % 2 else ctx.set_source_rgba(0, 0, 0, 0.15)
+        ctx.fill()
+    poly(ctx, [(-20, H * 0.3), (W * 0.35, H * 0.32), (W * 0.62, H * 0.38), (W * 0.6, H * 0.4), (W * 0.33, H * 0.345), (-20, H * 0.325)])
+    fill(ctx, hexc("4f6a45"))
+    # landing path: concrete stairs cut down the cliff to the water
+    path = [(W * 0.08, H * 0.46), (W * 0.42, H * 0.53), (W * 0.62, H * 0.6), (W * 0.8, H * 0.72)]
+    for i in range(len(path) - 1):
+        (x0, y0), (x1, y1) = path[i], path[i + 1]
+        poly(ctx, [(x0, y0), (x1, y1), (x1, y1 + 70), (x0, y0 + 70)])
+        fill(ctx, lin(0, y0, 0, y0 + 70, [(0, hexc("8a8d92")), (1, hexc("4e5156"))]))
+        n = 9
+        ctx.set_source_rgba(0, 0, 0, 0.3)
+        ctx.set_line_width(3)
+        for k in range(n):
+            f = k / n
+            xx, yy = x0 + (x1 - x0) * f, y0 + (y1 - y0) * f
+            ctx.move_to(xx, yy)
+            ctx.line_to(xx, yy + 70)
+        ctx.stroke()
+    # twisted iron railing along the path
+    ctx.set_line_width(7)
+    ctx.set_source_rgba(0.08, 0.08, 0.1, 1)
+    pts = []
+    for k in range(25):
+        f = k / 24
+        seg = min(2, int(f * 3))
+        lf = f * 3 - seg
+        (x0, y0), (x1, y1) = path[seg], path[seg + 1]
+        x, y = x0 + (x1 - x0) * lf, y0 + (y1 - y0) * lf
+        twist = 0.0
+        if 0.35 < f < 0.62:
+            twist = math.sin((f - 0.35) / 0.27 * math.pi) * 1.0
+        top = (x + twist * 60 * math.sin(k * 1.7), y - 110 + twist * 70 * math.cos(k * 1.3))
+        ctx.move_to(x, y)
+        ctx.line_to(*top)
+        pts.append(top)
+    ctx.stroke()
+    ctx.set_line_width(9)
+    ctx.move_to(*pts[0])
+    for p in pts[1:]:
+        ctx.line_to(*p)
+    ctx.stroke()
+    # torn crane box (ropes spilling out)
+    bx, by = W * 0.68, H * 0.5
+    ctx.save()
+    ctx.translate(bx, by)
+    ctx.rotate(0.35)
+    rrect(ctx, -80, -50, 160, 100, 6)
+    fill(ctx, lin(-80, 0, 80, 0, [(0, hexc("7a5236")), (1, hexc("3f2a1b"))]))
+    poly(ctx, [(-80, -50), (60, -110), (90, -90), (-60, -40)])
+    fill(ctx, hexc("5a3b28"))
+    ctx.restore()
+    ctx.set_line_width(6)
+    ctx.set_source_rgba(0.75, 0.66, 0.45, 1)
+    for k in range(3):
+        ctx.move_to(bx - 30 + k * 20, by + 30)
+        ctx.curve_to(bx + 40, by + 120 + k * 20, bx - 90, by + 160, bx - 40 + k * 30, by + 230 + k * 10)
+    ctx.stroke()
+    # big boulder sitting on the path where it doesn't belong
+    rx, ry = W * 0.25, H * 0.6
+    poly(ctx, [(rx - 150, ry + 60), (rx - 120, ry - 70), (rx + 10, ry - 120), (rx + 140, ry - 50), (rx + 160, ry + 60)])
+    fill(ctx, lin(rx - 150, 0, rx + 160, 0, [(0, hexc("6a707a")), (1, hexc("2c3036"))]))
+    poly(ctx, [(rx - 120, ry - 70), (rx + 10, ry - 120), (rx + 20, ry - 20), (rx - 60, ry + 10)])
+    fill(ctx, (1, 1, 1, 0.08))
+    ctx.set_line_width(4)
+    ctx.set_source_rgba(0, 0, 0, 0.35)
+    ctx.move_to(rx - 210, ry + 40)
+    ctx.curve_to(rx - 260, ry + 20, rx - 300, ry, rx - 330, ry - 10)
+    ctx.stroke()
+    if o.get("wave"):
+        ph = (t * 0.33) % 1.0
+        hgt = math.sin(ph * math.pi) ** 1.3
+        cxw, cyw = W * (1.02 - 0.4 * hgt), H * (0.66 - 0.36 * hgt)
+        ctx.move_to(W + 40, H * 0.92)
+        ctx.line_to(W * 0.9, H * 0.76)
+        ctx.curve_to(W * 0.84, H * 0.62, cxw + W * 0.06, cyw + H * 0.12, cxw, cyw)
+        ctx.curve_to(cxw - 70 * hgt, cyw + 30 * hgt, cxw - 90 * hgt, cyw + 110 * hgt, cxw - 40 * hgt, cyw + 150 * hgt)
+        ctx.curve_to(cxw + 40, cyw + 60, cxw + 160, cyw - 20, W + 40, cyw + 40)
+        ctx.close_path()
+        fill(ctx, lin(cxw, cyw, W, H * 0.9, [(0, (0.82, 0.9, 0.97, 0.95)), (0.25, (0.38, 0.56, 0.72, 0.95)), (1, (0.11, 0.21, 0.31, 0.98))]))
+        ctx.set_line_width(18)
+        ctx.set_source_rgba(0.95, 0.98, 1, 0.85 * hgt)
+        ctx.move_to(cxw - 40 * hgt, cyw + 150 * hgt)
+        ctx.curve_to(cxw - 90 * hgt, cyw + 110 * hgt, cxw - 70 * hgt, cyw + 30 * hgt, cxw, cyw)
+        ctx.curve_to(cxw + 160, cyw - 20, W, cyw + 10, W + 40, cyw + 40)
+        ctx.stroke()
+        rnd = np.random.default_rng(int(ph * 4) + 7)
+        for k in range(160):
+            ang = -math.pi * (0.35 + 0.75 * rnd.random())
+            d = (0.1 + rnd.random()) * H * 0.18 * hgt
+            sx_ = cxw + 200 * rnd.random() + math.cos(ang) * d
+            sy_ = cyw + 40 * rnd.random() + math.sin(ang) * d
+            ctx.arc(sx_, sy_, 2 + rnd.random() * 8, 0, TAU)
+            ctx.set_source_rgba(0.92, 0.96, 1, (0.2 + 0.5 * rnd.random()) * hgt)
+            ctx.fill()
+    if o.get("light"):
+        f = (t * 0.06) % 1.0
+        lx = W * (0.42 + 0.35 * f)
+        ly = H * (0.53 + 0.17 * f) - 40
+        fl = 0.85 + 0.15 * math.sin(t * 13)
+        glow(ctx, lx, ly, 160 * fl, hexc("ffc46b"), 0.55)
+        ctx.arc(lx, ly, 12, 0, TAU)
+        fill(ctx, (1, 0.9, 0.6, 1))
+        ellipse(ctx, lx + 6, ly + 40, 14, 40)
+        fill(ctx, (0.02, 0.02, 0.03, 0.85))
+    if o.get("gallery"):
+        # seen from the lighthouse gallery: iron railing in the foreground
+        ctx.rectangle(0, H * 0.86, W, H * 0.14)
+        fill(ctx, lin(0, H * 0.86, 0, H, [(0, hexc("1a1d22")), (1, hexc("07080a"))]))
+        ctx.set_source_rgba(0.04, 0.05, 0.06, 1)
+        ctx.set_line_width(16)
+        ctx.move_to(-20, H * 0.74)
+        ctx.line_to(W + 20, H * 0.72)
+        ctx.stroke()
+        ctx.set_line_width(10)
+        for k in range(8):
+            x = k * W / 7
+            ctx.move_to(x, H * 0.73)
+            ctx.line_to(x, H * 0.87)
+        ctx.stroke()
+
+
+def sc_pegs(ctx, t, o):
+    """Entrance of the keepers' house: peg rail with two empty pegs and one oilskin still hanging."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, W, 0, [(0, hexc("5b6370")), (1, hexc("3a404b"))]))
+    # wainscot
+    ctx.rectangle(0, H * 0.58, W, H * 0.42)
+    fill(ctx, lin(0, H * 0.58, 0, H, [(0, hexc("5a3e2a")), (1, hexc("2d1f15"))]))
+    ctx.set_line_width(4)
+    ctx.set_source_rgba(0, 0, 0, 0.3)
+    for k in range(9):
+        ctx.move_to(k * 135, H * 0.6)
+        ctx.line_to(k * 135, H * 0.86)
+    ctx.stroke()
+    ctx.rectangle(0, H * 0.575, W, 24)
+    fill(ctx, hexc("6e4c33"))
+    # floor
+    ctx.rectangle(0, H * 0.86, W, H * 0.14)
+    fill(ctx, lin(0, H * 0.86, 0, H, [(0, hexc("3a2c20")), (1, hexc("1c140e"))]))
+    # door frame on the left with cold light
+    ctx.rectangle(-40, H * 0.1, 200, H * 0.76)
+    fill(ctx, hexc("2c1e14"))
+    ctx.rectangle(-40, H * 0.13, 170, H * 0.73)
+    fill(ctx, lin(0, 0, 170, 0, [(0, hexc("9fb4cf")), (1, hexc("5a6d88"))]))
+    poly(ctx, [(130, H * 0.13), (130, H * 0.86), (W * 0.7, H), (W * 0.2, H)])
+    fill(ctx, (0.6, 0.72, 0.9, 0.1))
+    # peg rail
+    ry = H * 0.25
+    rrect(ctx, W * 0.18, ry - 20, W * 0.78, 40, 8)
+    fill(ctx, lin(0, ry - 20, 0, ry + 20, [(0, hexc("8a5d3c")), (1, hexc("4d3322"))]))
+    pegs = [W * 0.3, W * 0.48, W * 0.72]
+    for px in pegs:
+        rrect(ctx, px - 14, ry - 10, 28, 70, 10)
+        fill(ctx, hexc("3b2718"))
+        ellipse(ctx, px, ry + 62, 20, 14)
+        fill(ctx, hexc("5a3b28"))
+    # pale outlines where the coats usually hang (empty)
+    for px in pegs[:2]:
+        poly(ctx, [(px - 90, ry + 90), (px + 90, ry + 90), (px + 120, ry + 620), (px - 120, ry + 620)])
+        fill(ctx, (0, 0, 0, 0.06))
+    # the remaining oilskin (yellow), swaying slightly
+    px = pegs[2]
+    ctx.save()
+    ctx.translate(px, ry + 62)
+    ctx.rotate(math.sin(t * 1.3) * 0.025)
+    ctx.move_to(-40, 0)
+    ctx.curve_to(-120, 40, -150, 120, -150, 200)
+    ctx.line_to(-170, 600)
+    ctx.curve_to(-60, 630, 60, 630, 170, 600)
+    ctx.line_to(150, 200)
+    ctx.curve_to(150, 120, 120, 40, 40, 0)
+    ctx.close_path()
+    fill(ctx, lin(-170, 0, 170, 0, [(0, hexc("e8b934")), (0.55, hexc("d2a020")), (0.56, hexc("a87a14")), (1, hexc("8c650f"))]))
+    ctx.set_line_width(4)
+    ctx.set_source_rgba(0, 0, 0, 0.25)
+    ctx.move_to(0, 60)
+    ctx.line_to(0, 615)
+    ctx.move_to(-150, 220)
+    ctx.curve_to(-120, 330, -130, 450, -150, 560)
+    ctx.move_to(150, 220)
+    ctx.curve_to(120, 330, 130, 450, 150, 560)
+    ctx.stroke()
+    for k in range(4):
+        ctx.arc(-18, 130 + k * 110, 9, 0, TAU)
+        fill(ctx, hexc("3a2a10"))
+    # sou'wester hat on top
+    ellipse(ctx, 0, -20, 120, 30)
+    fill(ctx, hexc("c99a1e"))
+    ellipse(ctx, 0, -45, 70, 45)
+    fill(ctx, hexc("e0af2c"))
+    ctx.restore()
+    # boots: one pair under the coat; two empty spots
+    for bxp in (px - 60, px + 50):
+        rrect(ctx, bxp - 30, H * 0.8, 60, 120, 12)
+        fill(ctx, hexc("15171b"))
+        ellipse(ctx, bxp + 10, H * 0.86 + 6, 55, 16)
+        fill(ctx, hexc("0d0e11"))
+    # warm lantern light from the right
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, rad(W * 0.95, H * 0.6, 50, W * 1.1, [(0, (1, 0.75, 0.4, 0.22)), (1, (0, 0, 0, 0.35))]))
+
+
+def sc_door(ctx, t, o):
+    """Night inside the keepers' house: the front door, a sliver of light under it, the lantern on the table."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, W, 0, [(0, hexc("1a1f28")), (1, hexc("0d1016"))]))
+    ctx.rectangle(0, H * 0.82, W, H * 0.18)
+    fill(ctx, lin(0, H * 0.82, 0, H, [(0, hexc("2a2018")), (1, hexc("120d09"))]))
+    # door
+    dx, dy, dw, dh = W * 0.27, H * 0.22, W * 0.46, H * 0.6
+    ctx.rectangle(dx - 36, dy - 36, dw + 72, dh + 36)
+    fill(ctx, hexc("1c140e"))
+    ctx.rectangle(dx, dy, dw, dh)
+    fill(ctx, lin(dx, 0, dx + dw, 0, [(0, hexc("4a3322")), (1, hexc("2e1f15"))]))
+    ctx.set_line_width(4)
+    ctx.set_source_rgba(0, 0, 0, 0.35)
+    for k in range(1, 5):
+        ctx.move_to(dx + dw * k / 5, dy)
+        ctx.line_to(dx + dw * k / 5, dy + dh)
+    ctx.stroke()
+    for yy in (0.2, 0.8):
+        ctx.save()
+        ctx.translate(dx + dw / 2, dy + dh * yy)
+        ctx.rectangle(-dw / 2, -18, dw, 36)
+        fill(ctx, hexc("3b291b"))
+        ctx.restore()
+    # iron latch + keyhole
+    rrect(ctx, dx + dw * 0.78, dy + dh * 0.5 - 10, 90, 20, 8)
+    fill(ctx, hexc("111216"))
+    ctx.arc(dx + dw * 0.8, dy + dh * 0.56, 12, 0, TAU)
+    fill(ctx, hexc("050506"))
+    # light under the door: the lighthouse beam sweeping outside, and a shadow standing there
+    sweep = max(0.0, math.sin(t * 1.4)) ** 3
+    ctx.rectangle(dx, dy + dh - 6, dw, 8)
+    fill(ctx, (1, 0.9, 0.65, 0.25 + 0.65 * sweep))
+    poly(ctx, [(dx, dy + dh), (dx + dw, dy + dh), (dx + dw + 120, H * 0.95), (dx - 120, H * 0.95)])
+    fill(ctx, lin(0, dy + dh, 0, H * 0.95, [(0, (1, 0.9, 0.65, 0.18 * sweep)), (1, (1, 0.9, 0.65, 0))]))
+    for fx_ in (0.38, 0.55):
+        ctx.rectangle(dx + dw * fx_, dy + dh - 7, dw * 0.1, 10)
+        fill(ctx, (0.02, 0.02, 0.03, 1))
+    # small window beside the door
+    wx, wy = W * 0.82, H * 0.3
+    ctx.rectangle(wx, wy, 150, 220)
+    fill(ctx, lin(0, wy, 0, wy + 220, [(0, hexc("0b1220")), (1, hexc("1b2a41"))]))
+    glow(ctx, wx + 75, wy + 60, 160 * sweep + 1, hexc("ffe2a0"), 0.35 * sweep)
+    ctx.set_line_width(10)
+    ctx.set_source_rgba(0.06, 0.05, 0.04, 1)
+    ctx.rectangle(wx, wy, 150, 220)
+    ctx.move_to(wx + 75, wy)
+    ctx.line_to(wx + 75, wy + 220)
+    ctx.stroke()
+    # table with lantern (left, foreground)
+    poly(ctx, [(-20, H * 0.8), (W * 0.24, H * 0.8), (W * 0.22, H * 0.84), (-20, H * 0.84)])
+    fill(ctx, hexc("3b2718"))
+    lx, ly = W * 0.1, H * 0.74
+    rrect(ctx, lx - 34, ly, 68, 90, 8)
+    fill(ctx, hexc("2a2a2a"))
+    fl = 0.85 + 0.15 * math.sin(t * 13)
+    rrect(ctx, lx - 24, ly + 12, 48, 62, 6)
+    fill(ctx, (1, 0.8, 0.4, fl))
+    glow(ctx, lx, ly + 40, 520 * fl, hexc("ffc46b"), 0.28)
+
+
+SCENES_P2 = {"stair": sc_stair, "lamp": sc_lamp, "log": sc_log, "west": sc_west, "pegs": sc_pegs, "door": sc_door}
+
+
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
+SCENES.update(SCENES_P2)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

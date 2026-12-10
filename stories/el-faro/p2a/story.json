@@ -1,0 +1,603 @@
+{
+ "story_id": "el-faro",
+ "title": "El faro",
+ "subtitle": "ISLAS FLANNAN · 1900",
+ "part": 2,
+ "ambience": [
+  "wind",
+  "waves"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "option_a": {
+  "label": "Bajas corriendo al embarcadero oeste",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Te quedas y enciendes el faro",
+  "image": "cards/b.png"
+ },
+ "beats": [
+  {
+   "text": "Elegisteis la A. Subes a la torre… solo.",
+   "vscene": {
+    "scene": "tower",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "shadow": false,
+     "window_lit": false
+    }
+   },
+   "move": "crane_up",
+   "strength": 1.3,
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "torre",
+     "offset": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "lightning",
+     "word": "torre"
+    }
+   ]
+  },
+  {
+   "text": "La puerta de hierro cruje al abrirse.",
+   "vscene": {
+    "scene": "stair",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.5,
+      "y": 0.99,
+      "h": 0.5,
+      "view": "back",
+      "lantern": true,
+      "enter": "slide_up"
+     }
+    ],
+    "opts": {
+     "focus": [
+      0.5,
+      0.8
+     ],
+     "zoom": 1.0
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "cruje",
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "text": "Una escalera de caracol sube hacia la oscuridad.",
+   "vscene": {
+    "scene": "stair",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "strength": 1.4,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "oscuridad",
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "text": "Cada paso resuena en toda la torre.",
+   "vscene": {
+    "scene": "stair",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.62,
+      "y": 0.95,
+      "h": 0.32,
+      "view": "back",
+      "lantern": true
+     }
+    ],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "paso",
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "text": "Y arriba, los golpes siguen.",
+   "vscene": {
+    "scene": "stair",
+    "actors": [],
+    "opts": {
+     "focus": [
+      0.5,
+      0.15
+     ],
+     "zoom": 1.6
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "golpes"
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "word": "golpes"
+    }
+   ]
+  },
+  {
+   "text": "Un golpe. Otro. Y otro más.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "stair",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "scared",
+      "look": 0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "golpe"
+    },
+    {
+     "type": "impact",
+     "word": "Otro"
+    },
+    {
+     "type": "impact",
+     "word": "más"
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "word": "golpe"
+    },
+    {
+     "type": "shake",
+     "word": "Otro"
+    },
+    {
+     "type": "flash",
+     "word": "más"
+    }
+   ]
+  },
+  {
+   "text": "Empujas la trampilla de la linterna…",
+   "vscene": {
+    "scene": "lamp",
+    "actors": [],
+    "opts": {
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.7
+     ]
+    }
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "trampilla",
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "text": "y no hay nadie.",
+   "pause": 0.35,
+   "vscene": {
+    "scene": "lamp",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "nadie",
+     "offset": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Solo una ventana rota, golpeando con el viento.",
+   "vscene": {
+    "scene": "lamp",
+    "actors": [],
+    "opts": {
+     "focus": [
+      0.9,
+      0.25
+     ],
+     "zoom": 1.4
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "golpeando"
+    },
+    {
+     "type": "gust",
+     "word": "viento"
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.9,
+     "y": 0.25,
+     "r": 0.12,
+     "word": "rota"
+    }
+   ]
+  },
+  {
+   "text": "Pero la lámpara está limpia. Llena de aceite. Lista para encenderse.",
+   "vscene": {
+    "scene": "lamp",
+    "actors": [],
+    "opts": {
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.7
+    }
+   },
+   "move": "orbit_left",
+   "strength": 0.8
+  },
+  {
+   "text": "Alguien la preparó… y nunca la encendió.",
+   "vscene": {
+    "scene": "lamp",
+    "actors": [],
+    "opts": {
+     "focus": [
+      0.5,
+      0.52
+     ],
+     "zoom": 2.4
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "nunca"
+    }
+   ]
+  },
+  {
+   "text": "Sobre la mesa, está el diario del faro.",
+   "vscene": {
+    "scene": "log",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "diario",
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "text": "La última entrada es del quince de diciembre.",
+   "vscene": {
+    "scene": "log",
+    "actors": [],
+    "opts": {
+     "focus": [
+      0.57,
+      0.53
+     ],
+     "zoom": 1.8
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.57,
+     "y": 0.53,
+     "r": 0.07,
+     "word": "quince"
+    }
+   ]
+  },
+  {
+   "text": "Hace once días.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "log",
+    "actors": [],
+    "opts": {
+     "focus": [
+      0.57,
+      0.53
+     ],
+     "zoom": 2.3
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "días"
+    }
+   ]
+  },
+  {
+   "text": "Y en la pizarra, alguien escribió con tiza una sola frase:",
+   "vscene": {
+    "scene": "log",
+    "actors": [],
+    "opts": {
+     "focus": [
+      0.74,
+      0.2
+     ],
+     "zoom": 1.7
+    }
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "Tormenta terminada. Mar en calma. Dios está sobre todo.",
+   "vscene": {
+    "scene": "log",
+    "actors": [],
+    "opts": {
+     "focus": [
+      0.74,
+      0.2
+     ],
+     "zoom": 2.4
+    }
+   },
+   "move": "dolly_in",
+   "strength": 0.8,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "Dios",
+     "offset": -0.4
+    }
+   ]
+  },
+  {
+   "text": "Pero esa noche, no hubo ninguna calma.",
+   "vscene": {
+    "scene": "island",
+    "actors": [],
+    "snow": true,
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "calma",
+     "offset": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "lightning",
+     "word": "calma"
+    }
+   ]
+  },
+  {
+   "text": "La tormenta duró varios días más.",
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "wave": true
+    }
+   },
+   "move": "truck_left",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "tormenta"
+    },
+    {
+     "type": "splash",
+     "word": "días"
+    }
+   ]
+  },
+  {
+   "text": "Entonces… ¿por qué escribirían eso?",
+   "vscene": {
+    "scene": "lamp",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {}
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Sales a la galería. El viento casi te tira.",
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "gallery": true
+    }
+   },
+   "move": "orbit_left",
+   "strength": 1.2,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "galería",
+     "offset": 0
+    },
+    {
+     "type": "gust",
+     "word": "tira"
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "word": "tira"
+    }
+   ]
+  },
+  {
+   "text": "Y abajo, en el embarcadero oeste…",
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "gallery": true,
+     "zoom": 1.4,
+     "focus": [
+      0.55,
+      0.55
+     ]
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "ves una luz.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "gallery": true,
+     "light": true,
+     "zoom": 1.4,
+     "focus": [
+      0.55,
+      0.55
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "luz"
+    }
+   ],
+   "fx": []
+  },
+  {
+   "text": "Una luz que se mueve… hacia el agua.",
+   "vscene": {
+    "scene": "west",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "light": true,
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.7
+     ]
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "agua"
+    }
+   ]
+  },
+  {
+   "text": "Alguien sigue en la isla. ¿Qué haces?",
+   "vscene": {
+    "scene": "west",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "scared",
+      "look": 0.35
+     }
+    ],
+    "snow": true,
+    "bg_blur": 5,
+    "opts": {
+     "light": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "La A: bajas corriendo al embarcadero oeste.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: te quedas en la torre y enciendes el faro.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver la parte tres.",
+   "hold": true,
+   "end": true
+  }
+ ]
+}

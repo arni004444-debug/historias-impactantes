@@ -2,7 +2,8 @@
 
 Canal de historias interactivas de misterio/terror en español ("elige tu camino"). Cada vídeo es una
 parte de una historia; acaba con dos opciones A y B, la audiencia vota y la opción ganadora decide la
-parte siguiente. Se publican **2 vídeos al día**: **14:00** y **21:30** (hora de España).
+parte siguiente. Se publican **2 vídeos al día**: **14:00** y **21:30** (hora de España), como **Reels de Instagram y Shorts de YouTube**.
+El dueño ya ha aprobado la calidad (El faro P1) y quiere que se publique solo, sin pedirle permiso cada vez.
 
 Cuentas: Instagram `histo_riasimpactantes`, TikTok `@Arni0044_` (nombre: histo_riasimpactantes),
 YouTube `histo_riasaltas`. Publicación a través del conector **Windsor.ai for Social Media**.
@@ -57,52 +58,52 @@ Copia la estructura de `stories/el-faro/p1/story.json` (es la referencia de cali
 - Final: beats con `"end": true` → "Alguien está arriba. ¿Qué haces?" / "La A: …" (`cards: "A"`) /
   "O la B: …" (`cards: "AB"`) / "Sígueme para ver la parte N+1." En el final de la historia `"final": true`.
 
-## 3. Ilustraciones (estilo OBLIGATORIO)
-Genera con Figma `generate_image`, **modelo `gemini-3.1-flash-image`**, width 1152 × height 2048, en el
-archivo Figma `aJ4oNwFqoO9xMG9szKrLCB` (crea sesión con `create_session` primero). Empieza SIEMPRE el prompt con:
-
-> Stylized digital illustration for an animated storytelling short: clean simplified shapes, cel shading with soft
-> gradients, simple smooth cartoon faces with minimal features, thin dark outlines, warm cinematic moody lighting,
-> rich but muted colours (not photorealistic, no text).
-
-y después la escena + paleta + "Vertical 9:16, no text."
-
-- Los créditos de Figma IA dan ~25 imágenes al día (se reinician a las 01:00). Usa **como máximo 9 imágenes
-  por vídeo** y reutiliza imágenes con `crop` para planos distintos (detalle, plano cerrado…).
-  Si una parte continúa en el mismo lugar, reutiliza imágenes de la parte anterior (están en el repo).
-- Mantén a los personajes consistentes describiéndolos igual en cada prompt (ropa, pelo, edad).
-- Descarga cada imagen con `curl -sfL -o img/x.png <image.url>`.
-- Si se acaban los créditos: reutiliza imágenes de partes anteriores con otros `crop` y publica igualmente;
-  avisa al usuario.
+## 3. Dibujos (MÉTODO ACTUAL: motor vectorial 2D, `engine/vec.py`)
+El dueño quiere **dibujos 2D tipo "El mensaje de mamá"** (vector limpio, caras con media cara en sombra, ojos
+almendrados que parpadean), **algo que se mueva en cada fotograma** y nada deformándose. Ya NO se usan imágenes
+de IA de Figma ni la cámara 3D de profundidad (deformaba las caras).
+- Cada beat lleva `"vscene": {"scene": <escena>, "actors": [...], "snow": bool, "bg_blur": n, "opts": {...}}`.
+- Escenas que hay: island (`fg` roca delante, `boat`, `lit` faro encendido), harbour, hill, deck, jetty (escalera
+  del acantilado), kitchen, tower (exterior desde abajo, `shadow`, `window_lit`), gate, stair (escalera de caracol),
+  lamp (sala de la linterna, ventana rota), log (diario + pizarra), west (embarcadero oeste: `wave`, `light`,
+  `gallery`), pegs (impermeables), door (puerta de noche), black. Para una historia nueva, dibuja escenas nuevas
+  en `vec.py` con el mismo estilo (formas planas, degradados suaves, todo apoyado en el suelo: nada flotando).
+- Actores: `{"name": joseph|james|thomas|donald|captain|sailor1|sailor2, x, y (pies), h, view front|back, expr
+  neutral|worried|scared|shout, lantern, flare, arm, enter slide_up|slide_left|pop|fade, word, exit_word, expr_word/expr_to}`.
+  Primer plano: `{"kind": "bust", "name": ..., "expr": ...}` con `bg_blur: 5`.
+- `opts.zoom` + `opts.focus [x,y]` encuadran un detalle. **Para un círculo rojo pon `focus` = el mismo punto que
+  el círculo**: así cae siempre encima del objeto.
+- **Coherencia**: el faro siempre es `station()` (torre blanca + casa larga pegada a su base) sobre la isla grande
+  `island_mass()`. Nunca dibujes otro faro distinto ni casas o personas flotando.
+- Revisa SIEMPRE una foto de cada beat (`render.py --stills t1,t2,…`) antes del render final.
 
 ## 4. Montaje
 ```
-python3 engine/thumbnail.py stories/<id>/pN stories/<id>/pN/thumb      # primero: el vídeo abre con la portada
-python3 engine/narrate.py stories/<id>/pN/story.json stories/<id>/pN   # voz clonada (≈12–15 min por vídeo en CPU)
+python3 engine/narrate.py stories/<id>/pN/story.json stories/<id>/pN   # voz clonada (≈12–15 min; NO a la vez que un render)
+python3 engine/thumbnail.py stories/<id>/pN stories/<id>/pN/thumb      # portada (sale 0,3 s al inicio del vídeo)
 python3 engine/render.py stories/<id>/pN stories/<id>/pN/ig.mp4 --vote "Dale like al comentario A o B"
 python3 engine/render.py stories/<id>/pN stories/<id>/pN/yt.mp4 --vote "Comenta A o B"
 ```
 (en un final usa `--vote "Síguenos para la próxima historia"`).
-El render hace cámara 3D con profundidad (MiDaS), cámara en mano, grano, agua que se mueve (`water`), cielo (`sky`),
-relámpagos (`storm`), personajes que respiran (`breath`), cortes con whoosh, música y efectos. Algo cambia en cada fotograma.
-Revisa con `stories/el-faro/p1/story.json` como modelo de cómo marcar cada beat. Antes de publicar,
-revisa 6–8 fotogramas (`--stills`) mirándolos. **Sin marca de agua de ningún tipo.** El render aplica además un filtro de dibujo (`toon`) a cada plano.
-No hagas planos que amplíen una cara a toda la pantalla: las imágenes son pequeñas y salen borrosas; usa planos medios.
-No pongas efectos 'whoosh' en los cortes (suenan a 'shhh' al final de cada frase).
+- Música de fondo baja (≈12 dB por debajo de la voz), efectos de sonido en cada acción (pasos, viento, olas, golpes,
+  truenos…). **Sin whoosh en los cortes** (suena "shhh"). **Sin marca de agua de ningún tipo.**
+- Duración 75–95 s (máx. 3 min). Vertical 1080×1920. Subtítulos: frase en gris, palabra que se dice en blanco.
 
 ## 5. Publicar
 Haz commit y push del vídeo, la portada y la miniatura. URL pública:
 `https://raw.githubusercontent.com/<owner>/historias-impactantes/main/<ruta>`.
 
-- **Instagram** `create_video_post`: `video_url` (ig.mp4), `cover_url` (thumb_cover.jpg), `caption`,
+- Usa URLs raw fijadas al SHA del commit (`.../historias-impactantes/<sha>/<ruta>`) y comprueba el md5: la de `main` tarda en actualizarse.
+- **Instagram (Reels)** `create_video_post`: `video_url` (ig.mp4), `cover_url` (thumb_cover.jpg), `caption`,
   `share_to_feed: true`, `is_ai_generated: true`. Después, dos `create_comment` en ese `media_id`:
   "🅰️ A: <opción A> — dale like si eliges esta" y "🅱️ B: <opción B> — dale like si eliges esta".
   Guarda los IDs de ambos comentarios en `state.json`.
-- **YouTube** `upload_video`: yt.mp4, `privacy_status: public`, `made_for_kids: false`, título ≤100
+- **YouTube (Shorts)** `upload_video`: yt.mp4, `privacy_status: public`, `made_for_kids: false`, título ≤100
   caracteres ("<Título> — Parte N | ¿Qué harías tú? #shorts"), descripción con la sinopsis + "Comenta A o B:
-  A) … B) …" + hashtags; después `update_video_thumbnail` con thumb_yt.jpg. (La API no deja al canal
+  A) … B) …" + hashtags; después `update_video_thumbnail` (solo funciona si el canal está verificado; si no, el primer fotograma ya es la portada). (La API no deja al canal
   comentar en su propio vídeo: la votación va por comentarios "A"/"B".)
-- **TikTok** `create_video_post`: yt.mp4 con caption "<Título> — Parte N. ¿A o B? Comenta 👇 #historias
+- **TikTok**: el dueño de momento solo pide Reels y Shorts; TikTok solo si lo pide.
+  `create_video_post`: yt.mp4 con caption "<Título> — Parte N. ¿A o B? Comenta 👇 #historias
   #misterio #terror #historiasdemiedo #casosreales". Si falla (dominio no verificado) o sale privado,
   apúntalo en `state.json` y en el aviso al usuario, con el vídeo listo para subir a mano.
 - Final de historia: en lugar de los comentarios A/B, un comentario "¿Qué historia queréis ahora? 👇".

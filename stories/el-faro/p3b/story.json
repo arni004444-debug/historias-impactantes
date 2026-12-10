@@ -50,7 +50,7 @@
    "move": "dolly_in",
    "sfx": [
     {
-     "type": "crackle",
+     "type": "match",
      "word": "mechas"
     }
    ],
@@ -355,7 +355,7 @@
    ]
   },
   {
-   "text": "Pero entonces… ¿quién llevaba esa luz?",
+   "text": "Pero entonces, ¿quién llevaba esa luz?",
    "pause": 0.4,
    "vscene": {
     "scene": "west",
@@ -477,7 +477,7 @@
    "strength": 0.8,
    "sfx": [
     {
-     "type": "creak",
+     "type": "door",
      "word": "cocina"
     }
    ]

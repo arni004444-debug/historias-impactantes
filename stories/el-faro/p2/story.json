@@ -22,7 +22,7 @@
  },
  "beats": [
   {
-   "text": "Elegisteis la A. Subes a la torre… solo.",
+   "text": "En el vídeo anterior elegisteis la opción A: subir a la torre, solo, con el farol.",
    "vscene": {
     "scene": "tower",
     "actors": [],
@@ -37,14 +37,14 @@
    "sfx": [
     {
      "type": "thunder",
-     "word": "torre",
+     "word": "farol",
      "offset": 0
     }
    ],
    "fx": [
     {
      "type": "lightning",
-     "word": "torre"
+     "word": "farol"
     }
    ]
   },

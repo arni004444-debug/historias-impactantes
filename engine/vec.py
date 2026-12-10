@@ -418,6 +418,16 @@ def head(ctx, c, x, y, s, t, expr="neutral", look=0.0, blink_seed=0.0):
             ctx.move_to(ex - ew * 1.05, eye_y + eh * 0.05)
             ctx.curve_to(ex - ew * 0.4, eye_y - eh * 1.45, ex + ew * 0.4, eye_y - eh * 1.45, ex + ew * 1.05, eye_y)
             ctx.stroke()
+        if not blink:
+            ctx.set_line_width(max(1.0, s * 0.007))
+            ctx.set_source_rgba(0.35, 0.2, 0.15, 0.45)
+            ctx.move_to(ex - ew * 0.9, eye_y - eh * 1.25)
+            ctx.curve_to(ex - ew * 0.3, eye_y - eh * 2.0, ex + ew * 0.3, eye_y - eh * 2.0, ex + ew * 0.95, eye_y - eh * 1.1)
+            ctx.stroke()
+            ctx.set_source_rgba(0.45, 0.25, 0.2, 0.3)
+            ctx.move_to(ex - ew * 0.7, eye_y + eh * 0.95)
+            ctx.curve_to(ex - ew * 0.2, eye_y + eh * 1.3, ex + ew * 0.3, eye_y + eh * 1.3, ex + ew * 0.8, eye_y + eh * 0.8)
+            ctx.stroke()
         # brows
         lift = {"worried": 0.35, "scared": 0.55, "shout": -0.25, "angry": -0.3}.get(expr, 0.0)
         ctx.set_line_width(max(2, s * 0.02))
@@ -433,6 +443,9 @@ def head(ctx, c, x, y, s, t, expr="neutral", look=0.0, blink_seed=0.0):
     ctx.move_to(x + hw * 0.02, eye_y + hh * 0.05)
     ctx.curve_to(x + hw * 0.1, y + hh * 0.3, x + hw * 0.12, y + hh * 0.36, x - hw * 0.06, y + hh * 0.38)
     ctx.stroke()
+    for sx in (-1, 1):
+        ellipse(ctx, x + sx * hw * 0.1 - hw * 0.02, y + hh * 0.37, hw * 0.045, hh * 0.022)
+        fill(ctx, (0.35, 0.15, 0.12, 0.55))
     # moustache
     if c.get("moustache"):
         ctx.move_to(x - hw * 0.45, y + hh * 0.55)
@@ -499,12 +512,34 @@ def character(ctx, name, x, y, h, t, view="front", expr="neutral", look=0.0, arm
     shoulder_y = top + hs * 1.22 + breath
     hip_y = top + s * 4.4
     cw = s * 0.88
-    # legs
+    # contact shadow on the ground
+    ellipse(ctx, x, y - s * 0.02, cw * 1.7, s * 0.2)
+    fill(ctx, rad(x, y, 0, cw * 1.7, [(0, (0, 0, 0, 0.45)), (1, (0, 0, 0, 0.0))]))
+    # legs: tailored trousers with a crease, leather boots with a sole and a shine
     for sx in (-1, 1):
-        rrect(ctx, x + sx * cw * 0.32 - s * 0.24, hip_y, s * 0.48, y - hip_y - s * 0.15, s * 0.12)
-        fill(ctx, hexc("141824") if sx < 0 else hexc("0e111a"))
-        ellipse(ctx, x + sx * cw * 0.32 + sx * s * 0.08, y - s * 0.1, s * 0.34, s * 0.14)
-        fill(ctx, hexc("0a0b0f"))
+        lx = x + sx * cw * 0.32
+        top_w, bot_w = s * 0.52, s * 0.42
+        ank = y - s * 0.32
+        poly(ctx, [(lx - top_w / 2, hip_y), (lx + top_w / 2, hip_y), (lx + bot_w / 2, ank), (lx - bot_w / 2, ank)])
+        fill(ctx, lin(lx - top_w / 2, 0, lx + top_w / 2, 0, [(0, hexc("1d2232")), (1, hexc("0c0f17"))]) if sx < 0 else
+             lin(lx - top_w / 2, 0, lx + top_w / 2, 0, [(0, hexc("161a27")), (1, hexc("080a10"))]))
+        ctx.set_line_width(max(1.0, s * 0.025))
+        ctx.set_source_rgba(1, 1, 1, 0.07)
+        ctx.move_to(lx - sx * s * 0.04, hip_y + s * 0.2)
+        ctx.line_to(lx - sx * s * 0.03, ank - s * 0.05)
+        ctx.stroke()
+        # boot
+        toe = sx * s * 0.16
+        ctx.move_to(lx - bot_w / 2 - s * 0.02, ank)
+        ctx.line_to(lx + bot_w / 2 + s * 0.02, ank)
+        ctx.curve_to(lx + bot_w / 2 + s * 0.06, y - s * 0.12, lx + toe + s * 0.32, y - s * 0.18, lx + toe + s * 0.3, y - s * 0.04)
+        ctx.line_to(lx - bot_w / 2 - s * 0.04, y - s * 0.04)
+        ctx.close_path()
+        fill(ctx, lin(0, ank, 0, y, [(0, hexc("1c1612")), (1, hexc("0a0807"))]))
+        ctx.rectangle(lx - bot_w / 2 - s * 0.05, y - s * 0.06, bot_w + s * 0.42 * abs(sx) * 0.9, s * 0.06)
+        fill(ctx, hexc("2a221c"))
+        ellipse(ctx, lx + toe + s * 0.12, y - s * 0.15, s * 0.09, s * 0.035)
+        fill(ctx, (1, 1, 1, 0.12))
     # back arm (left)
     def arm_draw(side, raise_k, hold_lantern=False, hold_flare=False):
         sx = side
@@ -523,8 +558,23 @@ def character(ctx, name, x, y, h, t, view="front", expr="neutral", look=0.0, arm
         ctx.stroke()
         rrect(ctx, -s * 0.27, L1 - s * 0.25, s * 0.54, s * 0.2, s * 0.06)
         fill(ctx, mix(c["coat2"], (0, 0, 0, 1), 0.3))
-        ellipse(ctx, 0, L1 + s * 0.12, s * 0.17, s * 0.2)
+        ctx.set_line_width(max(1.0, s * 0.025))
+        ctx.set_source_rgba(0, 0, 0, 0.22)
+        for k in range(3):
+            yy = L1 * (0.45 + k * 0.06)
+            ctx.move_to(-s * 0.2, yy)
+            ctx.curve_to(-s * 0.05, yy + s * 0.08, s * 0.05, yy + s * 0.08, s * 0.2, yy - s * 0.02)
+        ctx.stroke()
+        ellipse(ctx, 0, L1 + s * 0.14, s * 0.17, s * 0.22)
         fill(ctx, c["skin"] if sx < 0 else c["skin2"])
+        ellipse(ctx, -sx * s * 0.13, L1 + s * 0.06, s * 0.06, s * 0.11)
+        fill(ctx, c["skin2"])
+        ctx.set_line_width(max(1.0, s * 0.02))
+        ctx.set_source_rgba(0, 0, 0, 0.18)
+        for k in (-1, 0, 1):
+            ctx.move_to(k * s * 0.06, L1 + s * 0.22)
+            ctx.line_to(k * s * 0.06, L1 + s * 0.33)
+        ctx.stroke()
         if hold_lantern:
             lx, ly = 0, L1 + s * 0.3
             ctx.set_line_width(s * 0.05)
@@ -555,7 +605,69 @@ def character(ctx, name, x, y, h, t, view="front", expr="neutral", look=0.0, arm
     ctx.line_to(x + cw * 1.25, hip_y + s * 1.2)
     ctx.line_to(x - cw * 1.25, hip_y + s * 1.2)
     ctx.close_path()
+    coat_path = ctx.copy_path()
     fill(ctx, lin(x - cw, 0, x + cw, 0, [(0, mix(c["coat"], (1, 1, 1, 1), 0.08)), (0.52, c["coat"]), (0.53, c["coat2"]), (1, c["coat2"])]))
+    # rim light on the lit side + soft outline that sharpens the silhouette
+    ctx.save()
+    ctx.append_path(coat_path)
+    ctx.clip()
+    poly(ctx, [(x - cw * 1.3, shoulder_y), (x - cw * 1.0, shoulder_y), (x - cw * 1.15, hip_y + s * 1.3), (x - cw * 1.4, hip_y + s * 1.3)])
+    fill(ctx, (1, 1, 1, 0.07))
+    # fabric folds
+    ctx.set_line_width(max(1.0, s * 0.03))
+    for k, fx_ in enumerate((-0.7, -0.25, 0.3, 0.75)):
+        ctx.set_source_rgba(0, 0, 0, 0.16)
+        ctx.move_to(x + cw * fx_, hip_y - s * 0.2)
+        ctx.curve_to(x + cw * fx_ * 1.05, hip_y + s * 0.4, x + cw * fx_ * 1.12, hip_y + s * 0.8, x + cw * fx_ * 1.2, hip_y + s * 1.2)
+        ctx.stroke()
+    # hem shadow
+    ctx.rectangle(x - cw * 1.4, hip_y + s * 1.05, cw * 2.8, s * 0.2)
+    fill(ctx, (0, 0, 0, 0.18))
+    ctx.restore()
+    ctx.append_path(coat_path)
+    ctx.set_line_width(max(1.2, s * 0.035))
+    ctx.set_source_rgba(0.02, 0.03, 0.06, 0.55)
+    ctx.stroke()
+    belt_y = shoulder_y + s * 2.25
+    if view == "front":
+        # knitted jersey collar under the coat
+        ellipse(ctx, x, shoulder_y - s * 0.02, cw * 0.42, s * 0.2)
+        fill(ctx, hexc("d8cfba"))
+        ctx.set_line_width(max(1.0, s * 0.02))
+        ctx.set_source_rgba(0, 0, 0, 0.15)
+        for k in range(-3, 4):
+            ctx.move_to(x + k * cw * 0.1, shoulder_y - s * 0.18)
+            ctx.line_to(x + k * cw * 0.11, shoulder_y + s * 0.12)
+        ctx.stroke()
+        # belt with brass buckle and pocket flaps
+        ctx.rectangle(x - cw * 1.12, belt_y, cw * 2.24, s * 0.22)
+        fill(ctx, mix(c["coat2"], (0, 0, 0, 1), 0.35))
+        rrect(ctx, x - s * 0.17, belt_y - s * 0.02, s * 0.34, s * 0.26, s * 0.04)
+        ctx.set_source_rgba(*P["brass"][:3], 1)
+        ctx.set_line_width(max(1.5, s * 0.05))
+        ctx.stroke()
+        for sx in (-1, 1):
+            rrect(ctx, x + sx * cw * 0.62 - s * 0.3, belt_y + s * 0.55, s * 0.6, s * 0.2, s * 0.05)
+            fill(ctx, mix(c["coat2"], (0, 0, 0, 1), 0.25))
+    else:
+        # back: centre seam, half-belt with two buttons, back vent, shoulder seams
+        ctx.set_line_width(max(1.0, s * 0.03))
+        ctx.set_source_rgba(0, 0, 0, 0.3)
+        ctx.move_to(x, shoulder_y + s * 0.1)
+        ctx.line_to(x, belt_y)
+        ctx.move_to(x, belt_y + s * 0.22)
+        ctx.line_to(x, hip_y + s * 1.2)
+        for sx in (-1, 1):
+            ctx.move_to(x + sx * cw * 0.35, shoulder_y - s * 0.05)
+            ctx.curve_to(x + sx * cw * 0.55, shoulder_y + s * 0.5, x + sx * cw * 0.6, shoulder_y + s * 1.2, x + sx * cw * 0.55, belt_y)
+        ctx.stroke()
+        ctx.rectangle(x - cw * 0.62, belt_y, cw * 1.24, s * 0.22)
+        fill(ctx, mix(c["coat2"], (0, 0, 0, 1), 0.3))
+        for sx in (-1, 1):
+            ctx.arc(x + sx * cw * 0.5, belt_y + s * 0.11, s * 0.07, 0, TAU)
+            fill(ctx, P["brass"])
+        poly(ctx, [(x - s * 0.04, hip_y + s * 0.6), (x + s * 0.12, hip_y + s * 1.2), (x - s * 0.04, hip_y + s * 1.2)])
+        fill(ctx, (0, 0, 0, 0.3))
     if view == "front":
         # lapels + buttons
         poly(ctx, [(x - cw * 0.35, shoulder_y - s * 0.05), (x, shoulder_y + s * 0.9), (x + cw * 0.35, shoulder_y - s * 0.05)])
@@ -581,22 +693,56 @@ def character(ctx, name, x, y, h, t, view="front", expr="neutral", look=0.0, arm
         head(ctx, c, hx, hy, hs, t, expr, look, seed)
     else:
         hw, hh = hs * 0.36, hs * 0.5
-        ctx.rectangle(hx - hw * 0.45, hy + hh * 0.5, hw * 0.9, hh * 0.7)
-        fill(ctx, c["skin2"])
-        ellipse(ctx, hx, hy, hw, hh * 0.95)
-        fill(ctx, lin(hx - hw, 0, hx + hw, 0, [(0, c["hair"]), (1, mix(c["hair"], (0, 0, 0, 1), 0.35))]))
+        # neck with a shadow under the skull
+        ctx.rectangle(hx - hw * 0.45, hy + hh * 0.45, hw * 0.9, hh * 0.75)
+        fill(ctx, lin(0, hy + hh * 0.45, 0, hy + hh * 1.2, [(0, mix(c["skin2"], (0, 0, 0, 1), 0.3)), (1, c["skin2"])]))
+        # ears
+        for sx in (-1, 1):
+            ellipse(ctx, hx + sx * hw * 0.98, hy + hh * 0.08, hw * 0.17, hh * 0.2)
+            fill(ctx, c["skin"] if sx < 0 else c["skin2"])
+            ellipse(ctx, hx + sx * hw * 0.98, hy + hh * 0.08, hw * 0.08, hh * 0.11)
+            fill(ctx, (0.55, 0.3, 0.25, 0.35))
+        # skull with hair, tapered nape with a few strands
+        ctx.move_to(hx - hw, hy - hh * 0.3)
+        ctx.curve_to(hx - hw * 1.02, hy + hh * 0.3, hx - hw * 0.7, hy + hh * 0.62, hx - hw * 0.35, hy + hh * 0.68)
+        ctx.line_to(hx - hw * 0.15, hy + hh * 0.58)
+        ctx.line_to(hx, hy + hh * 0.7)
+        ctx.line_to(hx + hw * 0.15, hy + hh * 0.58)
+        ctx.line_to(hx + hw * 0.35, hy + hh * 0.68)
+        ctx.curve_to(hx + hw * 0.7, hy + hh * 0.62, hx + hw * 1.02, hy + hh * 0.3, hx + hw, hy - hh * 0.3)
+        ctx.curve_to(hx + hw, hy - hh * 0.95, hx - hw, hy - hh * 0.95, hx - hw, hy - hh * 0.3)
+        ctx.close_path()
+        fill(ctx, lin(hx - hw, 0, hx + hw, 0, [(0, mix(c["hair"], (1, 1, 1, 1), 0.08)), (0.5, c["hair"]), (1, mix(c["hair"], (0, 0, 0, 1), 0.4))]))
+        ctx.set_line_width(max(1.0, hs * 0.012))
+        ctx.set_source_rgba(0, 0, 0, 0.25)
+        for k in range(-3, 4):
+            ctx.move_to(hx + k * hw * 0.22, hy - hh * 0.4)
+            ctx.curve_to(hx + k * hw * 0.24, hy, hx + k * hw * 0.2, hy + hh * 0.3, hx + k * hw * 0.16, hy + hh * 0.55)
+        ctx.stroke()
+        # cap: crown, band, brass badge peeking, peak visible at the front edge
         cy = hy - hh * 0.55
         ctx.move_to(hx - hw * 1.12, cy)
         ctx.curve_to(hx - hw * 1.3, cy - hh * 0.6, hx + hw * 1.3, cy - hh * 0.6, hx + hw * 1.12, cy)
         ctx.close_path()
-        fill(ctx, c["cap"])
-        ctx.rectangle(hx - hw * 1.1, cy - hh * 0.02, hw * 2.2, hh * 0.1)
+        fill(ctx, lin(hx - hw, 0, hx + hw, 0, [(0, mix(c["cap"], (1, 1, 1, 1), 0.1)), (1, mix(c["cap"], (0, 0, 0, 1), 0.3))]))
+        ctx.set_line_width(max(1.0, hs * 0.012))
+        ctx.set_source_rgba(1, 1, 1, 0.08)
+        ctx.move_to(hx - hw * 0.9, cy - hh * 0.2)
+        ctx.curve_to(hx - hw * 0.4, cy - hh * 0.42, hx + hw * 0.4, cy - hh * 0.42, hx + hw * 0.9, cy - hh * 0.2)
+        ctx.stroke()
+        ctx.rectangle(hx - hw * 1.1, cy - hh * 0.04, hw * 2.2, hh * 0.13)
         fill(ctx, hexc("0c0e14"))
-        # collar
-        ctx.move_to(x - cw * 0.6, shoulder_y)
-        ctx.curve_to(x - cw * 0.3, shoulder_y - s * 0.35, x + cw * 0.3, shoulder_y - s * 0.35, x + cw * 0.6, shoulder_y)
-        ctx.close_path()
-        fill(ctx, c["coat2"])
+
+        # turned-up collar
+        ctx.move_to(x - cw * 0.68, shoulder_y + s * 0.05)
+        ctx.curve_to(x - cw * 0.62, shoulder_y - s * 0.45, x + cw * 0.62, shoulder_y - s * 0.45, x + cw * 0.68, shoulder_y + s * 0.05)
+        ctx.curve_to(x + cw * 0.3, shoulder_y + s * 0.18, x - cw * 0.3, shoulder_y + s * 0.18, x - cw * 0.68, shoulder_y + s * 0.05)
+        fill(ctx, lin(x - cw * 0.7, 0, x + cw * 0.7, 0, [(0, mix(c["coat"], (1, 1, 1, 1), 0.05)), (1, mix(c["coat2"], (0, 0, 0, 1), 0.3))]))
+        ctx.set_line_width(max(1.0, s * 0.03))
+        ctx.set_source_rgba(0, 0, 0, 0.35)
+        ctx.move_to(x - cw * 0.6, shoulder_y - s * 0.12)
+        ctx.curve_to(x - cw * 0.3, shoulder_y - s * 0.3, x + cw * 0.3, shoulder_y - s * 0.3, x + cw * 0.6, shoulder_y - s * 0.12)
+        ctx.stroke()
     ctx.restore()
 
 
@@ -613,9 +759,41 @@ def bust(ctx, name, t, expr="scared", look=0.0, zoom=1.0):
     ctx.curve_to(W * 0.8, H * 0.74, W, H * 0.78, W + 50, H + 20)
     ctx.close_path()
     fill(ctx, lin(0, 0, W, 0, [(0, mix(c["coat"], (1, 1, 1, 1), 0.06)), (0.5, c["coat"]), (0.51, c["coat2"]), (1, c["coat2"])]))
-    poly(ctx, [(W * 0.38, H * 0.76), (W * 0.5, H * 0.9), (W * 0.62, H * 0.76)])
-    fill(ctx, mix(c["coat2"], (0, 0, 0, 1), 0.35))
+    # knitted jersey neck
+    ctx.move_to(W * 0.36, H * 0.745)
+    ctx.curve_to(W * 0.4, H * 0.82, W * 0.6, H * 0.82, W * 0.64, H * 0.745)
+    ctx.line_to(W * 0.62, H * 0.86)
+    ctx.line_to(W * 0.38, H * 0.86)
+    ctx.close_path()
+    fill(ctx, lin(W * 0.36, 0, W * 0.64, 0, [(0, hexc("e2d9c4")), (1, hexc("b9ae95"))]))
+    ctx.set_line_width(3)
+    ctx.set_source_rgba(0, 0, 0, 0.13)
+    for k in range(-6, 7):
+        ctx.move_to(W * 0.5 + k * W * 0.019, H * 0.76)
+        ctx.line_to(W * 0.5 + k * W * 0.02, H * 0.86)
+    ctx.stroke()
+    # coat lapels, seams, brass buttons
+    for sx in (-1, 1):
+        poly(ctx, [(W * 0.5 + sx * W * 0.14, H * 0.75), (W * 0.5 + sx * W * 0.36, H * 0.79), (W * 0.5 + sx * W * 0.2, H * 0.95), (W * 0.5 + sx * W * 0.1, H * 0.86)])
+        fill(ctx, mix(c["coat2"] if sx > 0 else c["coat"], (0, 0, 0, 1), 0.12))
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(0, 0, 0, 0.35)
+        poly(ctx, [(W * 0.5 + sx * W * 0.14, H * 0.75), (W * 0.5 + sx * W * 0.36, H * 0.79), (W * 0.5 + sx * W * 0.2, H * 0.95), (W * 0.5 + sx * W * 0.1, H * 0.86)])
+        ctx.stroke()
+        for k in range(2):
+            ctx.arc(W * 0.5 + sx * W * 0.16, H * (0.92 + k * 0.05), 13, 0, TAU)
+            fill(ctx, P["brass"])
+            ctx.arc(W * 0.5 + sx * W * 0.16 - 4, H * (0.92 + k * 0.05) - 4, 4, 0, TAU)
+            fill(ctx, (1, 1, 1, 0.5))
+    # shoulder seams + rim light
+    ctx.set_line_width(4)
+    ctx.set_source_rgba(0, 0, 0, 0.25)
+    for sx in (-1, 1):
+        ctx.move_to(W * 0.5 + sx * W * 0.38, H * 0.765)
+        ctx.curve_to(W * 0.5 + sx * W * 0.42, H * 0.85, W * 0.5 + sx * W * 0.44, H * 0.93, W * 0.5 + sx * W * 0.45, H)
+    ctx.stroke()
     head(ctx, c, x, y, s, t, expr, look, seed)
+
 
 
 # ------------------------------------------------------------------ scenes

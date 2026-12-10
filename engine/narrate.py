@@ -92,7 +92,8 @@ def align_display(text, bounds):
 
 VOICE_REF = os.environ.get("VOICE_REF", "/home/claude/voice/ref.wav")
 VC_PY = os.environ.get("VC_PY", "/home/claude/vc/bin/python")
-CLONE_STYLE = {"narrator": (0.75, 0.35), "male2": (0.95, 0.3), "female": (0.75, 0.35), "female2": (0.75, 0.35)}
+# narrator: calm, steady tone like the reference videos (owner request 10 Dec): low exaggeration, low temperature
+CLONE_STYLE = {"narrator": (0.25, 0.5, 0.5), "male2": (0.8, 0.35, 0.6), "female": (0.25, 0.5, 0.5), "female2": (0.25, 0.5, 0.5)}
 
 
 def map_words(text, ws, dur):
@@ -116,8 +117,8 @@ def map_words(text, ws, dur):
 def clone_all(story, out_dir):
     beats = []
     for b in story["beats"]:
-        ex, cfg = CLONE_STYLE.get(b.get("voice", "narrator"), (0.75, 0.35))
-        d = {"text": b["text"], "ex": b.get("ex", ex), "cfg": b.get("cfg", cfg)}
+        ex, cfg, temp = CLONE_STYLE.get(b.get("voice", "narrator"), (0.25, 0.5, 0.5))
+        d = {"text": b["text"], "ex": b.get("ex", ex), "cfg": b.get("cfg", cfg), "temp": b.get("temp", temp)}
         if "seed" in b:
             d["seed"] = b["seed"]
         beats.append(d)
@@ -192,9 +193,9 @@ def main(story_path, out_dir, engine="auto"):
     full = full / (np.abs(full).max() + 1e-9) * 0.9
     raw = os.path.join(out_dir, "_narr_raw.wav")
     sf.write(raw, full, SR)
-    # voice polish: a touch more body and presence, gentle de-essing
+    # voice polish: close, bright, upfront voice (restores the treble the phone recording lost), steady level
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
-                    "highpass=f=70,afftdn=nr=14:nf=-40:tn=1,agate=threshold=0.006:ratio=3:attack=2:release=150:range=0.08,equalizer=f=140:t=q:w=1.2:g=2.5,equalizer=f=3500:t=q:w=1.5:g=1.5,deesser,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=150",
+                    "highpass=f=90,afftdn=nr=5:nf=-45,equalizer=f=280:t=q:w=1:g=-3,equalizer=f=2800:t=q:w=1.2:g=5,treble=g=7:f=4500,aexciter=amount=3:drive=7.5:blend=0:freq=2500:ceil=11000,deesser=i=0.3,acompressor=threshold=-24dB:ratio=4:attack=5:release=120:makeup=4,alimiter=limit=0.95",
                     "-ar", str(SR), os.path.join(out_dir, "narration.wav")], check=True)
     os.remove(raw)
     tl["duration"] = round(len(full) / SR, 3)

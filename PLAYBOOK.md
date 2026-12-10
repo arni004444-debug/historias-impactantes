@@ -14,7 +14,9 @@ YouTube `histo_riasaltas`. Publicación a través del conector **Windsor.ai for 
    archivo `voz_referencia.ogg`, id `1-yW4H95SyVYF7wLHcV0Hd_rZ7P5MPj8A` (carpeta "Historias Impactantes").
    Descárgala con el conector de Google Drive (`download_file_content`), guárdala como `/home/claude/voice/voz.ogg` y crea la referencia:
    `ffmpeg -y -i /home/claude/voice/voz.ogg -ss 2 -t 14 -ac 1 -ar 24000 /home/claude/voice/ref.wav`
-   Estilo de voz elegido por el dueño: **B (dramática)** → exaggeration 0.75, cfg 0.35 (ya es el valor por defecto).
+   Estilo de voz (10 dic, petición del dueño): **tono tranquilo y constante, voz delante y con volumen**, como la voz de los
+   vídeos de referencia → exaggeration 0.25, cfg 0.5, temperature 0.5 + tratamiento "voz cercana" (recupera agudos, compresión).
+   Ya es el valor por defecto en narrate.py. NO volver al estilo dramático (subía y bajaba demasiado el tono).
 3. Lee `state.json`.
 
 ## 1. Decidir qué toca
@@ -85,8 +87,10 @@ python3 engine/render.py stories/<id>/pN stories/<id>/pN/ig.mp4 --vote "Dale lik
 python3 engine/render.py stories/<id>/pN stories/<id>/pN/yt.mp4 --vote "Comenta A o B"
 ```
 (en un final usa `--vote "Síguenos para la próxima historia"`).
-- Música de fondo baja (≈12 dB por debajo de la voz), efectos de sonido en cada acción (pasos, viento, olas, golpes,
-  truenos…). **Sin whoosh en los cortes** (suena "shhh"). **Sin marca de agua de ningún tipo.**
+- Música de fondo baja, la voz siempre delante. Efectos de sonido = **grabaciones reales** de `engine/sfx/` (CC0, SFXMint):
+  creak, door, knock, gate, thump, bang (golpe de ventana), glass, impact, boom, thunder, heartbeat, footsteps,
+  stairs (escalera de hierro), riser, splash, gust, crackle, match, paper, rock. Viento y mar de fondo también reales.
+  Nunca usar sonidos sintéticos con tono (sonaban a gemidos). **Sin whoosh en los cortes** (suena "shhh"). **Sin marca de agua de ningún tipo.**
 - Duración 75–95 s (máx. 3 min). Vertical 1080×1920. Subtítulos: frase en gris, palabra que se dice en blanco.
 
 ## 5. Publicar

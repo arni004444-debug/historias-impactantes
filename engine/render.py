@@ -644,7 +644,7 @@ def main():
            "-i", os.path.join(D, "narration.wav"), "-i", bed_path,
            "-filter_complex",
            "[1:a]aresample=48000,apad,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,volume=1.5,asplit=2[v1][v2];"
-           "[2:a]volume=0.6[bb];[bb][v2]sidechaincompress=threshold=0.04:ratio=5:attack=20:release=350[duck];"
+           "[2:a]volume=0.5[bb];[bb][v2]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350[duck];"
            "[v1][duck]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
            "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast" if a.fast else "medium",
            "-crf", "21", "-maxrate", "4M", "-bufsize", "8M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",

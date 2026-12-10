@@ -238,20 +238,95 @@ def waves(dur):
     return x * (0.25 + 0.75 * sw)
 
 
+
+# ------------------------------------------------------------------ real recorded sounds (CC0, SFXMint via Hugging Face)
+import os as _os
+import soundfile as _sf
+_SFX_DIR = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "sfx")
+_cache = {}
+
+
+def sample(name, start=0.0, dur=None, gain=0.5, fade=0.04):
+    key = (name, start, dur)
+    if key not in _cache:
+        x, sr = _sf.read(_os.path.join(_SFX_DIR, name + ".wav"))
+        x = x.astype(np.float64)
+        s0 = int(start * SR)
+        x = x[s0:] if dur is None else x[s0:s0 + int(dur * SR)]
+        x = x / (np.abs(x).max() + 1e-9)
+        f = int(fade * SR)
+        if f and len(x) > 2 * f:
+            x[:f] *= np.linspace(0, 1, f)
+            x[-f:] *= np.linspace(1, 0, f)
+        _cache[key] = x
+    return gain * _cache[key]
+
+
+def loop(name, dur, gain, xf=1.0, seed=0):
+    x = sample(name, gain=1.0, fade=0)
+    n = int(dur * SR)
+    out = np.zeros(n + len(x))
+    k = int(xf * SR)
+    step = max(1, len(x) - k)
+    ramp_in, ramp_out = np.linspace(0, 1, k), np.linspace(1, 0, k)
+    pos = 0
+    rng = np.random.default_rng(seed)
+    while pos < n:
+        seg = np.roll(x, int(rng.integers(0, len(x)))) if pos else x.copy()
+        seg[:k] *= ramp_in
+        seg[-k:] *= ramp_out
+        out[pos:pos + len(seg)] += seg
+        pos += step
+    return gain * out[:n]
+
+
+def mix(*parts):
+    n = max(len(p) for p in parts)
+    out = np.zeros(n)
+    for p in parts:
+        out[:len(p)] += p
+    return out
+
+
+REAL = {
+    "creak": lambda: sample("door-creak-01", gain=0.45),
+    "door": lambda: sample("door-open-01", gain=0.5),
+    "knock": lambda: sample("door-knock-01", gain=0.7),
+    "gate": lambda: sample("iron-gate-01", gain=0.5),
+    "thump": lambda: sample("impact-slam-35", gain=0.55),
+    "bang": lambda: mix(sample("impact-slam-35", gain=0.6), 0.5 * sample("glass-crack-41", dur=0.8, gain=0.35)),
+    "glass": lambda: sample("glass-crack-41", gain=0.45),
+    "impact": lambda: sample("reveal-impact-01", gain=0.6),
+    "boom": lambda: sample("cinematic-boom-01", gain=0.55),
+    "thunder": lambda: sample("cinematic-boom-01", gain=0.55),
+    "heartbeat": lambda: sample("horror-heartbeat-34", start=0.0, dur=3.6, gain=0.6, fade=0.3),
+    "footsteps": lambda: sample("footsteps-stone-01", gain=0.45),
+    "stairs": lambda: sample("boot-step-on-metal-plate-01", gain=0.45),
+    "riser": lambda: sample("transition-riser-01", gain=0.4),
+    "splash": lambda: sample("flood-water-rush-01", start=1.0, dur=2.5, gain=0.4, fade=0.4),
+    "gust": lambda: sample("blizzard-wind-01", gain=0.35, fade=0.6),
+    "crackle": lambda: sample("sparkler-01", gain=0.4),
+    "match": lambda: sample("match-strike-01", gain=0.5),
+    "paper": lambda: sample("paper-fabric-card-flip-06", gain=0.5),
+    "rock": lambda: sample("rock-crumbling-01", gain=0.5),
+}
+
+
 def mixdown(dur, events, ambience=("wind",), music=True):
     """events: list of (time, kind). Returns float32 stereo-less mono at SR."""
     n = int(dur * SR)
     out = np.zeros(n)
     if music:
-        out += 0.28 * music_bed(dur)
+        out += 0.22 * music_bed(dur)
     for a in ambience:
         if a == "wind":
-            out += 0.035 * wind(dur)
+            out += loop("blizzard-wind-01", dur, 0.05, xf=1.5, seed=1)
         elif a == "waves":
-            out += 0.03 * waves(dur)
+            out += loop("owner-continuous-20260922-ocean-arriving-ships-composite", dur, 0.06, xf=2.0, seed=2)
     fx = {"whoosh": lambda: 0.35 * whoosh(), "impact": impact, "thump": thump, "riser": riser,
           "heartbeat": heartbeat, "ping": ping, "thunder": thunder, "footsteps": footsteps, "gate": gate_rattle,
           "creak": creak, "crackle": crackle, "splash": splash, "gust": gust}
+    fx.update(REAL)
     for at, kind in events:
         if kind not in fx:
             continue

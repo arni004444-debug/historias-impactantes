@@ -14,7 +14,7 @@
   "14:00 Europe/Madrid",
   "21:30 Europe/Madrid"
  ],
- "last_part_published": 2,
+ "last_part_published": 3,
  "published": [
   {
    "part": 1,
@@ -53,6 +53,29 @@
     "A": "Bajas corriendo al embarcadero oeste",
     "B": "Te quedas en la torre y enciendes el faro"
    }
+  },
+  {
+   "part": 3,
+   "final": true,
+   "branch": "A",
+   "date": "2026-12-11",
+   "votes": {
+    "instagram": {
+     "A": 2,
+     "B": 2
+    },
+    "youtube": {},
+    "rule": "empate -> A"
+   },
+   "commit": "996f692c6edbb15407ca978e2f894982585cc3ef",
+   "instagram": {
+    "media_id": "18185534452439953",
+    "comment": "18152718031565286"
+   },
+   "youtube": {
+    "status": "pendiente: límite diario; se sube el 12-dic 09:05 (trig_016iNy7PggXZiMr26zD6oqLT)"
+   }
   }
- ]
+ ],
+ "story_finished": true
 }

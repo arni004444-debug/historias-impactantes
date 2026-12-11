@@ -1,0 +1,450 @@
+{
+ "story_id": "mary-celeste",
+ "title": "El barco fantasma",
+ "subtitle": "MARY CELESTE · 1872",
+ "ambience": [
+  "wind",
+  "waves"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: volver al bote y alejaros.",
+   "vscene": {
+    "scene": "rowboat",
+    "actors": [],
+    "opts": {
+     "away": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "bote"
+    }
+   ]
+  },
+  {
+   "text": "Remáis lo más rápido que podéis.",
+   "vscene": {
+    "scene": "rowboat",
+    "actors": [],
+    "opts": {
+     "away": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "Remáis"
+    },
+    {
+     "type": "splash",
+     "word": "podéis"
+    }
+   ]
+  },
+  {
+   "text": "Desde el bote, miras atrás.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.52,
+      0.9
+     ]
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "Y ves algo que antes no viste.",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {}
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Una cuerda rota, colgando de la popa hasta el agua.",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {
+     "stern": true,
+     "zoom": 1.6,
+     "focus": [
+      0.55,
+      0.55
+     ]
+    }
+   },
+   "move": "crane_down",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.6,
+     "y": 0.48,
+     "r": 0.12,
+     "word": "rota"
+    }
+   ]
+  },
+  {
+   "text": "Como si el bote salvavidas hubiera ido atado al barco…",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {
+     "stern": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "atado"
+    }
+   ]
+  },
+  {
+   "text": "y la cuerda se hubiera partido.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.52,
+      0.9
+     ]
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "partido"
+    }
+   ]
+  },
+  {
+   "text": "El capitán no se lo cree. Y os manda volver a bordo.",
+   "vscene": {
+    "scene": "deck",
+    "actors": [
+     {
+      "name": "captain",
+      "x": 0.45,
+      "y": 1.04,
+      "h": 0.72,
+      "arm": 0.9,
+      "expr": "shout"
+     }
+    ],
+    "opts": {
+     "no_island": true,
+     "ship_far": true
+    }
+   },
+   "move": "orbit_left"
+  },
+  {
+   "text": "Esta vez, bajáis todos a la bodega.",
+   "vscene": {
+    "scene": "hold",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.5,
+      "y": 1.25,
+      "h": 0.75,
+      "view": "back",
+      "lantern": true,
+      "enter": "slide_up"
+     }
+    ],
+    "opts": {
+     "lantern": true
+    }
+   },
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "stairs",
+     "word": "bajáis"
+    }
+   ]
+  },
+  {
+   "text": "Casi un metro de agua. Y mil setecientos un barriles de alcohol.",
+   "vscene": {
+    "scene": "hold",
+    "actors": [],
+    "opts": {
+     "lantern": true
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "agua"
+    }
+   ]
+  },
+  {
+   "text": "Nueve, vacíos.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "hold",
+    "actors": [],
+    "opts": {
+     "lantern": true,
+     "empty": true,
+     "zoom": 1.6,
+     "focus": [
+      0.62,
+      0.54
+     ]
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.62,
+     "y": 0.54,
+     "r": 0.14,
+     "word": "vacíos"
+    }
+   ]
+  },
+  {
+   "text": "Y el golpe era solo un barril suelto, chocando contra la madera.",
+   "vscene": {
+    "scene": "hold",
+    "actors": [],
+    "opts": {
+     "lantern": true,
+     "loose": true
+    }
+   },
+   "move": "orbit_left",
+   "sfx": [
+    {
+     "type": "bang",
+     "word": "golpe"
+    },
+    {
+     "type": "thump",
+     "word": "chocando"
+    }
+   ]
+  },
+  {
+   "text": "Pero el olor a alcohol es tan fuerte que marea.",
+   "vscene": {
+    "scene": "hold",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "lantern": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Si la tripulación pensó que iba a explotar… pudo huir en el bote, atado con esa cuerda.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.52,
+      0.9
+     ]
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "explotar"
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "word": "explotar"
+    }
+   ]
+  },
+  {
+   "text": "Y si la cuerda se rompió… se quedaron solos en mitad del océano.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.8,
+      0.5,
+      0.3
+     ],
+     "lifeboat": true
+    }
+   },
+   "move": "dolly_out",
+   "strength": 1.3,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "océano"
+    }
+   ]
+  },
+  {
+   "text": "Se hace de noche.",
+   "pause": 0.2,
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.6,
+      0.5,
+      0.35
+     ],
+     "night": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "noche"
+    }
+   ]
+  },
+  {
+   "text": "El capitán quiere llevar el Mary Celeste hasta Gibraltar.",
+   "vscene": {
+    "scene": "deck",
+    "actors": [
+     {
+      "name": "captain",
+      "x": 0.45,
+      "y": 1.04,
+      "h": 0.72,
+      "expr": "worried"
+     }
+    ],
+    "opts": {
+     "no_island": true,
+     "ship_far": true,
+     "night": true
+    }
+   },
+   "move": "truck_left",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "noche"
+    }
+   ]
+  },
+  {
+   "text": "Pero alguien tiene que pasar la noche a bordo.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "noche"
+    },
+    {
+     "type": "heartbeat",
+     "word": "bordo"
+    }
+   ]
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "La A: te quedas a bordo del barco fantasma.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: vuelves al Dei Gratia con los demás.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Te quedas a bordo del barco fantasma",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Vuelves al Dei Gratia",
+  "image": "cards/b.png"
+ }
+}

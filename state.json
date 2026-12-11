@@ -19,7 +19,25 @@
     "comment_b": "18135377047828325"
    }
   },
-  "last_part_published": 1
+  "last_part_published": 1,
+  "part2": {
+   "folders": {
+    "A": "stories/mary-celeste/p2a",
+    "B": "stories/mary-celeste/p2b"
+   },
+   "publish_at": "2026-12-12 14:00 Europe/Madrid",
+   "options": {
+    "A": "Te quedas a bordo del barco fantasma",
+    "B": "Vuelves al Dei Gratia"
+   }
+  },
+  "final": {
+   "folders": {
+    "A": "stories/mary-celeste/p3a",
+    "B": "stories/mary-celeste/p3b"
+   },
+   "publish_at": "2026-12-12 21:30 Europe/Madrid"
+  }
  },
  "finished_stories": [],
  "schedule": [

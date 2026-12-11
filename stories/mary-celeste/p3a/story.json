@@ -1,0 +1,379 @@
+{
+ "story_id": "mary-celeste",
+ "title": "El barco fantasma",
+ "subtitle": "MARY CELESTE · 1872",
+ "ambience": [
+  "wind",
+  "waves"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A: quedarte a bordo del barco fantasma.",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "barco"
+    }
+   ]
+  },
+  {
+   "text": "Te quedas con dos marineros. El viento hace crujir toda la madera.",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.55,
+      "view": "back",
+      "lantern": true
+     }
+    ],
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "orbit_left",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "viento"
+    },
+    {
+     "type": "creak",
+     "word": "crujir"
+    }
+   ]
+  },
+  {
+   "text": "A medianoche, la vela rota golpea el mástil. Una y otra vez.",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "zoom": 1.4,
+     "focus": [
+      0.5,
+      0.2
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "golpea"
+    },
+    {
+     "type": "thump",
+     "word": "otra"
+    }
+   ]
+  },
+  {
+   "text": "Pero nadie aparece. El barco está vacío… de verdad.",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "verdad"
+    }
+   ]
+  },
+  {
+   "text": "Al amanecer, llegáis a Gibraltar.",
+   "vscene": {
+    "scene": "gibraltar",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "Gibraltar"
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "GIBRALTAR · 13 DIC 1872",
+     "word": "Gibraltar",
+     "dur": 1.5
+    }
+   ]
+  },
+  {
+   "text": "Los jueces investigaron durante meses.",
+   "vscene": {
+    "scene": "mccabin",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "investigaron"
+    }
+   ]
+  },
+  {
+   "text": "Unos dicen que fueron los vapores del alcohol.",
+   "vscene": {
+    "scene": "hold",
+    "actors": [],
+    "opts": {
+     "lantern": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "Otros, que una tromba marina golpeó el barco.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.55,
+      0.8
+     ],
+     "spout": true
+    }
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "tromba"
+    },
+    {
+     "type": "thunder",
+     "word": "golpeó"
+    }
+   ],
+   "fx": [
+    {
+     "type": "lightning",
+     "word": "golpeó"
+    }
+   ]
+  },
+  {
+   "text": "Otros hablan de un motín… o de piratas.",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {
+     "cuts": true
+    }
+   },
+   "move": "orbit_left",
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "piratas"
+    }
+   ]
+  },
+  {
+   "text": "Pero nadie volvió a ver nunca al capitán Briggs, a su familia, ni a sus siete marineros.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.8,
+      0.5,
+      0.3
+     ],
+     "lifeboat": true
+    }
+   },
+   "move": "dolly_out",
+   "strength": 1.2,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "marineros"
+    }
+   ]
+  },
+  {
+   "text": "El bote salvavidas jamás apareció.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "empty_sea": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "apareció"
+    }
+   ]
+  },
+  {
+   "text": "Y el Mary Celeste siguió navegando doce años más…",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.52,
+      0.9
+     ]
+    }
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "hasta que su último capitán lo estrelló a propósito contra un arrecife.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.56,
+      0.9
+     ],
+     "wreck": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "bang",
+     "word": "estrelló"
+    },
+    {
+     "type": "rock",
+     "word": "arrecife"
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "word": "estrelló"
+    }
+   ],
+   "seed": 909
+  },
+  {
+   "text": "Sus restos siguen hoy en el fondo del mar, frente a Haití.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "empty_sea": true,
+     "night": true
+    }
+   },
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "mar"
+    }
+   ]
+  },
+  {
+   "text": "Los marineros decían que estaba maldito.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "maldito"
+    }
+   ]
+  },
+  {
+   "text": "Es una historia real. Y sigue sin resolverse.",
+   "fx": [
+    {
+     "type": "title",
+     "text": "MARY CELESTE · 1872",
+     "word": "real",
+     "dur": 2.6
+    }
+   ],
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.6,
+      0.5,
+      0.35
+     ],
+     "night": true
+    }
+   },
+   "move": "dolly_out",
+   "strength": 1.2,
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "resolverse"
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

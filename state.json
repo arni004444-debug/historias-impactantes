@@ -11,8 +11,15 @@
    "options": {
     "A": "Bajas a la bodega",
     "B": "Vuelves al bote y te alejas del barco"
+   },
+   "published": "2026-12-11 21:27",
+   "instagram": {
+    "media_id": "18115072844616077",
+    "comment_a": "18106284173438518",
+    "comment_b": "18135377047828325"
    }
-  }
+  },
+  "last_part_published": 1
  },
  "finished_stories": [],
  "schedule": [
@@ -82,5 +89,18 @@
    }
   }
  ],
- "story_finished": true
+ "story_finished": true,
+ "youtube_queue": [
+  {
+   "item": "el-faro p3a FINAL",
+   "when": "2026-12-12 09:05",
+   "trigger": "trig_016iNy7PggXZiMr26zD6oqLT"
+  },
+  {
+   "item": "mary-celeste p1",
+   "url_sha": "d856b673508b6811ec2fcfed2f73a4e3476b84d0",
+   "when": "2026-12-13 09:05",
+   "trigger": "trig_019K6cZaewZr2U2erS6weeNF"
+  }
+ ]
 }

@@ -1,13 +1,18 @@
 {
  "current_story": {
-  "id": "el-faro",
-  "title": "El faro",
-  "subtitle": "ISLAS FLANNAN · 1900",
-  "planned_parts": 4,
-  "last_part_published": 0,
-  "summary_so_far": "Parte 1: Joseph Moore, farero de relevo, llega el 26-12-1900 a las islas Flannan. Nadie en el muelle, verja y puerta cerradas, cocina abandonada (comida en los platos, reloj parado, silla tirada). Desde lo alto de la torre se oyen dos golpes: alguien está arriba. Opciones: A) subir a la torre solo con el farol; B) volver al barco a buscar ayuda.",
-  "characters": "Joseph Moore (protagonista, farero de relevo, abrigo oscuro y gorra); capitán del barco (voz em_santa); fareros desaparecidos James Ducat, Thomas Marshall (barba pelirroja) y Donald MacArthur, uniforme azul marino y gorra de plato.",
-  "parts": []
+  "id": "mary-celeste",
+  "title": "El barco fantasma",
+  "subtitle": "MARY CELESTE · 1872",
+  "parts_planned": 3,
+  "summary": "4 dic 1872, el Dei Gratia encuentra el Mary Celeste a la deriva sin nadie: bote salvavidas desaparecido, comida para 6 meses, faltan sextante/cronómetro/papeles, última anotación 25 nov cerca de Santa María (Azores), bodega abierta con agua. Final de la P1: un golpe en la bodega.",
+  "part1": {
+   "folder": "stories/mary-celeste/p1",
+   "publish_at": "2026-12-11 21:30 Europe/Madrid",
+   "options": {
+    "A": "Bajas a la bodega",
+    "B": "Vuelves al bote y te alejas del barco"
+   }
+  }
  },
  "finished_stories": [],
  "schedule": [

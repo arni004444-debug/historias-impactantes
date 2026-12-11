@@ -909,18 +909,24 @@ def sc_hill(ctx, t, o):
 
 
 def sc_deck(ctx, t, o):
-    sky(ctx, hexc("060b14"), hexc("1d2b40"), H * 0.55)
-    glow(ctx, W * 0.3, H * 0.18, 260, hexc("cfd8e6"), 0.35)
-    ctx.arc(W * 0.3, H * 0.18, 55, 0, TAU)
-    fill(ctx, hexc("dfe6ef"))
-    clouds(ctx, t, 230, 7, (0.06, 0.09, 0.14, 0.92), 14, 1.2, 7.0)
+    if o.get("no_island"):
+        _overcast(ctx, t, 0.5)
+    else:
+        sky(ctx, hexc("060b14"), hexc("1d2b40"), H * 0.55)
+        glow(ctx, W * 0.3, H * 0.18, 260, hexc("cfd8e6"), 0.35)
+        ctx.arc(W * 0.3, H * 0.18, 55, 0, TAU)
+        fill(ctx, hexc("dfe6ef"))
+        clouds(ctx, t, 230, 7, (0.06, 0.09, 0.14, 0.92), 14, 1.2, 7.0)
     roll = math.sin(t * 0.9) * 0.025
     ctx.save()
     ctx.translate(W / 2, H * 0.55)
     ctx.rotate(roll)
     ctx.translate(-W / 2, -H * 0.55)
-    sea(ctx, t, H * 0.5, [hexc("22374f"), hexc("13233a"), hexc("08111e")], amp=16)
-    island_mass(ctx, W * 0.66, H * 0.462, W * 0.42, t, lit=False)
+    sea(ctx, t, H * 0.5, [hexc("4a6580"), hexc("2c4560"), hexc("162638")] if o.get("no_island") else [hexc("22374f"), hexc("13233a"), hexc("08111e")], amp=16)
+    if not o.get("no_island"):
+        island_mass(ctx, W * 0.66, H * 0.462, W * 0.42, t, lit=False)
+    if o.get("ship_far"):
+        brig(ctx, W * 0.7, H * 0.5, 0.25, t)
     ctx.restore()
     # deck + railing (foreground, rolls a bit more)
     ctx.save()
@@ -1891,10 +1897,450 @@ def sc_door(ctx, t, o):
 
 SCENES_P2 = {"stair": sc_stair, "lamp": sc_lamp, "log": sc_log, "west": sc_west, "pegs": sc_pegs, "door": sc_door}
 
+# ------------------------------------------------------------------ Mary Celeste scenes
+SAIL = hexc("e4d9bf")
+SAIL2 = hexc("b9ac8e")
+
+
+def _overcast(ctx, t, hor=0.5):
+    sky(ctx, hexc("3b4a5f"), hexc("8e9cb0"), H * hor)
+    clouds(ctx, t, 160, 8, (0.33, 0.38, 0.46, 0.85), 10, 1.6, 41.0)
+    clouds(ctx, t, 420, 6, (0.45, 0.5, 0.58, 0.6), 14, 1.3, 43.0)
+    glow(ctx, W * 0.7, H * 0.2, 500, hexc("dfe4ea"), 0.18)
+
+
+def brig(ctx, cx, wl, sc, t, name=False):
+    """The Mary Celeste: a two-masted brigantine with torn sails, rocking and drifting."""
+    L = 600 * sc
+    ctx.save()
+    ctx.translate(cx, wl + math.sin(t * 1.1) * 6 * sc)
+    ctx.rotate(math.sin(t * 0.8) * 0.05)
+    # hull
+    ctx.move_to(-L * 0.5, -L * 0.13)
+    ctx.line_to(L * 0.42, -L * 0.12)
+    ctx.curve_to(L * 0.5, -L * 0.12, L * 0.55, -L * 0.1, L * 0.58, -L * 0.15)
+    ctx.curve_to(L * 0.5, -L * 0.02, L * 0.42, L * 0.04, L * 0.3, L * 0.05)
+    ctx.line_to(-L * 0.42, L * 0.05)
+    ctx.curve_to(-L * 0.48, L * 0.02, -L * 0.5, -L * 0.05, -L * 0.5, -L * 0.13)
+    ctx.close_path()
+    fill(ctx, lin(0, -L * 0.13, 0, L * 0.05, [(0, hexc("2b221c")), (1, hexc("120e0b"))]))
+    ctx.rectangle(-L * 0.49, -L * 0.1, L * 0.95, L * 0.018)
+    fill(ctx, hexc("d6ccb6"))
+    for k in range(7):
+        ctx.rectangle(-L * 0.4 + k * L * 0.12, -L * 0.097, L * 0.025, L * 0.012)
+        fill(ctx, hexc("2b221c"))
+    if name:
+        _text(ctx, "MARY CELESTE", -L * 0.47, -L * 0.03, L * 0.05, (0.92, 0.88, 0.78, 1), font="Playfair Display", bold=True)
+    # bowsprit
+    ctx.set_line_width(max(2, L * 0.012))
+    ctx.set_source_rgba(0.12, 0.09, 0.07, 1)
+    ctx.move_to(L * 0.55, -L * 0.15)
+    ctx.line_to(L * 0.85, -L * 0.3)
+    ctx.stroke()
+    masts = [(L * 0.22, L * 1.05), (-L * 0.15, L * 1.0)]
+    for mx, mh in masts:
+        ctx.rectangle(mx - L * 0.008, -L * 0.12 - mh, L * 0.016, mh)
+        fill(ctx, hexc("2a1f17"))
+    # rigging
+    ctx.set_line_width(max(1, L * 0.003))
+    ctx.set_source_rgba(0.1, 0.08, 0.07, 0.8)
+    for mx, mh in masts:
+        for ex in (-L * 0.45, L * 0.5, L * 0.84):
+            ctx.move_to(mx, -L * 0.12 - mh)
+            ctx.line_to(ex, -L * 0.13 if ex != L * 0.84 else -L * 0.3)
+    ctx.stroke()
+    # foremast square sails: torn, one hanging loose and flapping
+    fm, fh = masts[0]
+    for k, (yy, wdt, hgt) in enumerate([(0.95, 0.18, 0.18), (0.72, 0.24, 0.22), (0.45, 0.3, 0.26)]):
+        top = -L * 0.12 - fh * yy
+        ctx.set_line_width(max(2, L * 0.008))
+        ctx.set_source_rgba(0.15, 0.11, 0.08, 1)
+        ctx.move_to(fm - L * wdt * 0.6, top)
+        ctx.line_to(fm + L * wdt * 0.6, top)
+        ctx.stroke()
+        flap = math.sin(t * 3.1 + k) * L * 0.02
+        ctx.move_to(fm - L * wdt * 0.5, top)
+        ctx.line_to(fm + L * wdt * 0.5, top)
+        if k == 1:  # torn sail hanging down on one side
+            ctx.line_to(fm + L * wdt * 0.45 + flap, top + L * hgt * 0.5)
+            for j in range(6):
+                ctx.line_to(fm + L * wdt * (0.35 - j * 0.12) + flap * (1 - j / 6), top + L * hgt * (0.55 + 0.25 * (j % 2)))
+            ctx.line_to(fm - L * wdt * 0.5, top + L * hgt * 0.2)
+        else:
+            ctx.curve_to(fm + L * wdt * 0.55 + flap, top + L * hgt * 0.5, fm + L * wdt * 0.5 + flap, top + L * hgt, fm + L * wdt * 0.45, top + L * hgt)
+            for j in range(5):
+                ctx.line_to(fm + L * wdt * (0.3 - j * 0.18), top + L * hgt * (0.88 + 0.12 * (j % 2)))
+            ctx.curve_to(fm - L * wdt * 0.55, top + L * hgt, fm - L * wdt * 0.55 + flap, top + L * hgt * 0.5, fm - L * wdt * 0.5, top)
+        ctx.close_path()
+        fill(ctx, lin(fm - L * wdt, 0, fm + L * wdt, 0, [(0, SAIL), (1, SAIL2)]))
+        if k == 2:
+            ellipse(ctx, fm + L * 0.05, top + L * hgt * 0.45, L * 0.03, L * 0.04)
+            fill(ctx, (0.25, 0.3, 0.38, 1))
+    # main: gaff sail half furled
+    mm, mh = masts[1]
+    poly(ctx, [(mm - L * 0.01, -L * 0.12 - mh * 0.85), (mm - L * 0.3, -L * 0.12 - mh * 0.55), (mm - L * 0.32, -L * 0.2), (mm - L * 0.01, -L * 0.18)])
+    fill(ctx, lin(mm - L * 0.3, 0, mm, 0, [(0, SAIL2), (1, SAIL)]))
+    ctx.set_line_width(max(1, L * 0.004))
+    ctx.set_source_rgba(0, 0, 0, 0.15)
+    for j in range(4):
+        ctx.move_to(mm - L * 0.01, -L * 0.12 - mh * (0.8 - j * 0.18))
+        ctx.line_to(mm - L * 0.3, -L * 0.12 - mh * (0.5 - j * 0.1))
+    ctx.stroke()
+    ctx.restore()
+    # water in front of the hull
+    for k in range(5):
+        ph = t * 1.2 + k * 1.3
+        x = cx - L * 0.5 + k * L * 0.25 + math.sin(ph) * L * 0.03
+        ellipse(ctx, x, wl + L * 0.035, L * 0.16, L * 0.03)
+        fill(ctx, (0.17, 0.27, 0.38, 1))
+        ellipse(ctx, x, wl + L * 0.02, L * 0.1, L * 0.008)
+        fill(ctx, (0.85, 0.9, 0.95, 0.5))
+
+
+def sc_ocean(ctx, t, o):
+    _overcast(ctx, t, 0.5)
+    sea(ctx, t, H * 0.5, [hexc("4a6580"), hexc("2c4560"), hexc("162638")], amp=18, bands=7, speed=1.0)
+    sx, sy, ss = o.get("ship", [0.6, 0.5, 0.35])
+    brig(ctx, W * sx + math.sin(t * 0.15) * 20, H * sy, ss, t, name=o.get("name", False))
+    # foreground swell
+    for k in range(3):
+        y = H * (0.82 + k * 0.06)
+        ctx.move_to(-20, y)
+        for i in range(12):
+            x = i * W / 11
+            ctx.line_to(x, y + math.sin(t * 1.3 + i * 0.9 + k) * 18)
+        ctx.line_to(W + 20, H + 20)
+        ctx.line_to(-20, H + 20)
+        ctx.close_path()
+        fill(ctx, (0.1 + k * 0.02, 0.18 + k * 0.02, 0.27 + k * 0.02, 0.5))
+
+
+def sc_rowboat(ctx, t, o):
+    _overcast(ctx, t, 0.42)
+    sea(ctx, t, H * 0.42, [hexc("4a6580"), hexc("2c4560"), hexc("162638")], amp=20, bands=8, speed=1.0)
+    brig(ctx, W * 0.55, H * 0.43, 0.75, t)
+    # our rowboat, seen from behind, rising and falling
+    by = H * 0.86 + math.sin(t * 1.4) * 14
+    ctx.save()
+    ctx.translate(W / 2, by)
+    ctx.rotate(math.sin(t * 1.1) * 0.03)
+    # oars
+    stroke = math.sin(t * 2.2)
+    ctx.set_line_width(14)
+    ctx.set_source_rgba(0.45, 0.33, 0.2, 1)
+    for sx in (-1, 1):
+        ctx.move_to(sx * 150, -130)
+        ctx.line_to(sx * (470 + 60 * stroke), -60 + 70 * stroke)
+    ctx.stroke()
+    for sx in (-1, 1):
+        ellipse(ctx, sx * (500 + 60 * stroke), -55 + 70 * stroke, 50, 16)
+        fill(ctx, hexc("6b4d2e"))
+    # two rowers' backs
+    for k, (rx, ry, sc_, col) in enumerate([(-90, -250, 1.0, hexc("2c3a55")), (110, -330, 0.85, hexc("3a4640"))]):
+        ctx.save()
+        ctx.translate(rx, ry + stroke * 10)
+        ctx.scale(sc_, sc_)
+        ctx.move_to(-110, 120)
+        ctx.curve_to(-120, 20, -80, -20, 0, -25)
+        ctx.curve_to(80, -20, 120, 20, 110, 120)
+        ctx.close_path()
+        fill(ctx, lin(-110, 0, 110, 0, [(0, mix(col, (1, 1, 1, 1), 0.08)), (1, mix(col, (0, 0, 0, 1), 0.3))]))
+        ellipse(ctx, 0, -70, 48, 54)
+        fill(ctx, hexc("3a2a1e"))
+        ellipse(ctx, 0, -105, 58, 24)
+        fill(ctx, hexc("161b26"))
+        ctx.restore()
+    # hull
+    ctx.move_to(-330, -150)
+    ctx.line_to(330, -150)
+    ctx.curve_to(320, 40, 200, 120, 0, 130)
+    ctx.curve_to(-200, 120, -320, 40, -330, -150)
+    fill(ctx, lin(-330, 0, 330, 0, [(0, hexc("7a5a3a")), (0.5, hexc("5e4229")), (1, hexc("3a2817"))]))
+    ctx.rectangle(-330, -160, 660, 22)
+    fill(ctx, hexc("2a1d12"))
+    ctx.set_line_width(3)
+    ctx.set_source_rgba(0, 0, 0, 0.25)
+    for k in range(4):
+        ctx.move_to(-320 + k * 8, -110 + k * 55)
+        ctx.curve_to(-200, -100 + k * 60, 200, -100 + k * 60, 320 - k * 8, -110 + k * 55)
+    ctx.stroke()
+    ctx.restore()
+    # splash at the bow
+    for k in range(10):
+        a = t * 3 + k
+        ctx.arc(W / 2 + math.cos(a) * 300, by + 120 + math.sin(a * 1.3) * 20, 6 + 6 * (k % 3), 0, TAU)
+        ctx.set_source_rgba(0.9, 0.95, 1, 0.45)
+        ctx.fill()
+
+
+def sc_mcdeck(ctx, t, o):
+    """On board the empty Mary Celeste. stern=True looks aft at the empty lifeboat davits and the trailing rope."""
+    roll = math.sin(t * 0.8) * 0.04
+    _overcast(ctx, t, 0.45)
+    ctx.save()
+    ctx.translate(W / 2, H * 0.45)
+    ctx.rotate(roll)
+    ctx.translate(-W / 2, -H * 0.45)
+    sea(ctx, t, H * 0.45, [hexc("4a6580"), hexc("2c4560"), hexc("162638")], amp=14, bands=5, speed=1.0)
+    ctx.restore()
+    vx, vy = W / 2, H * 0.42
+    # bulwarks (sides) and deck planks converging
+    poly(ctx, [(-50, H * 0.5), (W + 50, H * 0.5), (W + 50, H + 20), (-50, H + 20)])
+    fill(ctx, lin(0, H * 0.5, 0, H, [(0, hexc("6d5236")), (1, hexc("3b2a1a"))]))
+    ctx.set_line_width(3)
+    ctx.set_source_rgba(0, 0, 0, 0.3)
+    for k in range(-9, 10):
+        ctx.move_to(vx + k * 40, H * 0.5)
+        ctx.line_to(vx + k * 220, H + 20)
+    ctx.stroke()
+    for k in range(6):
+        y = H * 0.5 + (H * 0.5) * (k / 6) ** 1.6
+        ctx.set_source_rgba(0, 0, 0, 0.12)
+        ctx.move_to(-50, y)
+        ctx.line_to(W + 50, y)
+        ctx.stroke()
+    for sx in (-1, 1):
+        x0 = W / 2 + sx * W * 0.42
+        poly(ctx, [(x0, H * 0.47), (x0 + sx * W * 0.02, H * 0.47), (W / 2 + sx * (W * 0.7), H * 0.2), (W / 2 + sx * W * 0.7, H * 0.62)])
+        fill(ctx, hexc("2e2116"))
+        poly(ctx, [(x0, H * 0.47), (x0, H * 0.52), (W / 2 + sx * W * 0.7, H * 0.75), (W / 2 + sx * W * 0.7, H * 0.62)])
+        fill(ctx, hexc("4a3522"))
+    if o.get("stern"):
+        # stern rail with two empty davits and a rope trailing into the sea
+        ctx.rectangle(W * 0.08, H * 0.45, W * 0.84, 26)
+        fill(ctx, hexc("2a1d12"))
+        for dx in (0.3, 0.7):
+            ctx.set_line_width(16)
+            ctx.set_source_rgba(0.12, 0.12, 0.14, 1)
+            ctx.move_to(W * dx, H * 0.47)
+            ctx.curve_to(W * dx, H * 0.3, W * dx, H * 0.28, W * dx + (0.12 if dx < 0.5 else -0.12) * W * 0.5, H * 0.29)
+            ctx.stroke()
+            sw = math.sin(t * 1.7 + dx * 5) * 12
+            ctx.set_line_width(5)
+            ctx.set_source_rgba(0.75, 0.66, 0.45, 1)
+            ctx.move_to(W * dx + (0.06 if dx < 0.5 else -0.06) * W, H * 0.29)
+            ctx.line_to(W * dx + (0.06 if dx < 0.5 else -0.06) * W + sw, H * 0.4)
+            ctx.stroke()
+        ctx.set_line_width(9)
+        ctx.set_source_rgba(0.75, 0.66, 0.45, 1)
+        ctx.move_to(W * 0.42, H * 0.6)
+        ctx.curve_to(W * 0.5, H * 0.52, W * 0.55, H * 0.46, W * 0.58, H * 0.46)
+        ctx.curve_to(W * 0.62, H * 0.47, W * 0.66 + math.sin(t) * 10, H * 0.5, W * 0.7 + math.sin(t * 1.3) * 20, H * 0.44)
+        ctx.stroke()
+        ellipse(ctx, W * 0.4, H * 0.62, 90, 30)
+        ctx.set_line_width(9)
+        ctx.stroke()
+    else:
+        # mainmast with a torn sail hanging from its yard
+        ctx.rectangle(W * 0.47, -10, 58, H * 0.55)
+        fill(ctx, lin(W * 0.47, 0, W * 0.47 + 58, 0, [(0, hexc("5a432c")), (1, hexc("2a1f17"))]))
+        flap = math.sin(t * 2.6) * 30
+        ctx.move_to(W * 0.05, H * 0.06)
+        ctx.line_to(W * 0.95, H * 0.06)
+        ctx.line_to(W * 0.9 + flap, H * 0.2)
+        for j in range(8):
+            ctx.line_to(W * (0.85 - j * 0.1) + flap * (1 - j / 8), H * (0.24 + 0.05 * (j % 2)))
+        ctx.close_path()
+        fill(ctx, lin(0, H * 0.06, 0, H * 0.3, [(0, SAIL), (1, SAIL2)]))
+        ctx.rectangle(W * 0.02, H * 0.05, W * 0.96, 18)
+        fill(ctx, hexc("2a1f17"))
+        # strewn ropes
+        ctx.set_line_width(8)
+        ctx.set_source_rgba(0.72, 0.62, 0.42, 1)
+        ctx.move_to(W * 0.05, H * 0.86)
+        ctx.curve_to(W * 0.25, H * 0.8, W * 0.2, H * 0.92, W * 0.4, H * 0.88)
+        ctx.curve_to(W * 0.5, H * 0.86, W * 0.45, H * 0.97, W * 0.55, H * 0.99)
+        ctx.stroke()
+        for k in range(3):
+            ellipse(ctx, W * 0.24, H * 0.74 - k * 10, 90 - k * 18, 26 - k * 4)
+            ctx.stroke()
+        # open cargo hatch with water glinting below
+        hx, hy = W * 0.6, H * 0.78
+        poly(ctx, [(hx - 170, hy - 60), (hx + 170, hy - 60), (hx + 210, hy + 70), (hx - 210, hy + 70)])
+        fill(ctx, hexc("2a1d12"))
+        poly(ctx, [(hx - 140, hy - 45), (hx + 140, hy - 45), (hx + 175, hy + 55), (hx - 175, hy + 55)])
+        fill(ctx, hexc("050608"))
+        for k in range(4):
+            ph = math.sin(t * 2 + k)
+            ellipse(ctx, hx - 80 + k * 55, hy + 25 + ph * 6, 30, 5)
+            fill(ctx, (0.5, 0.62, 0.75, 0.35))
+        # hatch cover thrown aside
+        ctx.save()
+        ctx.translate(hx + 260, hy + 120)
+        ctx.rotate(0.3)
+        rrect(ctx, -120, -40, 240, 80, 6)
+        fill(ctx, hexc("5a4129"))
+        ctx.restore()
+        # barrel
+        rrect(ctx, W * 0.82, H * 0.6, 120, 160, 40)
+        fill(ctx, lin(W * 0.82, 0, W * 0.82 + 120, 0, [(0, hexc("7a5532")), (1, hexc("3a2617"))]))
+        for k in (0.2, 0.8):
+            ctx.rectangle(W * 0.82, H * 0.6 + 160 * k, 120, 10)
+            fill(ctx, hexc("2b2b2b"))
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, (0.05, 0.08, 0.12, 0.12))
+
+
+def sc_mccabin(ctx, t, o):
+    """The captain's cabin: wood panels, porthole, logbook on the table, provisions, an empty sextant case."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, W, 0, [(0, hexc("4a3220")), (1, hexc("2c1d12"))]))
+    ctx.set_line_width(4)
+    for k in range(9):
+        ctx.set_source_rgba(0, 0, 0, 0.25)
+        ctx.move_to(k * 135, 0)
+        ctx.line_to(k * 135, H * 0.62)
+        ctx.stroke()
+    ctx.rectangle(0, H * 0.3, W, 20)
+    fill(ctx, hexc("2a1b10"))
+    # porthole with the tilting horizon
+    px, py, pr = W * 0.32, H * 0.2, 120
+    ctx.arc(px, py, pr + 26, 0, TAU)
+    fill(ctx, P["brass"])
+    ctx.save()
+    ctx.arc(px, py, pr, 0, TAU)
+    ctx.clip()
+    ctx.rectangle(px - pr, py - pr, 2 * pr, 2 * pr)
+    fill(ctx, hexc("8e9cb0"))
+    ctx.translate(px, py)
+    ctx.rotate(math.sin(t * 0.8) * 0.12)
+    ctx.rectangle(-pr * 2, 0, pr * 4, pr * 2)
+    fill(ctx, hexc("2c4560"))
+    ctx.restore()
+    # hanging oil lamp, swinging
+    ctx.save()
+    ctx.translate(W * 0.55, 0)
+    ctx.rotate(math.sin(t * 0.8) * 0.1)
+    ctx.set_line_width(4)
+    ctx.set_source_rgba(0.1, 0.1, 0.1, 1)
+    ctx.move_to(0, 0)
+    ctx.line_to(0, H * 0.12)
+    ctx.stroke()
+    rrect(ctx, -40, H * 0.12, 80, 110, 12)
+    fill(ctx, hexc("2a2a2a"))
+    rrect(ctx, -28, H * 0.12 + 18, 56, 70, 8)
+    fill(ctx, (1, 0.8, 0.45, 0.9))
+    ctx.restore()
+    glow(ctx, W * 0.55, H * 0.17, 500, hexc("ffc46b"), 0.25)
+    # bunk on the left
+    ctx.rectangle(-20, H * 0.38, W * 0.22, H * 0.2)
+    fill(ctx, hexc("3a2617"))
+    ctx.rectangle(-20, H * 0.42, W * 0.2, H * 0.09)
+    fill(ctx, lin(0, H * 0.42, 0, H * 0.51, [(0, hexc("7a2f2a")), (1, hexc("4e1c18"))]))
+    # shelf with the open, empty sextant case
+    ctx.rectangle(W * 0.66, H * 0.47, W * 0.32, 18)
+    fill(ctx, hexc("2a1b10"))
+    bx, by = W * 0.8, H * 0.42
+    rrect(ctx, bx - 110, by - 20, 220, 75, 8)
+    fill(ctx, hexc("6b4a2c"))
+    rrect(ctx, bx - 95, by - 8, 190, 52, 6)
+    fill(ctx, hexc("4d1a22"))
+    poly(ctx, [(bx - 70, by + 30), (bx, by - 2), (bx + 70, by + 30)])
+    fill(ctx, hexc("3a121a"))
+    poly(ctx, [(bx - 110, by - 20), (bx + 110, by - 20), (bx + 100, by - 110), (bx - 100, by - 110)])
+    fill(ctx, hexc("7a5634"))
+    # table
+    poly(ctx, [(W * 0.05, H * 0.62), (W * 0.95, H * 0.62), (W * 1.05, H * 0.86), (-W * 0.05, H * 0.86)])
+    fill(ctx, lin(0, H * 0.62, 0, H * 0.86, [(0, hexc("7a5532")), (1, hexc("4a3220"))]))
+    ctx.rectangle(-20, H * 0.86, W + 40, H * 0.14)
+    fill(ctx, hexc("1c130c"))
+    # logbook
+    lx, ly = W * 0.6, H * 0.66
+    ctx.save()
+    ctx.translate(lx, ly)
+    ctx.rotate(-0.05)
+    rrect(ctx, -200, -90, 400, 180, 8)
+    fill(ctx, hexc("3a1a14"))
+    for side in (-1, 1):
+        rrect(ctx, -190 if side < 0 else 4, -82, 186, 164, 4)
+        fill(ctx, hexc("ece2c8"))
+    ink = (0.12, 0.13, 0.22, 0.9)
+    _text(ctx, "Nov. 1872", -175, -50, 26, ink, bold=True)
+    for i, l in enumerate(["23 — viento O.", "24 — mar gruesa", "25 — Sta. María"]):
+        _text(ctx, l, -178, -12 + i * 32, 22, ink)
+    ctx.set_line_width(1.2)
+    for k in range(6):
+        ctx.set_source_rgba(0.35, 0.45, 0.6, 0.35)
+        ctx.move_to(14, -40 + k * 26)
+        ctx.line_to(180, -40 + k * 26)
+        ctx.stroke()
+    ctx.restore()
+    # provisions: bread, plate, bottle, crate
+    ellipse(ctx, W * 0.28, H * 0.7, 120, 34)
+    fill(ctx, hexc("e8e2d4"))
+    ellipse(ctx, W * 0.28, H * 0.69, 70, 30)
+    fill(ctx, hexc("b07a3e"))
+    ctx.set_line_width(3)
+    ctx.set_source_rgba(0.4, 0.25, 0.1, 1)
+    for k in range(3):
+        ctx.move_to(W * 0.28 - 40 + k * 30, H * 0.675)
+        ctx.line_to(W * 0.28 - 30 + k * 30, H * 0.7)
+    ctx.stroke()
+    rrect(ctx, W * 0.42, H * 0.6, 44, 110, 14)
+    fill(ctx, lin(W * 0.42, 0, W * 0.42 + 44, 0, [(0, hexc("2f5a3a")), (1, hexc("15291b"))]))
+    rrect(ctx, W * 0.06, H * 0.88, 260, 160, 8)
+    fill(ctx, hexc("6b4a2c"))
+    for k in range(3):
+        ctx.arc(W * 0.06 + 60 + k * 70, H * 0.885, 30, math.pi, TAU)
+        fill(ctx, hexc("c9a46a"))
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, rad(W * 0.55, H * 0.3, 100, H, [(0, (0, 0, 0, 0)), (1, (0, 0, 0, 0.45))]))
+
+
+def sc_hold(ctx, t, o):
+    """Looking down into the dark cargo hold: barrels, sloshing water, a shaft of light from the hatch."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("0c0a08")), (1, hexc("050404"))]))
+    for k in range(7):
+        y = H * 0.08 + k * H * 0.12
+        ctx.rectangle(0, y, W, 26)
+        fill(ctx, (0.18, 0.12, 0.08, 0.6))
+    rnd = np.random.default_rng(12)
+    for r in range(4):
+        for c in range(5):
+            x = W * (0.12 + c * 0.2) + (r % 2) * W * 0.1
+            y = H * (0.3 + r * 0.12)
+            rr = 85
+            ctx.arc(x, y, rr, 0, TAU)
+            fill(ctx, rad(x - 20, y - 20, 5, rr, [(0, hexc("7a5532")), (1, hexc("2a1a0e"))]))
+            ctx.set_line_width(8)
+            ctx.set_source_rgba(0.15, 0.15, 0.15, 1)
+            ctx.arc(x, y, rr - 8, 0, TAU)
+            ctx.stroke()
+            ctx.arc(x, y, rr * 0.45, 0, TAU)
+            ctx.set_line_width(3)
+            ctx.set_source_rgba(0, 0, 0, 0.3)
+            ctx.stroke()
+    # water sloshing over the floor
+    lvl = H * 0.8 + math.sin(t * 1.2) * 20
+    ctx.move_to(-20, lvl)
+    for i in range(13):
+        ctx.line_to(i * W / 12, lvl + math.sin(t * 2 + i) * 14)
+    ctx.line_to(W + 20, H + 20)
+    ctx.line_to(-20, H + 20)
+    ctx.close_path()
+    fill(ctx, lin(0, lvl, 0, H, [(0, (0.15, 0.22, 0.3, 0.95)), (1, (0.04, 0.06, 0.09, 1))]))
+    for k in range(8):
+        ellipse(ctx, W * (0.1 + k * 0.12), lvl + 20 + math.sin(t * 2 + k) * 8, 50, 6)
+        fill(ctx, (0.6, 0.72, 0.85, 0.3))
+    # shaft of daylight from the hatch
+    poly(ctx, [(W * 0.35, 0), (W * 0.65, 0), (W * 0.8, H), (W * 0.25, H)])
+    fill(ctx, lin(0, 0, 0, H, [(0, (0.75, 0.82, 0.9, 0.28)), (1, (0.75, 0.82, 0.9, 0.0))]))
+    for k in range(40):
+        x = W * 0.35 + rnd.random() * W * 0.35 + math.sin(t * 0.3 + k) * 20
+        y = (rnd.random() * H + t * 15) % H
+        ctx.arc(x, y, 2 + rnd.random() * 2, 0, TAU)
+        ctx.set_source_rgba(0.9, 0.92, 1, 0.3)
+        ctx.fill()
+
+
+SCENES_MC = {"ocean": sc_ocean, "rowboat": sc_rowboat, "mcdeck": sc_mcdeck, "mccabin": sc_mccabin, "hold": sc_hold}
+
 
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
 SCENES.update(SCENES_P2)
+SCENES.update(SCENES_MC)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

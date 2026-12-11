@@ -1,0 +1,575 @@
+{
+ "story_id": "mary-celeste",
+ "title": "El barco fantasma",
+ "subtitle": "MARY CELESTE · 1872",
+ "part": 1,
+ "ambience": [
+  "wind",
+  "waves"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "option_a": {
+  "label": "Bajas a la bodega",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Vuelves al bote y te alejas",
+  "image": "cards/b.png"
+ },
+ "beats": [
+  {
+   "text": "Cuatro de diciembre de mil ochocientos setenta y dos. En mitad del océano Atlántico.",
+   "fx": [
+    {
+     "type": "title",
+     "text": "OCÉANO ATLÁNTICO · 1872",
+     "word": "Atlántico",
+     "dur": 2.4
+    }
+   ],
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.62,
+      0.5,
+      0.35
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "océano",
+     "offset": 0
+    }
+   ],
+   "seed": 2026
+  },
+  {
+   "text": "Eres marinero en el Dei Gratia, un barco de carga.",
+   "vscene": {
+    "scene": "deck",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.5,
+      "y": 1.02,
+      "h": 0.68,
+      "expr": "neutral",
+      "enter": "slide_up"
+     }
+    ],
+    "opts": {
+     "no_island": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "Y de repente, el vigía grita: ¡Barco a la vista!",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.6,
+      0.5,
+      0.35
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "vigía",
+     "offset": -0.3
+    },
+    {
+     "type": "impact",
+     "word": "vista"
+    }
+   ]
+  },
+  {
+   "text": "Sus velas están rotas. Va de un lado a otro, sin rumbo.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.52,
+      0.9
+     ]
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "rotas"
+    }
+   ]
+  },
+  {
+   "text": "Le hacéis señales… pero nadie responde.",
+   "vscene": {
+    "scene": "deck",
+    "actors": [
+     {
+      "name": "captain",
+      "x": 0.45,
+      "y": 1.04,
+      "h": 0.72,
+      "arm": 0.9,
+      "expr": "worried"
+     }
+    ],
+    "opts": {
+     "no_island": true,
+     "ship_far": true
+    }
+   },
+   "move": "orbit_left",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "responde"
+    }
+   ]
+  },
+  {
+   "text": "El capitán lo reconoce. Es el Mary Celeste.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.75,
+      0.55,
+      2.0
+     ],
+     "name": true
+    }
+   },
+   "move": "dolly_in",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.43,
+     "y": 0.53,
+     "r": 0.2,
+     "word": "Celeste"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "Celeste"
+    }
+   ]
+  },
+  {
+   "text": "Salió de Nueva York hace un mes, con diez personas a bordo.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.52,
+      0.9
+     ]
+    }
+   },
+   "move": "truck_left"
+  },
+  {
+   "text": "Bajáis un bote y remáis hacia él.",
+   "vscene": {
+    "scene": "rowboat",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "bote"
+    },
+    {
+     "type": "splash",
+     "word": "remáis"
+    }
+   ]
+  },
+  {
+   "text": "Subes por la borda…",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.55,
+      "view": "back",
+      "enter": "slide_up"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "borda",
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "text": "y no hay nadie.",
+   "pause": 0.4,
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "nadie",
+     "offset": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Las velas cuelgan rotas. Las cuerdas, tiradas por el suelo.",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {
+     "zoom": 1.5,
+     "focus": [
+      0.35,
+      0.8
+     ]
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "velas"
+    }
+   ]
+  },
+  {
+   "text": "La escotilla de la bodega está abierta.",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {
+     "zoom": 1.6,
+     "focus": [
+      0.6,
+      0.78
+     ]
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.6,
+     "y": 0.78,
+     "r": 0.12,
+     "word": "abierta"
+    }
+   ]
+  },
+  {
+   "text": "Pero el barco no se está hundiendo.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.52,
+      0.9
+     ]
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Hay comida para seis meses. Y agua de sobra.",
+   "vscene": {
+    "scene": "mccabin",
+    "actors": [],
+    "opts": {
+     "zoom": 1.5,
+     "focus": [
+      0.35,
+      0.68
+     ]
+    }
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "Nadie abandona un barco así… sin una razón.",
+   "vscene": {
+    "scene": "mccabin",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {}
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "En el camarote del capitán está el cuaderno de bitácora.",
+   "vscene": {
+    "scene": "mccabin",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "cuaderno"
+    }
+   ]
+  },
+  {
+   "text": "La última anotación es de hace nueve días.",
+   "vscene": {
+    "scene": "mccabin",
+    "actors": [],
+    "opts": {
+     "zoom": 2.2,
+     "focus": [
+      0.47,
+      0.69
+     ]
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.47,
+     "y": 0.69,
+     "r": 0.08,
+     "word": "última"
+    }
+   ]
+  },
+  {
+   "text": "Pero falta algo.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "mccabin",
+    "actors": [],
+    "opts": {
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "move": "orbit_left"
+  },
+  {
+   "text": "El sextante, el cronómetro, y los papeles del barco.",
+   "vscene": {
+    "scene": "mccabin",
+    "actors": [],
+    "opts": {
+     "zoom": 2.0,
+     "focus": [
+      0.8,
+      0.42
+     ]
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.8,
+     "y": 0.42,
+     "r": 0.1,
+     "word": "sextante"
+    }
+   ]
+  },
+  {
+   "text": "Y el bote salvavidas… no está.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {
+     "stern": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "está"
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.38,
+     "r": 0.25,
+     "word": "salvavidas"
+    }
+   ]
+  },
+  {
+   "text": "Solo queda una cuerda, colgando hacia el mar.",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {
+     "stern": true,
+     "zoom": 1.6,
+     "focus": [
+      0.55,
+      0.62
+     ]
+    }
+   },
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "mar"
+    }
+   ]
+  },
+  {
+   "text": "Entonces, desde abajo, en la bodega…",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [],
+    "opts": {
+     "zoom": 2.0,
+     "focus": [
+      0.6,
+      0.78
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "bodega",
+     "offset": -0.6
+    }
+   ]
+  },
+  {
+   "text": "oyes un golpe.",
+   "pause": 0.4,
+   "vscene": {
+    "scene": "hold",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "bang",
+     "word": "golpe"
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "word": "golpe"
+    },
+    {
+     "type": "flash",
+     "word": "golpe"
+    }
+   ]
+  },
+  {
+   "text": "Alguien, o algo, sigue a bordo.",
+   "vscene": {
+    "scene": "mcdeck",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "scared",
+      "look": 0.35
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {}
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "bordo"
+    }
+   ]
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "hold",
+    "actors": [],
+    "opts": {
+     "zoom": 1.4
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: bajas a la bodega.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: vuelves al bote y te alejas del barco.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver la parte dos.",
+   "hold": true,
+   "end": true
+  }
+ ]
+}

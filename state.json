@@ -17,9 +17,14 @@
     "media_id": "18115072844616077",
     "comment_a": "18106284173438518",
     "comment_b": "18135377047828325"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 1,
+    "B": 0
    }
   },
-  "last_part_published": 1,
+  "last_part_published": 2,
   "part2": {
    "folders": {
     "A": "stories/mary-celeste/p2a",
@@ -29,6 +34,13 @@
    "options": {
     "A": "Te quedas a bordo del barco fantasma",
     "B": "Vuelves al Dei Gratia"
+   },
+   "branch": "A",
+   "published": "2026-12-12 13:51",
+   "instagram": {
+    "media_id": "18108052307356469",
+    "comment_a": "18020708681764269",
+    "comment_b": "18123749954061840"
    }
   },
   "final": {
@@ -116,6 +128,13 @@
    "url_sha": "d856b673508b6811ec2fcfed2f73a4e3476b84d0",
    "when": "2026-12-13 09:05",
    "trigger": "trig_019K6cZaewZr2U2erS6weeNF"
+  },
+  {
+   "item": "mary-celeste p2a",
+   "url_sha": "741151671d4eec3c9c027f60c324735bc2978b63",
+   "path": "stories/mary-celeste/p2a/yt.mp4",
+   "title": "El barco fantasma — Parte 2 | ¿Qué harías tú? 🚢 #shorts",
+   "when": "2026-12-14 09:05 (programar desde la tarea del 13-dic)"
   }
  ]
 }

@@ -1,0 +1,425 @@
+{
+ "story_id": "roanoke",
+ "title": "La colonia perdida",
+ "subtitle": "ROANOKE · 1590",
+ "ambience": [
+  "wind",
+  "waves"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: buscar los cofres enterrados.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "chests": true
+    }
+   },
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "cofres"
+    }
+   ]
+  },
+  {
+   "text": "Antes de irse, White enterró sus cofres aquí.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [
+     {
+      "name": "captain",
+      "kind": "bust",
+      "expr": "neutral",
+      "look": 0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "chests": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Los encontráis… pero alguien los ha desenterrado.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "chests": true,
+     "zoom": 1.5,
+     "focus": [
+      0.45,
+      0.85
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "desenterrado"
+    }
+   ]
+  },
+  {
+   "text": "Están rotos, y abiertos de par en par.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "chests": true,
+     "zoom": 2.0,
+     "focus": [
+      0.3,
+      0.82
+     ]
+    }
+   },
+   "move": "truck_right",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.3,
+     "y": 0.82,
+     "r": 0.14,
+     "word": "rotos"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "abiertos"
+    }
+   ]
+  },
+  {
+   "text": "Sus libros, destrozados. Sus mapas y sus cuadros, podridos por la lluvia.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "chests": true,
+     "zoom": 1.8,
+     "focus": [
+      0.5,
+      0.86
+     ]
+    }
+   },
+   "move": "orbit_left",
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "libros"
+    },
+    {
+     "type": "paper",
+     "word": "mapas"
+    }
+   ]
+  },
+  {
+   "text": "Y su armadura, cubierta de óxido.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "chests": true,
+     "zoom": 2.2,
+     "focus": [
+      0.78,
+      0.89
+     ]
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.78,
+     "y": 0.89,
+     "r": 0.1,
+     "word": "armadura"
+    }
+   ]
+  },
+  {
+   "text": "¿Fueron los colonos… o alguien más?",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "scared",
+      "look": 0.35
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "chests": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "más"
+    }
+   ]
+  },
+  {
+   "text": "Entonces White vuelve a mirar la palabra del poste.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "zoom": 1.9,
+     "focus": [
+      0.62,
+      0.47
+     ]
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "Croatoan. Y no hay ninguna cruz.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "zoom": 2.4,
+     "focus": [
+      0.62,
+      0.47
+     ]
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "flash",
+     "word": "Croatoan"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "Croatoan"
+    }
+   ]
+  },
+  {
+   "text": "Los colonos no huyeron. Se fueron… y dejaron dicho adónde.",
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Croatoan era el hogar de un pueblo amigo de los colonos.",
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [],
+    "opts": {
+     "far": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "Si se fueron a vivir con ellos… quizá siguen vivos.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [
+     {
+      "name": "captain",
+      "kind": "bust",
+      "expr": "neutral",
+      "look": 0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {}
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Pero entonces, el cielo se oscurece.",
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [],
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "oscurece"
+    }
+   ]
+  },
+  {
+   "text": "Llega una tormenta enorme.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.55,
+      0.8
+     ],
+     "night": true,
+     "storm": true,
+     "intact": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "tormenta"
+    },
+    {
+     "type": "splash",
+     "word": "enorme"
+    }
+   ],
+   "fx": [
+    {
+     "type": "lightning",
+     "word": "tormenta"
+    }
+   ]
+  },
+  {
+   "text": "El barco pierde tres anclas. Los marineros quieren volver a casa.",
+   "vscene": {
+    "scene": "deck",
+    "actors": [
+     {
+      "name": "captain",
+      "x": 0.45,
+      "y": 1.04,
+      "h": 0.72,
+      "expr": "worried"
+     }
+    ],
+    "opts": {
+     "no_island": true,
+     "night": true
+    }
+   },
+   "move": "orbit_left",
+   "sfx": [
+    {
+     "type": "bang",
+     "word": "anclas"
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "word": "anclas"
+    }
+   ]
+  },
+  {
+   "text": "Si os quedáis más tiempo aquí, el barco puede hundirse.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.55,
+      0.8
+     ],
+     "night": true,
+     "storm": true,
+     "intact": true
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "hundirse"
+    }
+   ]
+  },
+  {
+   "text": "Pero Croatoan está a solo un día de viaje. Y quizá, allí os esperan.",
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [],
+    "opts": {
+     "far": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "deck",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "no_island": true,
+     "night": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "La A: convences al capitán de ir a Croatoan.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: volvéis a Inglaterra.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Convences al capitán de ir a Croatoan",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Volvéis a Inglaterra",
+  "image": "cards/b.png"
+ }
+}

@@ -1913,7 +1913,7 @@ def _overcast(ctx, t, hor=0.5):
     glow(ctx, W * 0.7, H * 0.2, 500, hexc("dfe4ea"), 0.18)
 
 
-def brig(ctx, cx, wl, sc, t, name=False):
+def brig(ctx, cx, wl, sc, t, name=False, torn=True):
     """The Mary Celeste: a two-masted brigantine with torn sails, rocking and drifting."""
     L = 600 * sc
     ctx.save()
@@ -1965,7 +1965,7 @@ def brig(ctx, cx, wl, sc, t, name=False):
         flap = math.sin(t * 3.1 + k) * L * 0.02
         ctx.move_to(fm - L * wdt * 0.5, top)
         ctx.line_to(fm + L * wdt * 0.5, top)
-        if k == 1:  # torn sail hanging down on one side
+        if k == 1 and torn:  # torn sail hanging down on one side
             ctx.line_to(fm + L * wdt * 0.45 + flap, top + L * hgt * 0.5)
             for j in range(6):
                 ctx.line_to(fm + L * wdt * (0.35 - j * 0.12) + flap * (1 - j / 6), top + L * hgt * (0.55 + 0.25 * (j % 2)))
@@ -1973,11 +1973,11 @@ def brig(ctx, cx, wl, sc, t, name=False):
         else:
             ctx.curve_to(fm + L * wdt * 0.55 + flap, top + L * hgt * 0.5, fm + L * wdt * 0.5 + flap, top + L * hgt, fm + L * wdt * 0.45, top + L * hgt)
             for j in range(5):
-                ctx.line_to(fm + L * wdt * (0.3 - j * 0.18), top + L * hgt * (0.88 + 0.12 * (j % 2)))
+                ctx.line_to(fm + L * wdt * (0.3 - j * 0.18), top + L * hgt * ((0.88 + 0.12 * (j % 2)) if torn else 1.0))
             ctx.curve_to(fm - L * wdt * 0.55, top + L * hgt, fm - L * wdt * 0.55 + flap, top + L * hgt * 0.5, fm - L * wdt * 0.5, top)
         ctx.close_path()
         fill(ctx, lin(fm - L * wdt, 0, fm + L * wdt, 0, [(0, SAIL), (1, SAIL2)]))
-        if k == 2:
+        if k == 2 and torn:
             ellipse(ctx, fm + L * 0.05, top + L * hgt * 0.45, L * 0.03, L * 0.04)
             fill(ctx, (0.25, 0.3, 0.38, 1))
     # main: gaff sail half furled
@@ -2005,9 +2005,10 @@ def sc_ocean(ctx, t, o):
     night = o.get("night")
     if night:
         sky(ctx, hexc("03050a"), hexc("1a2538"), H * 0.5)
-        glow(ctx, W * 0.25, H * 0.15, 260, hexc("cfd8e6"), 0.3)
-        ctx.arc(W * 0.25, H * 0.15, 50, 0, TAU)
-        fill(ctx, hexc("dfe6ef"))
+        if not o.get("storm"):
+            glow(ctx, W * 0.25, H * 0.15, 260, hexc("cfd8e6"), 0.3)
+            ctx.arc(W * 0.25, H * 0.15, 50, 0, TAU)
+            fill(ctx, hexc("dfe6ef"))
         clouds(ctx, t, 220, 7, (0.05, 0.07, 0.11, 0.9), 12, 1.3, 61.0)
         sea(ctx, t, H * 0.5, [hexc("1e3048"), hexc("122035"), hexc("080f1b")], amp=18, bands=7, speed=1.0)
     else:
@@ -2062,7 +2063,7 @@ def sc_ocean(ctx, t, o):
                 ellipse(ctx, rx, ry + 14, 130, 10)
                 fill(ctx, (0.9, 0.95, 1, 0.45))
         else:
-            brig(ctx, W * sx + math.sin(t * 0.15) * 20, H * sy, ss, t, name=o.get("name", False))
+            brig(ctx, W * sx + math.sin(t * 0.15) * 20, H * sy, ss, t, name=o.get("name", False), torn=not o.get("intact"))
         if o.get("lamp"):
             L = 600 * ss
             fl = 0.85 + 0.15 * math.sin(t * 9)
@@ -2070,9 +2071,28 @@ def sc_ocean(ctx, t, o):
             glow(ctx, lx, ly, 120 * ss * 2 * fl, hexc("ffc46b"), 0.8)
             ctx.arc(lx, ly, 8 * ss * 2, 0, TAU)
             fill(ctx, (1, 0.9, 0.6, 1))
-        if night:
-            ctx.rectangle(0, 0, W, H)
-            fill(ctx, (0.02, 0.03, 0.07, 0.25))
+    if o.get("storm"):
+        for k in range(4):
+            y = H * (0.6 + k * 0.1)
+            ctx.move_to(-20, y)
+            for i in range(10):
+                ctx.line_to(i * W / 9, y + math.sin(t * 1.8 + i * 1.1 + k) * 50)
+            ctx.line_to(W + 20, H + 20)
+            ctx.line_to(-20, H + 20)
+            ctx.close_path()
+            fill(ctx, (0.05 + k * 0.02, 0.09 + k * 0.02, 0.15 + k * 0.02, 0.55))
+        rnd = np.random.default_rng(17)
+        ctx.set_line_width(2.5)
+        for k in range(140):
+            x = (rnd.random() * W * 1.4 - t * 300 * (0.8 + rnd.random() * 0.4)) % (W * 1.4) - W * 0.2
+            y = (rnd.random() * H + t * 1500 * (0.7 + rnd.random() * 0.5)) % H
+            ctx.set_source_rgba(0.75, 0.82, 0.95, 0.3)
+            ctx.move_to(x, y)
+            ctx.line_to(x - 22, y + 70)
+            ctx.stroke()
+    if o.get("night") and "ship" in o and not o.get("empty_sea"):
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, (0.02, 0.03, 0.07, 0.25))
     # foreground swell
     for k in range(3):
         y = H * (0.82 + k * 0.06)
@@ -2680,10 +2700,23 @@ def sc_rkfort(ctx, t, o):
                 ctx.line_to(26, -14 + j * 10)
             ctx.stroke()
             ctx.restore()
-        ellipse(ctx, W * 0.78, H * 0.9, 70, 30)
-        fill(ctx, hexc("6d6a62"))
-        ellipse(ctx, W * 0.78, H * 0.885, 50, 18)
-        fill(ctx, hexc("8b4a2a"))
+        ax, ay = W * 0.78, H * 0.89
+        ellipse(ctx, ax, ay + 28, 120, 18)
+        fill(ctx, (0, 0, 0, 0.3))
+        ctx.move_to(ax - 110, ay + 20)
+        ctx.curve_to(ax - 90, ay + 5, ax - 60, ay, ax - 55, ay - 10)
+        ctx.curve_to(ax - 50, ay - 80, ax + 50, ay - 80, ax + 55, ay - 10)
+        ctx.curve_to(ax + 60, ay, ax + 90, ay + 5, ax + 110, ay + 20)
+        ctx.curve_to(ax + 40, ay + 30, ax - 40, ay + 30, ax - 110, ay + 20)
+        fill(ctx, lin(ax - 110, 0, ax + 110, 0, [(0, hexc("8a5a34")), (0.45, hexc("a26b3c")), (1, hexc("4d3018"))]))
+        ctx.move_to(ax - 6, ay - 68)
+        ctx.curve_to(ax - 4, ay - 100, ax + 4, ay - 100, ax + 6, ay - 68)
+        fill(ctx, hexc("6b4426"))
+        rnd2 = np.random.default_rng(41)
+        for k in range(30):
+            ctx.arc(ax + (rnd2.random() - 0.5) * 180, ay - rnd2.random() * 60, 3 + rnd2.random() * 6, 0, TAU)
+            ctx.set_source_rgba(0.45, 0.22, 0.08, 0.6)
+            ctx.fill()
     # palisade
     py = H * 0.58
     for k in range(18):
@@ -2752,6 +2785,13 @@ def sc_rkforest(ctx, t, o):
         for x in (W * 0.4, W * 0.75):
             ctx.rectangle(x - 45, 0, 90, H * 0.75)
             fill(ctx, lin(x - 45, 0, x + 45, 0, [(0, hexc("2e3f33")), (1, hexc("101812"))]))
+    if o.get("prints"):
+        for k in range(22):
+            x = W * (0.3 + (k % 5) * 0.1) + (k % 2) * 25 + (k // 5) * 30
+            y = H * (0.97 - (k // 5) * 0.06 - (k % 2) * 0.015)
+            sc = 1 - (k // 5) * 0.15
+            ellipse(ctx, x, y, 14 * sc, 28 * sc)
+            fill(ctx, (0.05, 0.07, 0.05, 0.75))
     for k in range(6):
         y = H * (0.55 + k * 0.07)
         ellipse(ctx, W * 0.5 + math.sin(t * 0.2 + k) * 200, y, W * 0.8, 60)

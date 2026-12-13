@@ -1,0 +1,376 @@
+{
+ "story_id": "roanoke",
+ "title": "La colonia perdida",
+ "subtitle": "ROANOKE · 1590",
+ "ambience": [
+  "wind",
+  "waves"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: volver a Inglaterra.",
+   "vscene": {
+    "scene": "deck",
+    "actors": [
+     {
+      "name": "captain",
+      "x": 0.45,
+      "y": 1.04,
+      "h": 0.72,
+      "expr": "worried"
+     }
+    ],
+    "opts": {
+     "no_island": true,
+     "night": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "Al amanecer, el barco pone rumbo a casa.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.52,
+      0.6
+     ],
+     "intact": true
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "amanecer"
+    }
+   ]
+  },
+  {
+   "text": "White mira la costa desaparecer en el horizonte.",
+   "vscene": {
+    "scene": "deck",
+    "actors": [
+     {
+      "name": "captain",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "no_island": true,
+     "rk_far": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Se promete a sí mismo que volverá el año siguiente.",
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [],
+    "opts": {
+     "far": true
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Pero nunca consigue otro barco.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "empty_sea": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "barco"
+    }
+   ]
+  },
+  {
+   "text": "Inglaterra está en guerra, y nadie quiere pagar otro viaje a América.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.55,
+      0.8
+     ],
+     "night": true,
+     "intact": true
+    }
+   },
+   "move": "truck_left",
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "guerra"
+    }
+   ]
+  },
+  {
+   "text": "Pasan los años. Y Roanoke queda olvidada.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "olvidada"
+    }
+   ]
+  },
+  {
+   "text": "John White nunca volvió a Roanoke.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.52,
+      0.6
+     ],
+     "intact": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "nunca"
+    }
+   ]
+  },
+  {
+   "text": "Murió años después, sin saber qué fue de su familia.",
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [
+     {
+      "name": "captain",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "familia"
+    }
+   ]
+  },
+  {
+   "text": "Siglos más tarde, unos arqueólogos excavaron en la antigua Croatoan.",
+   "vscene": {
+    "scene": "rkbeach",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "arqueólogos"
+    }
+   ]
+  },
+  {
+   "text": "Y encontraron objetos ingleses de aquella época.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "chests": true,
+     "zoom": 1.6,
+     "focus": [
+      0.6,
+      0.86
+     ]
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.78,
+     "y": 0.89,
+     "r": 0.1,
+     "word": "ingleses"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "objetos"
+    }
+   ]
+  },
+  {
+   "text": "Quizá los colonos se unieron a sus vecinos.",
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [],
+    "opts": {
+     "far": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "Quizá se adentraron en el continente.",
+   "vscene": {
+    "scene": "rkforest",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_left"
+  },
+  {
+   "text": "O quizá el hambre, las tormentas o la guerra acabaron con ellos.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "empty_sea": true,
+     "night": true,
+     "storm": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "tormentas"
+    }
+   ],
+   "fx": [
+    {
+     "type": "lightning",
+     "word": "tormentas"
+    }
+   ]
+  },
+  {
+   "text": "Ciento quince personas. Y una sola palabra.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "zoom": 2.2,
+     "focus": [
+      0.62,
+      0.47
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "palabra"
+    }
+   ]
+  },
+  {
+   "text": "Hoy, nadie sabe todavía dónde estaba exactamente el poblado.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.75
+     ]
+    }
+   },
+   "move": "truck_left"
+  },
+  {
+   "text": "Y los investigadores siguen buscando pistas en la arena y en los bosques.",
+   "vscene": {
+    "scene": "rkbeach",
+    "actors": [],
+    "opts": {
+     "prints": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "bosques"
+    }
+   ]
+  },
+  {
+   "text": "Es una historia real. Y sigue sin resolverse.",
+   "fx": [
+    {
+     "type": "title",
+     "text": "ROANOKE · 1590",
+     "word": "real",
+     "dur": 2.4
+    }
+   ],
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "smoke": true
+    }
+   },
+   "move": "dolly_out",
+   "strength": 1.2,
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "resolverse"
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

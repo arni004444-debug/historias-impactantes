@@ -20,7 +20,25 @@
     "comment_b": "18124481288282496"
    }
   },
-  "last_part_published": 1
+  "last_part_published": 1,
+  "part2": {
+   "folders": {
+    "A": "stories/roanoke/p2a",
+    "B": "stories/roanoke/p2b"
+   },
+   "publish_at": "2026-12-14 14:00 Europe/Madrid",
+   "options": {
+    "A": "Convences al capitán de ir a Croatoan",
+    "B": "Volvéis a Inglaterra"
+   }
+  },
+  "final": {
+   "folders": {
+    "A": "stories/roanoke/p3a",
+    "B": "stories/roanoke/p3b"
+   },
+   "publish_at": "2026-12-14 21:30 Europe/Madrid"
+  }
  },
  "finished_stories": [
   "mary-celeste"

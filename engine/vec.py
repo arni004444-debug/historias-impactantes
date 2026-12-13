@@ -927,6 +927,10 @@ def sc_deck(ctx, t, o):
         island_mass(ctx, W * 0.66, H * 0.462, W * 0.42, t, lit=False)
     if o.get("ship_far"):
         brig(ctx, W * 0.7, H * 0.5, 0.25, t)
+    if o.get("rk_far"):
+        poly(ctx, [(W * 0.35, H * 0.5 + 2), (W * 0.45, H * 0.5 - 14), (W * 0.95, H * 0.5 - 16), (W * 1.05, H * 0.5 + 2)])
+        fill(ctx, hexc("1a261f") if o.get("night") else hexc("3b5a3f"))
+        treeline(ctx, H * 0.5 - 8, t, n=22, hmin=30, hmax=60, col=hexc("142019") if o.get("night") else hexc("2f4a33"), seed=3, x0=W * 0.42, x1=W * 1.02)
     ctx.restore()
     # deck + railing (foreground, rolls a bit more)
     ctx.save()
@@ -2085,7 +2089,14 @@ def sc_ocean(ctx, t, o):
 def sc_rowboat(ctx, t, o):
     _overcast(ctx, t, 0.42)
     sea(ctx, t, H * 0.42, [hexc("4a6580"), hexc("2c4560"), hexc("162638")], amp=20, bands=8, speed=1.0)
-    brig(ctx, W * 0.55, H * 0.43, 0.4 if o.get("away") else 0.75, t)
+    if o.get("shore"):
+        poly(ctx, [(-40, H * 0.43), (W * 0.1, H * 0.4), (W * 0.9, H * 0.39), (W + 40, H * 0.43)])
+        fill(ctx, hexc("4c6b4a"))
+        treeline(ctx, H * 0.41, t, n=34, hmin=70, hmax=150, seed=5)
+        ctx.rectangle(-20, H * 0.425, W + 40, 14)
+        fill(ctx, hexc("d8c9a2"))
+    else:
+        brig(ctx, W * 0.55, H * 0.43, 0.4 if o.get("away") else 0.75, t)
     # our rowboat, seen from behind, rising and falling
     by = H * 0.86 + math.sin(t * 1.4) * 14
     ctx.save()
@@ -2501,11 +2512,262 @@ def sc_gibraltar(ctx, t, o):
 
 SCENES_MC = {"gibraltar": sc_gibraltar, "ocean": sc_ocean, "rowboat": sc_rowboat, "mcdeck": sc_mcdeck, "mccabin": sc_mccabin, "hold": sc_hold}
 
+# ------------------------------------------------------------------ Roanoke scenes
+def pine(ctx, x, base, h, t=0.0, col=None, seed=0):
+    col = col or hexc("2f4a33")
+    sway = math.sin(t * 0.9 + seed) * h * 0.01
+    ctx.rectangle(x - h * 0.025, base - h * 0.35, h * 0.05, h * 0.35)
+    fill(ctx, hexc("3a2a1c"))
+    for k in range(4):
+        f = k / 4
+        w = h * (0.34 - f * 0.07)
+        y0 = base - h * (0.25 + f * 0.2)
+        poly(ctx, [(x - w + sway * f, y0), (x + sway * (f + 0.3), y0 - h * 0.38), (x + w + sway * f, y0)])
+        fill(ctx, lin(x - w, 0, x + w, 0, [(0, mix(col, (1, 1, 1, 1), 0.08)), (1, mix(col, (0, 0, 0, 1), 0.35))]))
+
+
+def treeline(ctx, y, t, n=26, hmin=160, hmax=320, col=None, seed=1, x0=-60, x1=None):
+    x1 = W + 60 if x1 is None else x1
+    rnd = np.random.default_rng(seed)
+    pts = sorted([(x0 + rnd.random() * (x1 - x0), hmin + rnd.random() * (hmax - hmin)) for _ in range(n)], key=lambda p: -p[1])
+    for x, h in pts:
+        pine(ctx, x, y + rnd.random() * 20, h, t, col, seed=x)
+
+
+def _day(ctx, t, hor):
+    sky(ctx, hexc("6f8fae"), hexc("d9d2bd"), H * hor)
+    clouds(ctx, t, 180, 6, (0.95, 0.95, 0.95, 0.55), 8, 1.2, 81.0)
+
+
+def _night(ctx, t, hor):
+    sky(ctx, hexc("03050a"), hexc("1a2538"), H * hor)
+    rnd = np.random.default_rng(4)
+    for k in range(70):
+        ctx.arc(rnd.random() * W, rnd.random() * H * hor * 0.8, 1 + rnd.random() * 2, 0, TAU)
+        ctx.set_source_rgba(1, 1, 1, 0.4 + 0.5 * abs(math.sin(t * 1.5 + k)))
+        ctx.fill()
+
+
+def sc_rkshore(ctx, t, o):
+    night = o.get("night")
+    hor = 0.52
+    (_night if night else _day)(ctx, t, hor)
+    if o.get("far"):
+        sea(ctx, t, H * hor, [hexc("5b7a96"), hexc("33506b"), hexc("1a2c3f")], amp=14, bands=6, speed=0.8)
+        poly(ctx, [(W * 0.55, H * hor + 2), (W * 0.7, H * hor - 18), (W * 0.95, H * hor - 14), (W * 1.05, H * hor + 2)])
+        fill(ctx, hexc("3b4f48"))
+        _text(ctx, "CROATOAN", W * 0.62, H * hor - 40, 34, (1, 1, 1, 0.55), font="Playfair Display")
+        return
+    # island: low sandy shore with a dense pine forest
+    poly(ctx, [(-40, H * hor + 10), (W * 0.1, H * hor - 20), (W * 0.9, H * hor - 26), (W + 40, H * hor + 10)])
+    fill(ctx, hexc("1f2b25") if night else hexc("4c6b4a"))
+    treeline(ctx, H * hor - 10, t, n=40, hmin=90, hmax=200, col=hexc("142019") if night else hexc("2f4a33"), seed=2)
+    if o.get("smoke"):
+        for k in range(14):
+            ph = (t * 0.08 + k / 14) % 1.0
+            x = W * 0.58 + math.sin(ph * 6 + k) * 40 + ph * 160
+            y = H * hor - 120 - ph * H * 0.35
+            ellipse(ctx, x, y, 50 + ph * 140, 40 + ph * 90)
+            ctx.set_source_rgba(0.55, 0.58, 0.62, 0.35 * (1 - ph))
+            ctx.fill()
+        glow(ctx, W * 0.58, H * hor - 90, 120, hexc("ff9a4a"), 0.5)
+    ctx.rectangle(-20, H * hor + 4, W + 40, 18)
+    fill(ctx, hexc("2c3a3a") if night else hexc("d8c9a2"))
+    sea(ctx, t, H * hor + 20, [hexc("1e3048"), hexc("122035"), hexc("080f1b")] if night else [hexc("5b7a96"), hexc("33506b"), hexc("1a2c3f")], amp=14, bands=6, speed=0.8)
+    if night:
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, (0.02, 0.03, 0.07, 0.2))
+
+
+def sc_rkbeach(ctx, t, o):
+    """Sandy shore at dawn, forest edge, footprints, and a tree with C R O carved in its bark."""
+    _day(ctx, t, 0.4)
+    sea(ctx, t, H * 0.4, [hexc("6a88a3"), hexc("3a5874")], amp=8, bands=3, speed=0.6)
+    poly(ctx, [(-40, H * 0.43), (W + 40, H * 0.45), (W + 40, H + 20), (-40, H + 20)])
+    fill(ctx, lin(0, H * 0.43, 0, H, [(0, hexc("e6d7b0")), (1, hexc("b99f6e"))]))
+    for k in range(4):
+        y = H * (0.44 + k * 0.012)
+        ctx.move_to(-40, y)
+        for i in range(12):
+            ctx.line_to(i * W / 11, y + math.sin(t * 1.5 + i + k) * 5)
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(1, 1, 1, 0.5 - k * 0.1)
+        ctx.stroke()
+    treeline(ctx, H * 0.47, t, n=16, hmin=260, hmax=420, seed=7, x0=W * 0.35)
+    # the carved tree (oak-like trunk) on the right
+    tx = W * 0.7
+    poly(ctx, [(tx - 90, H * 0.95), (tx - 60, H * 0.1), (tx + 60, H * 0.1), (tx + 90, H * 0.95)])
+    fill(ctx, lin(tx - 90, 0, tx + 90, 0, [(0, hexc("6b5640")), (0.5, hexc("4d3c2b")), (1, hexc("2c2218"))]))
+    ctx.set_line_width(4)
+    for k in range(14):
+        ctx.set_source_rgba(0, 0, 0, 0.25)
+        x = tx - 70 + k * 10
+        ctx.move_to(x, H * 0.12)
+        ctx.curve_to(x + 8, H * 0.4, x - 6, H * 0.7, x + 4, H * 0.94)
+        ctx.stroke()
+    rrect(ctx, tx - 80, H * 0.4, 160, 120, 12)
+    fill(ctx, hexc("d9c39a"))
+    _text(ctx, "C R O", tx - 66, H * 0.4 + 84, 50, (0.25, 0.17, 0.1, 1), font="Playfair Display", bold=True)
+    ellipse(ctx, tx, H * 0.06, 360, 160)
+    fill(ctx, hexc("2f4a33"))
+    ellipse(ctx, tx - 160, H * 0.1, 220, 110)
+    fill(ctx, hexc("3a5a3d"))
+    if o.get("prints") or True:
+        for k in range(10):
+            x = W * (0.2 + k * 0.05) + (k % 2) * 30
+            y = H * (0.9 - k * 0.04)
+            sc = 1 - k * 0.06
+            ellipse(ctx, x, y, 16 * sc, 32 * sc)
+            fill(ctx, (0.55, 0.45, 0.3, 0.5))
+
+
+def sc_rkfort(ctx, t, o):
+    """The abandoned settlement: a palisade of sharpened logs, an empty clearing; one gate post with CROATOAN carved on it."""
+    _day(ctx, t, 0.45)
+    treeline(ctx, H * 0.45, t, n=30, hmin=180, hmax=320, seed=11)
+    poly(ctx, [(-40, H * 0.44), (W + 40, H * 0.44), (W + 40, H + 20), (-40, H + 20)])
+    fill(ctx, lin(0, H * 0.44, 0, H, [(0, hexc("7d8a56")), (1, hexc("4d5a33"))]))
+    rnd = np.random.default_rng(13)
+    for k in range(120):
+        x, y = rnd.random() * W, H * 0.45 + rnd.random() * H * 0.55
+        ctx.move_to(x, y)
+        ctx.line_to(x + 4, y - 14 - rnd.random() * 20)
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(0.35, 0.45, 0.22, 0.7)
+        ctx.stroke()
+    # remains of dismantled houses: square outlines in the grass, a few planks
+    for (hx, hy, hw) in [(0.18, 0.72, 0.22), (0.62, 0.8, 0.26)]:
+        poly(ctx, [(W * hx, H * hy), (W * (hx + hw), H * hy), (W * (hx + hw + 0.03), H * (hy + 0.06)), (W * (hx - 0.03), H * (hy + 0.06))])
+        ctx.set_line_width(6)
+        ctx.set_source_rgba(0.3, 0.22, 0.12, 0.8)
+        ctx.stroke()
+    for k in range(4):
+        ctx.save()
+        ctx.translate(W * (0.25 + k * 0.12), H * (0.86 + (k % 2) * 0.03))
+        ctx.rotate(0.3 * (k - 1.5))
+        rrect(ctx, -90, -10, 180, 20, 4)
+        fill(ctx, hexc("7a5a3a"))
+        ctx.restore()
+    if o.get("chests"):
+        # dug-up trench with broken open chests and scattered papers
+        ellipse(ctx, W * 0.45, H * 0.86, W * 0.42, H * 0.07)
+        fill(ctx, hexc("3a2a1a"))
+        for k, (cx_, cy_, rot) in enumerate([(0.3, 0.84, -0.15), (0.58, 0.87, 0.12)]):
+            ctx.save()
+            ctx.translate(W * cx_, H * cy_)
+            ctx.rotate(rot)
+            rrect(ctx, -130, -70, 260, 120, 8)
+            fill(ctx, lin(-130, 0, 130, 0, [(0, hexc("7a5532")), (1, hexc("3a2617"))]))
+            for b_ in (-0.6, 0.6):
+                ctx.rectangle(130 * b_ - 8, -70, 16, 120)
+                fill(ctx, hexc("2b2b2b"))
+            poly(ctx, [(-130, -70), (130, -70), (110, -170), (-150, -150)])
+            fill(ctx, hexc("5a3d24"))
+            ctx.rectangle(-110, -60, 220, 30)
+            fill(ctx, hexc("0e0a06"))
+            ctx.restore()
+        rnd = np.random.default_rng(31)
+        for k in range(14):
+            ctx.save()
+            ctx.translate(W * (0.12 + rnd.random() * 0.7), H * (0.78 + rnd.random() * 0.15))
+            ctx.rotate(rnd.random() * 2 - 1)
+            ctx.rectangle(-34, -24, 68, 48)
+            fill(ctx, hexc("efe6cf"))
+            ctx.set_line_width(2)
+            ctx.set_source_rgba(0.3, 0.3, 0.4, 0.5)
+            for j in range(4):
+                ctx.move_to(-26, -14 + j * 10)
+                ctx.line_to(26, -14 + j * 10)
+            ctx.stroke()
+            ctx.restore()
+        ellipse(ctx, W * 0.78, H * 0.9, 70, 30)
+        fill(ctx, hexc("6d6a62"))
+        ellipse(ctx, W * 0.78, H * 0.885, 50, 18)
+        fill(ctx, hexc("8b4a2a"))
+    # palisade
+    py = H * 0.58
+    for k in range(18):
+        x = W * (-0.02 + k * 0.06)
+        if 0.52 < k * 0.06 < 0.66:
+            continue
+        hgt = 300 + (k % 3) * 20
+        poly(ctx, [(x - 26, py), (x - 26, py - hgt), (x, py - hgt - 40), (x + 26, py - hgt), (x + 26, py)])
+        fill(ctx, lin(x - 26, 0, x + 26, 0, [(0, hexc("8a6a48")), (1, hexc("4a3622"))]))
+        ctx.set_line_width(2)
+        ctx.set_source_rgba(0, 0, 0, 0.25)
+        ctx.move_to(x - 6, py - hgt + 20)
+        ctx.line_to(x - 4, py - 20)
+        ctx.stroke()
+    ctx.rectangle(-20, py - 200, W + 40, 16)
+    fill(ctx, hexc("3a2a1a"))
+    # gate posts, the right one with CROATOAN carved down it
+    for gx in (0.5, 0.62):
+        x = W * gx
+        poly(ctx, [(x - 34, py + 10), (x - 34, py - 420), (x, py - 470), (x + 34, py - 420), (x + 34, py + 10)])
+        fill(ctx, lin(x - 34, 0, x + 34, 0, [(0, hexc("9a7a56")), (1, hexc("5a4128"))]))
+    x = W * 0.62
+    rrect(ctx, x - 24, py - 400, 48, 380, 6)
+    fill(ctx, hexc("d9c39a"))
+    for i, ch in enumerate("CROATOAN"):
+        _text(ctx, ch, x - 14, py - 360 + i * 46, 42, (0.25, 0.17, 0.1, 1), font="Playfair Display", bold=True)
+
+
+def sc_rkforest(ctx, t, o):
+    """Dense dark woods; with shadow=True a figure slips between the trunks."""
+    sky(ctx, hexc("1f2b25"), hexc("4a5a48"), H * 0.6)
+    for layer, (col, n, hmin, hmax, y) in enumerate([(hexc("2b3b30"), 30, 500, 800, H * 0.62), (hexc("1d2a21"), 18, 700, 1100, H * 0.75)]):
+        rnd = np.random.default_rng(20 + layer)
+        for k in range(n):
+            x = rnd.random() * W
+            w = 30 + layer * 30 + rnd.random() * 30
+            ctx.rectangle(x - w / 2, 0, w, y)
+            fill(ctx, lin(x - w / 2, 0, x + w / 2, 0, [(0, mix(col, (1, 1, 1, 1), 0.08)), (1, mix(col, (0, 0, 0, 1), 0.4))]))
+        ctx.rectangle(0, y - 40, W, H - y + 40)
+        fill(ctx, mix(col, (0, 0, 0, 1), 0.2))
+    if o.get("shadow"):
+        sx = W * (0.25 + 0.5 * ((t * 0.12) % 1.0))
+        ellipse(ctx, sx, H * 0.55, 260, 380)
+        fill(ctx, rad(sx, H * 0.55, 20, 380, [(0, (0.62, 0.7, 0.66, 0.55)), (1, (0.62, 0.7, 0.66, 0.0))]))
+        ctx.save()
+        ctx.translate(sx, H * 0.7)
+        ctx.scale(1.4, 1.4)
+        ellipse(ctx, 0, -330, 46, 56)
+        fill(ctx, (0.01, 0.01, 0.01, 0.97))
+        ctx.move_to(-20, -285)
+        ctx.curve_to(-70, -280, -95, -250, -98, -200)
+        ctx.curve_to(-105, -120, -120, -50, -130, 0)
+        ctx.line_to(130, 0)
+        ctx.curve_to(120, -50, 105, -120, 98, -200)
+        ctx.curve_to(95, -250, 70, -280, 20, -285)
+        ctx.close_path()
+        fill(ctx, (0.01, 0.01, 0.01, 0.97))
+        ctx.move_to(-55, -385)
+        ctx.curve_to(-60, -330, -50, -300, -30, -285)
+        ctx.line_to(30, -285)
+        ctx.curve_to(50, -300, 60, -330, 55, -385)
+        ctx.curve_to(40, -420, -40, -420, -55, -385)
+        fill(ctx, (0.01, 0.01, 0.01, 0.97))
+        ctx.restore()
+        # nearer trunks pass in front of it
+        for x in (W * 0.4, W * 0.75):
+            ctx.rectangle(x - 45, 0, 90, H * 0.75)
+            fill(ctx, lin(x - 45, 0, x + 45, 0, [(0, hexc("2e3f33")), (1, hexc("101812"))]))
+    for k in range(6):
+        y = H * (0.55 + k * 0.07)
+        ellipse(ctx, W * 0.5 + math.sin(t * 0.2 + k) * 200, y, W * 0.8, 60)
+        fill(ctx, (0.75, 0.8, 0.78, 0.08))
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, rad(W / 2, H / 2, 200, H * 0.8, [(0, (0, 0, 0, 0)), (1, (0, 0, 0, 0.5))]))
+
+
+SCENES_RK = {"rkshore": sc_rkshore, "rkbeach": sc_rkbeach, "rkfort": sc_rkfort, "rkforest": sc_rkforest}
+
 
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
 SCENES.update(SCENES_P2)
 SCENES.update(SCENES_MC)
+SCENES.update(SCENES_RK)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

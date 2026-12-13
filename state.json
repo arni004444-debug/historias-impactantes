@@ -1,73 +1,19 @@
 {
  "current_story": {
-  "id": "mary-celeste",
-  "title": "El barco fantasma",
-  "subtitle": "MARY CELESTE · 1872",
+  "id": "roanoke",
+  "title": "La colonia perdida",
+  "subtitle": "ROANOKE · 1590",
   "parts_planned": 3,
-  "summary": "4 dic 1872, el Dei Gratia encuentra el Mary Celeste a la deriva sin nadie: bote salvavidas desaparecido, comida para 6 meses, faltan sextante/cronómetro/papeles, última anotación 25 nov cerca de Santa María (Azores), bodega abierta con agua. Final de la P1: un golpe en la bodega.",
+  "summary": "18 ago 1590: John White vuelve a Roanoke tras 3 años (guerra con España). Humo de noche, nadie responde. Huellas en la arena, 'CRO' tallado en un árbol, casas desmontadas y empalizada, sin la cruz de peligro acordada; 'CROATOAN' tallado en un poste (isla 80 km al sur). Cliffhanger: algo se mueve entre los árboles.",
+  "facts_for_next": "Los cofres de White estaban desenterrados y saqueados: libros rotos, mapas y cuadros podridos por la lluvia, su armadura oxidada. Una tormenta les impidió ir a Croatoan; perdieron anclas y White nunca volvió. Teorías: se unieron a los croatoan/hatteras, se fueron al interior, ataque, hambre, tormentas. Hallazgos arqueológicos posteriores (objetos ingleses en Hatteras) sin prueba definitiva. NO nombrar ni dibujar a la nieta bebé de White.",
   "part1": {
-   "folder": "stories/mary-celeste/p1",
-   "publish_at": "2026-12-11 21:30 Europe/Madrid",
+   "folder": "stories/roanoke/p1",
+   "publish_at": "2026-12-13 21:30 Europe/Madrid",
    "options": {
-    "A": "Bajas a la bodega",
-    "B": "Vuelves al bote y te alejas del barco"
-   },
-   "published": "2026-12-11 21:27",
-   "instagram": {
-    "media_id": "18115072844616077",
-    "comment_a": "18106284173438518",
-    "comment_b": "18135377047828325"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 1,
-    "B": 0
-   },
-   "youtube": {
-    "video_id": "OZ9Mzl9sdqY",
-    "url": "https://www.youtube.com/watch?v=OZ9Mzl9sdqY",
-    "date": "2026-12-13"
+    "A": "Entras en el bosque",
+    "B": "Buscas los cofres que White dejó enterrados"
    }
-  },
-  "last_part_published": 3,
-  "part2": {
-   "folders": {
-    "A": "stories/mary-celeste/p2a",
-    "B": "stories/mary-celeste/p2b"
-   },
-   "publish_at": "2026-12-12 14:00 Europe/Madrid",
-   "options": {
-    "A": "Te quedas a bordo del barco fantasma",
-    "B": "Vuelves al Dei Gratia"
-   },
-   "branch": "A",
-   "published": "2026-12-12 13:51",
-   "instagram": {
-    "media_id": "18108052307356469",
-    "comment_a": "18020708681764269",
-    "comment_b": "18123749954061840"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
-   }
-  },
-  "final": {
-   "folders": {
-    "A": "stories/mary-celeste/p3a",
-    "B": "stories/mary-celeste/p3b"
-   },
-   "publish_at": "2026-12-12 21:30 Europe/Madrid",
-   "branch": "A",
-   "published": "2026-12-13 18:52 (tarde: la tarea de las 21:30 del 12-dic llegó con retraso)",
-   "instagram": {
-    "media_id": "17895879900454736",
-    "comment": "17973481896207307"
-   }
-  },
-  "finished": true
+  }
  },
  "finished_stories": [
   "mary-celeste"
@@ -158,5 +104,75 @@
    "title": "El barco fantasma — FINAL | La historia real del Mary Celeste 🚢 #shorts",
    "when": "2026-12-15 09:05"
   }
- ]
+ ],
+ "previous_story": {
+  "id": "mary-celeste",
+  "title": "El barco fantasma",
+  "subtitle": "MARY CELESTE · 1872",
+  "parts_planned": 3,
+  "summary": "4 dic 1872, el Dei Gratia encuentra el Mary Celeste a la deriva sin nadie: bote salvavidas desaparecido, comida para 6 meses, faltan sextante/cronómetro/papeles, última anotación 25 nov cerca de Santa María (Azores), bodega abierta con agua. Final de la P1: un golpe en la bodega.",
+  "part1": {
+   "folder": "stories/mary-celeste/p1",
+   "publish_at": "2026-12-11 21:30 Europe/Madrid",
+   "options": {
+    "A": "Bajas a la bodega",
+    "B": "Vuelves al bote y te alejas del barco"
+   },
+   "published": "2026-12-11 21:27",
+   "instagram": {
+    "media_id": "18115072844616077",
+    "comment_a": "18106284173438518",
+    "comment_b": "18135377047828325"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 1,
+    "B": 0
+   },
+   "youtube": {
+    "video_id": "OZ9Mzl9sdqY",
+    "url": "https://www.youtube.com/watch?v=OZ9Mzl9sdqY",
+    "date": "2026-12-13"
+   }
+  },
+  "last_part_published": 3,
+  "part2": {
+   "folders": {
+    "A": "stories/mary-celeste/p2a",
+    "B": "stories/mary-celeste/p2b"
+   },
+   "publish_at": "2026-12-12 14:00 Europe/Madrid",
+   "options": {
+    "A": "Te quedas a bordo del barco fantasma",
+    "B": "Vuelves al Dei Gratia"
+   },
+   "branch": "A",
+   "published": "2026-12-12 13:51",
+   "instagram": {
+    "media_id": "18108052307356469",
+    "comment_a": "18020708681764269",
+    "comment_b": "18123749954061840"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
+   }
+  },
+  "final": {
+   "folders": {
+    "A": "stories/mary-celeste/p3a",
+    "B": "stories/mary-celeste/p3b"
+   },
+   "publish_at": "2026-12-12 21:30 Europe/Madrid",
+   "branch": "A",
+   "published": "2026-12-13 18:52 (tarde: la tarea de las 21:30 del 12-dic llegó con retraso)",
+   "instagram": {
+    "media_id": "17895879900454736",
+    "comment": "17973481896207307"
+   }
+  },
+  "finished": true
+ }
 }

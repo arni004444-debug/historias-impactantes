@@ -1,0 +1,524 @@
+{
+ "story_id": "roanoke",
+ "title": "La colonia perdida",
+ "subtitle": "ROANOKE · 1590",
+ "part": 1,
+ "ambience": [
+  "wind",
+  "waves"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "option_a": {
+  "label": "Entras en el bosque",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Buscas los cofres enterrados",
+  "image": "cards/b.png"
+ },
+ "beats": [
+  {
+   "text": "Dieciocho de agosto de mil quinientos noventa. Costa de América del Norte.",
+   "fx": [
+    {
+     "type": "title",
+     "text": "ROANOKE · 1590",
+     "word": "Costa",
+     "dur": 2.4
+    }
+   ],
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "agosto",
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "text": "Eres marinero en el barco de John White.",
+   "vscene": {
+    "scene": "deck",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.5,
+      "y": 1.02,
+      "h": 0.68,
+      "enter": "slide_up"
+     }
+    ],
+    "opts": {
+     "no_island": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "Hace tres años, White dejó en esa isla a ciento quince colonos.",
+   "vscene": {
+    "scene": "deck",
+    "actors": [
+     {
+      "name": "captain",
+      "x": 0.45,
+      "y": 1.04,
+      "h": 0.72,
+      "arm": 0.9,
+      "expr": "worried"
+     }
+    ],
+    "opts": {
+     "no_island": true,
+     "rk_far": true
+    }
+   },
+   "move": "orbit_left"
+  },
+  {
+   "text": "Hombres, mujeres… y su propia familia.",
+   "vscene": {
+    "scene": "deck",
+    "actors": [
+     {
+      "kind": "bust",
+      "name": "captain",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "no_island": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Prometió volver pronto con provisiones.",
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "Pero la guerra con España lo retrasó tres años.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.55,
+      0.8
+     ],
+     "night": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "guerra"
+    },
+    {
+     "type": "thunder",
+     "word": "años"
+    }
+   ],
+   "fx": [
+    {
+     "type": "lightning",
+     "word": "España"
+    }
+   ]
+  },
+  {
+   "text": "La noche que llegáis, veis humo sobre la isla.",
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "smoke": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "humo"
+    }
+   ]
+  },
+  {
+   "text": "Tocáis la trompeta. Cantáis canciones inglesas para que os oigan.",
+   "vscene": {
+    "scene": "deck",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.5,
+      "y": 1.02,
+      "h": 0.68,
+      "expr": "worried"
+     }
+    ],
+    "opts": {
+     "no_island": true,
+     "night": true,
+     "rk_far": true
+    }
+   },
+   "move": "orbit_left"
+  },
+  {
+   "text": "Pero nadie responde.",
+   "pause": 0.4,
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "smoke": true,
+     "zoom": 1.4,
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "responde",
+     "offset": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Al amanecer, desembarcáis.",
+   "vscene": {
+    "scene": "rowboat",
+    "actors": [],
+    "opts": {
+     "shore": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "desembarcáis"
+    }
+   ]
+  },
+  {
+   "text": "En la arena hay huellas… pero ni una sola persona.",
+   "vscene": {
+    "scene": "rkbeach",
+    "actors": [],
+    "opts": {
+     "prints": true
+    }
+   },
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "huellas"
+    }
+   ]
+  },
+  {
+   "text": "Y en un árbol, alguien ha tallado tres letras.",
+   "vscene": {
+    "scene": "rkbeach",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.3,
+      "y": 0.98,
+      "h": 0.48,
+      "view": "back"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "C. R. O.",
+   "pause": 0.4,
+   "vscene": {
+    "scene": "rkbeach",
+    "actors": [],
+    "opts": {
+     "zoom": 2.4,
+     "focus": [
+      0.7,
+      0.45
+     ]
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.7,
+     "y": 0.45,
+     "r": 0.12,
+     "word": "O"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "C"
+    }
+   ]
+  },
+  {
+   "text": "Llegáis al poblado.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "poblado"
+    }
+   ]
+  },
+  {
+   "text": "Las casas no están. Alguien las desmontó, pieza a pieza.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.7
+     ]
+    }
+   },
+   "move": "truck_left"
+  },
+  {
+   "text": "Y en su lugar, han levantado una empalizada de troncos.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.5,
+      "view": "back"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "crane_up"
+  },
+  {
+   "text": "Antes de irse, White y los colonos acordaron una señal.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [
+     {
+      "kind": "bust",
+      "name": "captain",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {}
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Si se marchaban por un peligro, tallarían una cruz.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "zoom": 1.5,
+     "focus": [
+      0.3,
+      0.55
+     ]
+    }
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "Buscáis la cruz por todas partes.",
+   "vscene": {
+    "scene": "rkforest",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.5,
+      "view": "back"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "truck_left",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "Buscáis"
+    }
+   ]
+  },
+  {
+   "text": "No hay ninguna cruz.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Pero en un poste de la entrada, alguien talló una palabra.",
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "zoom": 1.8,
+     "focus": [
+      0.62,
+      0.5
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "palabra",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Croatoan.",
+   "pause": 0.5,
+   "vscene": {
+    "scene": "rkfort",
+    "actors": [],
+    "opts": {
+     "zoom": 1.9,
+     "focus": [
+      0.62,
+      0.47
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "fx": [
+    {
+     "type": "flash",
+     "word": "Croatoan"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "Croatoan"
+    }
+   ]
+  },
+  {
+   "text": "Es el nombre de otra isla, a ochenta kilómetros al sur.",
+   "vscene": {
+    "scene": "rkshore",
+    "actors": [],
+    "opts": {
+     "far": true
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Entonces, entre los árboles… algo se mueve.",
+   "vscene": {
+    "scene": "rkforest",
+    "actors": [],
+    "opts": {
+     "shadow": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "árboles"
+    },
+    {
+     "type": "heartbeat",
+     "word": "mueve"
+    }
+   ]
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "rkforest",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "scared",
+      "look": 0.35
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "shadow": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "La A: entras en el bosque.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: buscas los cofres que White dejó enterrados.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver la parte dos.",
+   "hold": true,
+   "end": true
+  }
+ ]
+}

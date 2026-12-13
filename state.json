@@ -12,8 +12,15 @@
    "options": {
     "A": "Entras en el bosque",
     "B": "Buscas los cofres que White dejó enterrados"
+   },
+   "published": "2026-12-13 21:26",
+   "instagram": {
+    "media_id": "18227754133349317",
+    "comment_a": "18142695940634568",
+    "comment_b": "18124481288282496"
    }
-  }
+  },
+  "last_part_published": 1
  },
  "finished_stories": [
   "mary-celeste"
@@ -103,6 +110,12 @@
    "path": "stories/mary-celeste/p3a/yt.mp4",
    "title": "El barco fantasma — FINAL | La historia real del Mary Celeste 🚢 #shorts",
    "when": "2026-12-15 09:05"
+  },
+  {
+   "item": "roanoke p1",
+   "url_sha": "558d4d5da68735796a94d127cf3b5f6840e19323",
+   "path": "stories/roanoke/p1/yt.mp4",
+   "title": "La colonia perdida — Parte 1 | ¿Qué harías tú? 🌲 #shorts"
   }
  ],
  "previous_story": {

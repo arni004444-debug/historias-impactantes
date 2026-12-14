@@ -115,14 +115,6 @@
  "story_finished": true,
  "youtube_queue": [
   {
-   "item": "mary-celeste p2a",
-   "url_sha": "741151671d4eec3c9c027f60c324735bc2978b63",
-   "path": "stories/mary-celeste/p2a/yt.mp4",
-   "title": "El barco fantasma — Parte 2 | ¿Qué harías tú? 🚢 #shorts",
-   "when": "2026-12-14 09:05",
-   "trigger": "trig_01RcsmVKb7byVfcswqaZcRc7"
-  },
-  {
    "item": "mary-celeste p3a FINAL",
    "url_sha": "741151671d4eec3c9c027f60c324735bc2978b63",
    "path": "stories/mary-celeste/p3a/yt.mp4",
@@ -189,6 +181,11 @@
     "A": 0,
     "B": 0,
     "rule": "sin votos -> A"
+   },
+   "youtube": {
+    "video_id": "aDsD64BGEgI",
+    "url": "https://www.youtube.com/watch?v=aDsD64BGEgI",
+    "date": "2026-12-14"
    }
   },
   "final": {

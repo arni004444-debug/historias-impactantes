@@ -26,7 +26,7 @@
     "rule": "sin votos -> A"
    }
   },
-  "last_part_published": 2,
+  "last_part_published": 3,
   "part2": {
    "folders": {
     "A": "stories/roanoke/p2a",
@@ -43,6 +43,12 @@
     "media_id": "17995695204082799",
     "comment_a": "18004666560052410",
     "comment_b": "18103918205435981"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "final": {
@@ -50,11 +56,18 @@
     "A": "stories/roanoke/p3a",
     "B": "stories/roanoke/p3b"
    },
-   "publish_at": "2026-12-14 21:30 Europe/Madrid"
-  }
+   "publish_at": "2026-12-14 21:30 Europe/Madrid",
+   "branch": "A",
+   "published": "2026-12-14 21:26",
+   "instagram": {
+    "media_id": "18140670829801170"
+   }
+  },
+  "finished": true
  },
  "finished_stories": [
-  "mary-celeste"
+  "mary-celeste",
+  "roanoke"
  ],
  "schedule": [
   "14:00 Europe/Madrid",
@@ -145,6 +158,12 @@
    "url_sha": "ed3929be6cd689a49fe70cc1c321318fe62bf0c7",
    "path": "stories/roanoke/p2a/yt.mp4",
    "title": "La colonia perdida — Parte 2 | ¿Qué harías tú? 🌲 #shorts"
+  },
+  {
+   "item": "roanoke p3a FINAL",
+   "url_sha": "ed3929be6cd689a49fe70cc1c321318fe62bf0c7",
+   "path": "stories/roanoke/p3a/yt.mp4",
+   "title": "La colonia perdida — FINAL | La historia real de Roanoke 🌲 #shorts"
   }
  ],
  "previous_story": {

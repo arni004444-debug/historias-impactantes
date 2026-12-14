@@ -1,0 +1,346 @@
+{
+ "story_id": "oak-island",
+ "title": "El pozo del tesoro",
+ "subtitle": "OAK ISLAND · 1795",
+ "ambience": [
+  "wind",
+  "waves"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A: romper la piedra y seguir cavando.",
+   "vscene": {
+    "scene": "oistone",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "bang",
+     "word": "romper"
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "word": "romper"
+    }
+   ]
+  },
+  {
+   "text": "Golpeas la piedra con el pico, una y otra vez.",
+   "vscene": {
+    "scene": "oistone",
+    "actors": [],
+    "opts": {
+     "cracked": true,
+     "zoom": 1.3
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "bang",
+     "word": "Golpeas"
+    },
+    {
+     "type": "bang",
+     "word": "otra"
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "word": "Golpeas"
+    },
+    {
+     "type": "shake",
+     "word": "otra"
+    }
+   ]
+  },
+  {
+   "text": "Debajo hay más tierra. Y algo duro, a un metro y medio. Madera, quizás. O un cofre.",
+   "vscene": {
+    "scene": "oipit",
+    "actors": [],
+    "opts": {
+     "depth": 4,
+     "lantern": true
+    }
+   },
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "duro"
+    }
+   ]
+  },
+  {
+   "text": "Pero es de noche, y estáis agotados. Decidís seguir mañana.",
+   "vscene": {
+    "scene": "oiclear",
+    "actors": [],
+    "opts": {
+     "hole": true,
+     "crane": true,
+     "night": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "noche"
+    }
+   ]
+  },
+  {
+   "text": "Al amanecer, os asomáis al pozo…",
+   "vscene": {
+    "scene": "oiclear",
+    "actors": [
+     {
+      "name": "joseph",
+      "x": 0.55,
+      "y": 0.98,
+      "h": 0.48,
+      "view": "back"
+     }
+    ],
+    "opts": {
+     "hole": true,
+     "crane": true
+    }
+   },
+   "move": "crane_up"
+  },
+  {
+   "text": "y está lleno de agua.",
+   "pause": 0.4,
+   "vscene": {
+    "scene": "oipit",
+    "actors": [],
+    "opts": {
+     "depth": 4,
+     "flood": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "agua"
+    },
+    {
+     "type": "heartbeat",
+     "word": "agua",
+     "offset": 0.3
+    }
+   ]
+  },
+  {
+   "text": "El agua llega hasta diez metros de la superficie. Ni con cubos ni con bombas consiguen sacarla.",
+   "vscene": {
+    "scene": "oipit",
+    "actors": [],
+    "opts": {
+     "depth": 4,
+     "flood": true
+    }
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "agua"
+    },
+    {
+     "type": "splash",
+     "word": "bombas"
+    }
+   ]
+  },
+  {
+   "text": "Y el agua… está salada. Es agua del mar.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "oipit",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "depth": 4,
+     "flood": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "mar"
+    }
+   ]
+  },
+  {
+   "text": "Alguien conectó el pozo con el océano. Una trampa, para proteger lo que hay abajo.",
+   "vscene": {
+    "scene": "oishore",
+    "actors": [],
+    "opts": {
+     "tunnel": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "trampa",
+     "offset": -0.4
+    },
+    {
+     "type": "impact",
+     "word": "abajo"
+    }
+   ]
+  },
+  {
+   "text": "Años después, otros buscadores perforan el fondo con una sonda.",
+   "vscene": {
+    "scene": "oiclear",
+    "actors": [],
+    "opts": {
+     "hole": true,
+     "crane": true
+    }
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "bang",
+     "word": "perforan"
+    }
+   ]
+  },
+  {
+   "text": "Dicen que la sonda atraviesa madera, huecos vacíos… y que saca tres eslabones de una cadena de oro.",
+   "vscene": {
+    "scene": "oistone",
+    "actors": [],
+    "opts": {
+     "chain": true,
+     "zoom": 1.4
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.72,
+     "r": 0.12,
+     "word": "oro"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "oro"
+    }
+   ]
+  },
+  {
+   "text": "Pero el agua del mar no deja bajar a nadie.",
+   "vscene": {
+    "scene": "oipit",
+    "actors": [],
+    "opts": {
+     "depth": 4,
+     "flood": true
+    }
+   },
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "mar"
+    }
+   ]
+  },
+  {
+   "text": "Cada vez que alguien saca el agua, el mar vuelve a llenar el pozo en pocas horas.",
+   "vscene": {
+    "scene": "oishore",
+    "actors": [],
+    "opts": {
+     "tunnel": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "mar"
+    }
+   ]
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "oiclear",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "hole": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "La A: cavas un segundo pozo al lado, para llegar por debajo.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: buscas en la playa la entrada del túnel.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Cavas un segundo pozo al lado",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Buscas el túnel en la playa",
+  "image": "cards/b.png"
+ }
+}

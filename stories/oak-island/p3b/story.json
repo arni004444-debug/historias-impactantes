@@ -1,0 +1,302 @@
+{
+ "story_id": "oak-island",
+ "title": "El pozo del tesoro",
+ "subtitle": "OAK ISLAND · 1795",
+ "ambience": [
+  "wind",
+  "waves"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: buscar el túnel en la playa.",
+   "vscene": {
+    "scene": "oishore",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "playa"
+    }
+   ]
+  },
+  {
+   "text": "Cuando baja la marea, la arena de una pequeña cala empieza a burbujear.",
+   "vscene": {
+    "scene": "oicove",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "marea"
+    }
+   ]
+  },
+  {
+   "text": "Cavas… y bajo la arena encuentras capas de fibra de coco.",
+   "vscene": {
+    "scene": "oicove",
+    "actors": [],
+    "opts": {
+     "dug": true,
+     "zoom": 1.6,
+     "focus": [
+      0.5,
+      0.75
+     ]
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.75,
+     "r": 0.15,
+     "word": "coco"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "Cavas"
+    }
+   ]
+  },
+  {
+   "text": "Pero en Canadá no crecen cocoteros.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "oicove",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "dug": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "cocoteros"
+    }
+   ]
+  },
+  {
+   "text": "Alguien trajo esa fibra desde muy lejos, para filtrar el agua hacia el pozo.",
+   "vscene": {
+    "scene": "oishore",
+    "actors": [],
+    "opts": {
+     "tunnel": true
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Intentáis cerrar la cala con un muro. Pero la siguiente tormenta lo destroza.",
+   "vscene": {
+    "scene": "oicove",
+    "actors": [],
+    "opts": {
+     "dug": true,
+     "storm": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "tormenta"
+    },
+    {
+     "type": "splash",
+     "word": "destroza"
+    }
+   ],
+   "fx": [
+    {
+     "type": "lightning",
+     "word": "tormenta"
+    }
+   ],
+   "seed": 4242
+  },
+  {
+   "text": "Desde entonces, han pasado más de doscientos años.",
+   "vscene": {
+    "scene": "oishore",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "años"
+    }
+   ]
+  },
+  {
+   "text": "Decenas de expediciones han intentado llegar al fondo del pozo.",
+   "vscene": {
+    "scene": "oiclear",
+    "actors": [],
+    "opts": {
+     "hole": true,
+     "crane": true
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "expediciones"
+    }
+   ]
+  },
+  {
+   "text": "Han gastado millones. Y ninguna ha encontrado el tesoro.",
+   "vscene": {
+    "scene": "oipit",
+    "actors": [],
+    "opts": {
+     "depth": 4,
+     "flood": true
+    }
+   },
+   "move": "crane_down"
+  },
+  {
+   "text": "Unos dicen que lo enterró un pirata famoso.",
+   "vscene": {
+    "scene": "ocean",
+    "actors": [],
+    "opts": {
+     "ship": [
+      0.5,
+      0.52,
+      0.8
+     ],
+     "intact": true
+    }
+   },
+   "move": "truck_left"
+  },
+  {
+   "text": "Otros, que ahí abajo hay joyas de reyes… o documentos secretos.",
+   "vscene": {
+    "scene": "oistone",
+    "actors": [],
+    "opts": {
+     "zoom": 1.3
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Y otros creen que solo es un agujero natural, que se llena con el mar.",
+   "vscene": {
+    "scene": "oishore",
+    "actors": [],
+    "opts": {
+     "tunnel": true
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Pero entonces… ¿quién puso las plataformas de roble? ¿Y la piedra con símbolos?",
+   "vscene": {
+    "scene": "oipit",
+    "actors": [
+     {
+      "name": "joseph",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "depth": 3
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "símbolos"
+    }
+   ]
+  },
+  {
+   "text": "Hoy, todavía hay gente cavando en la isla.",
+   "vscene": {
+    "scene": "oiclear",
+    "actors": [],
+    "opts": {
+     "hole": true,
+     "crane": true
+    }
+   },
+   "move": "crane_up"
+  },
+  {
+   "text": "Es una historia real. Y el pozo sigue guardando su secreto.",
+   "fx": [
+    {
+     "type": "title",
+     "text": "OAK ISLAND · 1795",
+     "word": "real",
+     "dur": 2.4
+    }
+   ],
+   "vscene": {
+    "scene": "oiclear",
+    "actors": [],
+    "opts": {
+     "hole": true,
+     "night": true
+    }
+   },
+   "move": "dolly_out",
+   "strength": 1.2,
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "secreto"
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

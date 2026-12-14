@@ -2802,12 +2802,313 @@ def sc_rkforest(ctx, t, o):
 
 SCENES_RK = {"rkshore": sc_rkshore, "rkbeach": sc_rkbeach, "rkfort": sc_rkfort, "rkforest": sc_rkforest}
 
+# ------------------------------------------------------------------ Oak Island scenes
+def oak(ctx, x, base, h, t=0.0):
+    """A big old oak: thick trunk, a sawn-off branch with an old ship's pulley block hanging from it."""
+    ctx.move_to(x - h * 0.09, base)
+    ctx.curve_to(x - h * 0.07, base - h * 0.3, x - h * 0.06, base - h * 0.5, x - h * 0.05, base - h * 0.62)
+    ctx.line_to(x + h * 0.05, base - h * 0.62)
+    ctx.curve_to(x + h * 0.06, base - h * 0.5, x + h * 0.07, base - h * 0.3, x + h * 0.1, base)
+    ctx.close_path()
+    fill(ctx, lin(x - h * 0.09, 0, x + h * 0.1, 0, [(0, hexc("6b5640")), (0.5, hexc("4d3c2b")), (1, hexc("2c2218"))]))
+    ctx.set_line_width(3)
+    for k in range(9):
+        ctx.set_source_rgba(0, 0, 0, 0.22)
+        xx = x - h * 0.06 + k * h * 0.015
+        ctx.move_to(xx, base - h * 0.6)
+        ctx.curve_to(xx + 6, base - h * 0.4, xx - 4, base - h * 0.2, xx + 3, base)
+        ctx.stroke()
+    # the sawn branch reaching right, cut flat at the end
+    ctx.move_to(x + h * 0.03, base - h * 0.5)
+    ctx.curve_to(x + h * 0.12, base - h * 0.55, x + h * 0.2, base - h * 0.58, x + h * 0.28, base - h * 0.585)
+    ctx.line_to(x + h * 0.28, base - h * 0.545)
+    ctx.curve_to(x + h * 0.2, base - h * 0.54, x + h * 0.12, base - h * 0.5, x + h * 0.04, base - h * 0.45)
+    ctx.close_path()
+    fill(ctx, hexc("4d3c2b"))
+    ellipse(ctx, x + h * 0.28, base - h * 0.565, h * 0.008, h * 0.02)
+    fill(ctx, hexc("c9a46a"))
+    # pulley block swaying on its rope
+    px, py = x + h * 0.25, base - h * 0.55
+    sw = math.sin(t * 1.3) * 0.12
+    ctx.save()
+    ctx.translate(px, py)
+    ctx.rotate(sw)
+    ctx.set_line_width(4)
+    ctx.set_source_rgba(0.6, 0.5, 0.32, 1)
+    ctx.move_to(0, 0)
+    ctx.line_to(0, h * 0.09)
+    ctx.stroke()
+    rrect(ctx, -h * 0.025, h * 0.09, h * 0.05, h * 0.07, h * 0.015)
+    fill(ctx, hexc("3a2a1a"))
+    ctx.arc(0, h * 0.125, h * 0.014, 0, TAU)
+    fill(ctx, hexc("6b6a62"))
+    ctx.restore()
+    # crown
+    for (dx, dy, r, c) in [(-0.25, -0.75, 0.25, "2f4a33"), (0.1, -0.85, 0.3, "3a5a3d"), (-0.05, -0.7, 0.22, "456b47"), (0.3, -0.72, 0.2, "2f4a33")]:
+        ellipse(ctx, x + h * dx, base + h * dy, h * r, h * r * 0.75)
+        fill(ctx, hexc(c))
+
+
+def sc_oishore(ctx, t, o):
+    if o.get("tunnel"):
+        # cross-section: the island, the shaft, and a flood tunnel from the beach
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, lin(0, 0, 0, H * 0.35, [(0, hexc("6f8fae")), (1, hexc("d9d2bd"))]))
+        sea(ctx, t, H * 0.35, [hexc("5b7a96"), hexc("33506b")], amp=8, bands=3, speed=0.8)
+        poly(ctx, [(-40, H * 0.33), (W * 0.55, H * 0.3), (W * 0.72, H * 0.36), (W + 40, H * 0.4), (W + 40, H + 20), (-40, H + 20)])
+        fill(ctx, lin(0, H * 0.3, 0, H, [(0, hexc("8a6a48")), (0.5, hexc("5e4630")), (1, hexc("3a2a1c"))]))
+        for k in range(6):
+            ctx.move_to(-40, H * (0.4 + k * 0.1))
+            ctx.curve_to(W * 0.3, H * (0.39 + k * 0.1), W * 0.6, H * (0.42 + k * 0.1), W + 40, H * (0.43 + k * 0.1))
+            ctx.set_line_width(3)
+            ctx.set_source_rgba(0, 0, 0, 0.15)
+            ctx.stroke()
+        treeline(ctx, H * 0.31, t, n=12, hmin=60, hmax=110, seed=8, x0=0, x1=W * 0.5)
+        sx = W * 0.28
+        ctx.rectangle(sx - 50, H * 0.31, 100, H * 0.6)
+        fill(ctx, hexc("1c140d"))
+        for k in range(6):
+            ctx.rectangle(sx - 50, H * (0.36 + k * 0.085), 100, 14)
+            fill(ctx, hexc("8a6a48"))
+        lvl = H * 0.42 + math.sin(t * 1.5) * 8
+        ctx.rectangle(sx - 50, lvl, 100, H * 0.91 - lvl)
+        fill(ctx, (0.25, 0.42, 0.6, 0.85))
+        ctx.move_to(sx + 50, H * 0.86)
+        ctx.curve_to(W * 0.5, H * 0.82, W * 0.7, H * 0.6, W * 0.8, H * 0.39)
+        ctx.set_line_width(36)
+        ctx.set_source_rgba(0.25, 0.42, 0.6, 0.9)
+        ctx.stroke()
+        for k in range(8):
+            f = ((t * 0.25 + k / 8) % 1.0)
+            x_ = W * 0.8 - (W * 0.8 - sx - 50) * f
+            y_ = H * 0.39 + (H * 0.86 - H * 0.39) * (f ** 0.7)
+            ctx.arc(x_, y_, 8, 0, TAU)
+            ctx.set_source_rgba(0.85, 0.95, 1, 0.7)
+            ctx.fill()
+        _text(ctx, "?", sx - 18, H * 0.96, 70, (1, 0.85, 0.4, 1), font="Playfair Display", bold=True)
+        return
+    _day(ctx, t, 0.52)
+    sea(ctx, t, H * 0.52, [hexc("5b7a96"), hexc("33506b"), hexc("1a2c3f")], amp=14, bands=6, speed=0.8)
+    poly(ctx, [(W * 0.08, H * 0.53), (W * 0.2, H * 0.47), (W * 0.75, H * 0.46), (W * 0.92, H * 0.53)])
+    fill(ctx, hexc("4c6b4a"))
+    treeline(ctx, H * 0.48, t, n=24, hmin=80, hmax=170, seed=9, x0=W * 0.14, x1=W * 0.86)
+    ellipse(ctx, W * 0.5, H * 0.53, W * 0.44, 12)
+    fill(ctx, hexc("d8c9a2"))
+
+
+def sc_oiclear(ctx, t, o):
+    night = o.get("night")
+    (_night if night else _day)(ctx, t, 0.5)
+    treeline(ctx, H * 0.52, t, n=26, hmin=280, hmax=480, seed=12, col=hexc("142019") if night else None)
+    poly(ctx, [(-40, H * 0.5), (W + 40, H * 0.5), (W + 40, H + 20), (-40, H + 20)])
+    fill(ctx, lin(0, H * 0.5, 0, H, [(0, hexc("2b3a24") if night else hexc("7d8a56")), (1, hexc("1a2416") if night else hexc("4d5a33"))]))
+    oak(ctx, W * 0.38, H * 0.95, H * 0.9, t)
+    if o.get("hole"):
+        for hx in ([0.74] + ([0.93] if o.get("hole2") else [])):
+            ellipse(ctx, W * hx, H * 0.82, 170, 60)
+            fill(ctx, hexc("3a2a1a"))
+            ellipse(ctx, W * hx, H * 0.83, 130, 42)
+            fill(ctx, hexc("0a0705"))
+            for sx_ in (-1, 1):
+                ctx.rectangle(W * hx + sx_ * 140 - 10, H * 0.8, 20, 50)
+                fill(ctx, hexc("6b4a2c"))
+        if o.get("crane"):
+            ctx.set_line_width(14)
+            ctx.set_source_rgba(0.35, 0.25, 0.15, 1)
+            for dx in (-150, 0, 150):
+                ctx.move_to(W * 0.74 + dx, H * 0.86)
+                ctx.line_to(W * 0.74, H * 0.6)
+            ctx.stroke()
+            ctx.set_line_width(4)
+            ctx.set_source_rgba(0.7, 0.62, 0.42, 1)
+            ctx.move_to(W * 0.74, H * 0.6)
+            ctx.line_to(W * 0.74, H * 0.8 + math.sin(t) * 10)
+            ctx.stroke()
+    else:
+        ellipse(ctx, W * 0.74, H * 0.83, 160, 48)
+        fill(ctx, rad(W * 0.74, H * 0.83, 10, 160, [(0, (0.22, 0.15, 0.07, 0.85)), (1, (0.22, 0.15, 0.07, 0.0))]))
+    if night:
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, (0.02, 0.03, 0.07, 0.45))
+
+
+def sc_oipit(ctx, t, o):
+    """Looking down the shaft. depth 0..4 shows what has been dug through; flood fills it with sea water."""
+    d = o.get("depth", 0)
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("6b5038")), (1, hexc("2a1d12"))]))
+    # perspective walls of the square shaft
+    cx, cy = W / 2, H * 0.55
+    inner = max(60, 420 - d * 80)
+    for k in range(4):
+        pts = [[(0, 0), (W, 0), (cx + inner, cy - inner), (cx - inner, cy - inner)],
+               [(W, 0), (W, H), (cx + inner, cy + inner), (cx + inner, cy - inner)],
+               [(W, H), (0, H), (cx - inner, cy + inner), (cx + inner, cy + inner)],
+               [(0, H), (0, 0), (cx - inner, cy - inner), (cx - inner, cy + inner)]][k]
+        poly(ctx, pts)
+        fill(ctx, [hexc("7a5c40"), hexc("5e4630"), hexc("4a3624"), hexc("6b5038")][k])
+    # spade marks
+    rnd = np.random.default_rng(3)
+    for k in range(60):
+        x, y = rnd.random() * W, rnd.random() * H
+        ctx.move_to(x, y)
+        ctx.line_to(x + 20, y + 6)
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(0, 0, 0, 0.15)
+        ctx.stroke()
+    # layers seen on the walls: oak platforms every 3 m
+    for k in range(min(d, 4)):
+        f = (k + 1) / (d + 1.5)
+        s_ = W / 2 - (W / 2 - inner) * f
+        ctx.rectangle(cx - s_, cy - s_ * (H / W) * 0.0 - s_, 2 * s_, 2 * s_)
+        ctx.set_line_width(max(6, 30 * (1 - f)))
+        ctx.set_source_rgba(0.55, 0.4, 0.25, 1)
+        ctx.stroke()
+    # bottom
+    ctx.rectangle(cx - inner, cy - inner, 2 * inner, 2 * inner)
+    fill(ctx, hexc("1a120b") if d >= 4 else hexc("3a2a1a"))
+    if d == 1:
+        for i in range(3):
+            for j in range(3):
+                rrect(ctx, cx - inner + 10 + i * inner * 0.66, cy - inner + 10 + j * inner * 0.66, inner * 0.62, inner * 0.62, 10)
+                fill(ctx, mix(hexc("8f8a80"), hexc("5d5a54"), ((i + j) % 2) * 0.5))
+    if d in (2, 3):
+        for i in range(6):
+            rrect(ctx, cx - inner, cy - inner + i * inner * 2 / 6, 2 * inner, inner * 2 / 6 - 6, 8)
+            fill(ctx, lin(cx - inner, 0, cx + inner, 0, [(0, hexc("8a6a48")), (1, hexc("5a4128"))]))
+    if o.get("lantern"):
+        fl = 1 + 0.08 * math.sin(t * 12)
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, rad(cx, cy, 30, H * 0.7 * fl, [(0, (1, 0.7, 0.35, 0.3)), (1, (0, 0, 0, 0.55))]))
+    if o.get("flood"):
+        lvl = 1.0
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, (0.12, 0.25, 0.36, 0.55))
+        ctx.rectangle(cx - inner - 300, cy - inner - 300, 2 * inner + 600, 2 * inner + 600)
+        fill(ctx, (0.1, 0.22, 0.32, 0.6))
+        for k in range(10):
+            ph = (t * 0.6 + k * 0.1) % 1.0
+            ellipse(ctx, cx + math.sin(k * 2.1) * inner, cy + math.cos(k * 1.7) * inner, 40 + ph * 200, 14 + ph * 70)
+            ctx.set_line_width(3)
+            ctx.set_source_rgba(0.8, 0.9, 1, 0.5 * (1 - ph))
+            ctx.stroke()
+
+
+def sc_oistone(ctx, t, o):
+    """The flat stone found deep in the pit, carved with unknown symbols."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("3a2a1a")), (1, hexc("1a120b"))]))
+    rnd = np.random.default_rng(6)
+    for k in range(80):
+        ctx.arc(rnd.random() * W, rnd.random() * H, 3 + rnd.random() * 10, 0, TAU)
+        ctx.set_source_rgba(0, 0, 0, 0.2)
+        ctx.fill()
+    sx, sy, sw, sh = W * 0.15, H * 0.36, W * 0.7, H * 0.28
+    poly(ctx, [(sx, sy + 20), (sx + 40, sy), (sx + sw - 30, sy + 10), (sx + sw, sy + 40), (sx + sw - 10, sy + sh), (sx + 20, sy + sh - 10)])
+    fill(ctx, lin(sx, sy, sx + sw, sy + sh, [(0, hexc("8a8579")), (1, hexc("4f4b44"))]))
+    glyphs = "∴ △ ◇ ⊕ ∵ ▽ ⊗ ∷ ◁ ▷ ⋈ ∆"
+    rnd2 = np.random.default_rng(10)
+    for row in range(3):
+        for col in range(6):
+            x = sx + 70 + col * (sw - 120) / 6
+            y = sy + 110 + row * 150
+            kind = rnd2.integers(0, 5)
+            ctx.set_line_width(7)
+            ctx.set_source_rgba(0.18, 0.16, 0.14, 0.9)
+            if kind == 0:
+                ctx.arc(x, y - 30, 28, 0, TAU)
+            elif kind == 1:
+                poly(ctx, [(x - 30, y), (x, y - 60), (x + 30, y)])
+            elif kind == 2:
+                ctx.move_to(x - 30, y - 60); ctx.line_to(x + 30, y); ctx.move_to(x + 30, y - 60); ctx.line_to(x - 30, y)
+            elif kind == 3:
+                for j in range(3):
+                    ctx.arc(x - 25 + j * 25, y - 30, 6, 0, TAU)
+            else:
+                ctx.move_to(x - 30, y - 30); ctx.line_to(x + 30, y - 30); ctx.move_to(x, y - 60); ctx.line_to(x, y)
+            ctx.stroke()
+    if o.get("cracked"):
+        ctx.set_line_width(6)
+        ctx.set_source_rgba(0.05, 0.04, 0.03, 1)
+        ctx.move_to(sx + sw * 0.45, sy)
+        ctx.line_to(sx + sw * 0.5, sy + sh * 0.4)
+        ctx.line_to(sx + sw * 0.42, sy + sh * 0.7)
+        ctx.line_to(sx + sw * 0.52, sy + sh)
+        ctx.stroke()
+    if o.get("chain"):
+        for k in range(3):
+            ctx.save()
+            ctx.translate(W * (0.42 + k * 0.08), H * 0.72)
+            ctx.rotate(0.6 if k % 2 else -0.3)
+            ellipse(ctx, 0, 0, 36, 22)
+            ctx.set_line_width(12)
+            ctx.set_source_rgba(*hexc("f0c76a")[:3], 1)
+            ctx.stroke()
+            ctx.restore()
+        glow(ctx, W * 0.5, H * 0.72, 220, hexc("ffd27a"), 0.25)
+    fl = 1 + 0.08 * math.sin(t * 12)
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, rad(W * 0.5, H * 0.5, 50, H * 0.7 * fl, [(0, (1, 0.7, 0.35, 0.22)), (1, (0, 0, 0, 0.55))]))
+
+
+def sc_oicove(ctx, t, o):
+    """The small cove at low tide; sand bubbling; dug=True shows the buried layers of coconut fibre."""
+    storm = o.get("storm")
+    if storm:
+        sky(ctx, hexc("1b2230"), hexc("4a5566"), H * 0.4)
+        clouds(ctx, t, 150, 8, (0.15, 0.17, 0.22, 0.95), 20, 1.6, 91.0)
+    else:
+        _day(ctx, t, 0.4)
+    sea(ctx, t, H * 0.4, [hexc("5b7a96"), hexc("33506b")] if not storm else [hexc("2c3e52"), hexc("17222f")], amp=10 if not storm else 40, bands=4, speed=1.0)
+    poly(ctx, [(-40, H * 0.44), (W + 40, H * 0.46), (W + 40, H + 20), (-40, H + 20)])
+    fill(ctx, lin(0, H * 0.44, 0, H, [(0, hexc("cdbb92")), (1, hexc("9c8660"))]))
+    for k in range(18):
+        ph = (t * 0.8 + k * 0.17) % 1.0
+        x = W * (0.2 + (k * 0.137) % 0.6)
+        y = H * (0.55 + (k * 0.071) % 0.35)
+        ctx.arc(x, y - ph * 10, 4 + ph * 6, 0, TAU)
+        ctx.set_line_width(2)
+        ctx.set_source_rgba(1, 1, 1, 0.6 * (1 - ph))
+        ctx.stroke()
+    if o.get("dug"):
+        ellipse(ctx, W * 0.5, H * 0.75, W * 0.36, H * 0.1)
+        fill(ctx, hexc("5e4a30"))
+        for k in range(4):
+            ellipse(ctx, W * 0.5, H * (0.72 + k * 0.02), W * (0.32 - k * 0.04), H * (0.07 - k * 0.01))
+            fill(ctx, mix(hexc("8a6a3a"), hexc("5a4224"), k / 4))
+            ctx.set_line_width(2)
+            ctx.set_source_rgba(0.95, 0.85, 0.6, 0.5)
+            rnd = np.random.default_rng(k)
+            for j in range(40):
+                a = rnd.random() * TAU
+                r = rnd.random()
+                x = W * 0.5 + math.cos(a) * W * (0.3 - k * 0.04) * r
+                y = H * (0.72 + k * 0.02) + math.sin(a) * H * (0.06 - k * 0.01) * r
+                ctx.move_to(x, y)
+                ctx.line_to(x + 16, y + 4)
+            ctx.stroke()
+    treeline(ctx, H * 0.47, t, n=8, hmin=200, hmax=320, seed=14, x0=-40, x1=W * 0.25)
+    if storm:
+        rnd = np.random.default_rng(17)
+        ctx.set_line_width(2.5)
+        for k in range(140):
+            x = (rnd.random() * W * 1.4 - t * 300) % (W * 1.4) - W * 0.2
+            y = (rnd.random() * H + t * 1500 * (0.7 + rnd.random() * 0.5)) % H
+            ctx.set_source_rgba(0.75, 0.82, 0.95, 0.3)
+            ctx.move_to(x, y)
+            ctx.line_to(x - 22, y + 70)
+            ctx.stroke()
+
+
+SCENES_OI = {"oishore": sc_oishore, "oiclear": sc_oiclear, "oipit": sc_oipit, "oistone": sc_oistone, "oicove": sc_oicove}
+
 
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
 SCENES.update(SCENES_P2)
 SCENES.update(SCENES_MC)
 SCENES.update(SCENES_RK)
+SCENES.update(SCENES_OI)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

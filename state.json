@@ -16,6 +16,12 @@
     "media_id": "18432250888157663",
     "comment_a": "17960590044301767",
     "comment_b": "18389728276234828"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "part2": {
@@ -27,6 +33,13 @@
    "options": {
     "A": "Cavas un segundo pozo al lado",
     "B": "Buscas el túnel en la playa"
+   },
+   "branch": "A",
+   "published": "2026-12-15 21:26",
+   "instagram": {
+    "media_id": "18071145062794647",
+    "comment_a": "18126405676975153",
+    "comment_b": "18057390269817372"
    }
   },
   "final": {
@@ -36,7 +49,7 @@
    },
    "publish_at": "2026-12-16 14:00 Europe/Madrid"
   },
-  "last_part_published": 1
+  "last_part_published": 2
  },
  "finished_stories": [
   "mary-celeste",
@@ -136,6 +149,12 @@
    "url_sha": "3738886b264f852b9225aaaf3352419a015b296a",
    "path": "stories/oak-island/p1/yt.mp4",
    "title": "El pozo del tesoro — Parte 1 | ¿Qué harías tú? 💰 #shorts"
+  },
+  {
+   "item": "oak-island p2a",
+   "url_sha": "3738886b264f852b9225aaaf3352419a015b296a",
+   "path": "stories/oak-island/p2a/yt.mp4",
+   "title": "El pozo del tesoro — Parte 2 | ¿Qué harías tú? 💰 #shorts"
   }
  ],
  "previous_story": {

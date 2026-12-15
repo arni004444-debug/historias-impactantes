@@ -107,13 +107,6 @@
  "story_finished": true,
  "youtube_queue": [
   {
-   "item": "mary-celeste p3a FINAL",
-   "url_sha": "741151671d4eec3c9c027f60c324735bc2978b63",
-   "path": "stories/mary-celeste/p3a/yt.mp4",
-   "title": "El barco fantasma — FINAL | La historia real del Mary Celeste 🚢 #shorts",
-   "when": "2026-12-15 09:05"
-  },
-  {
    "item": "roanoke p1",
    "url_sha": "558d4d5da68735796a94d127cf3b5f6840e19323",
    "path": "stories/roanoke/p1/yt.mp4",
@@ -197,5 +190,12 @@
    }
   },
   "finished": true
- }
+ },
+ "youtube_uploaded": [
+  {
+   "item": "mary-celeste p3a FINAL",
+   "video_id": "V30ujKb_bjA",
+   "date": "2026-12-15"
+  }
+ ]
 }

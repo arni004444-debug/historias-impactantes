@@ -336,6 +336,10 @@ CHAR = {
                     stubble=False, skin=hexc("e0ad88"), skin2=hexc("bf8565"), age=0.3),
     "sailor2": dict(coat=hexc("4a3b2e"), coat2=hexc("30261d"), cap=hexc("20262e"), hair=hexc("1e1a18"), beard=None, stubble=True,
                     skin=hexc("d29c78"), skin2=hexc("ad7656"), age=0.25),
+    "researcher": dict(coat=hexc("b8322a"), coat2=hexc("7e1f19"), cap=hexc("1d2433"), hair=hexc("5a3a22"), beard=None, stubble=True,
+                       skin=hexc("ecc0a0"), skin2=hexc("cc9878"), age=0.25),
+    "researcher2": dict(coat=hexc("2f5a8a"), coat2=hexc("1e3c5e"), cap=hexc("6b1f1a"), hair=hexc("c9a46a"), beard=hexc("b08a50"), stubble=False,
+                        skin=hexc("f0c8a8"), skin2=hexc("d0a080"), age=0.35),
     "captain": dict(coat=hexc("1b2850"), coat2=hexc("121a36"), cap=hexc("f2f2ee"), capband=hexc("161c2c"), hair=hexc("e6e6e6"),
                     beard=hexc("ececea"), stubble=False, skin=hexc("e6b38e"), skin2=hexc("c48a68"), age=0.7, gold=True),
 }
@@ -3102,6 +3106,284 @@ def sc_oicove(ctx, t, o):
 
 SCENES_OI = {"oishore": sc_oishore, "oiclear": sc_oiclear, "oipit": sc_oipit, "oistone": sc_oistone, "oicove": sc_oicove}
 
+# ------------------------------------------------------------------ Hessdalen scenes
+def _hlight(ctx, x, y, t, r=26, col=None, k=0, blink=False):
+    col = col or hexc("ffd87a")
+    on = 1.0
+    if blink:
+        ph = (t * 2.0 + k) % 2.0
+        on = 1.0 if (ph < 0.25 or 0.5 < ph < 0.75) else 0.35
+    fl = (0.9 + 0.1 * math.sin(t * 7 + k)) * on
+    glow(ctx, x, y, r * 9 * fl, col, 0.55 * fl)
+    glow(ctx, x, y, r * 3 * fl, hexc("ffffff"), 0.6 * fl)
+    ctx.arc(x, y, r * fl, 0, TAU)
+    fill(ctx, (1, 0.97, 0.85, fl))
+
+
+def sc_hesvalley(ctx, t, o):
+    day = o.get("day")
+    if day:
+        sky(ctx, hexc("2e3a4d"), hexc("9aa8ba"), H * 0.5)
+    else:
+        sky(ctx, hexc("02040a"), hexc("1a2538"), H * 0.5)
+        rnd = np.random.default_rng(2)
+        for k in range(90):
+            ctx.arc(rnd.random() * W, rnd.random() * H * 0.4, 1 + rnd.random() * 2, 0, TAU)
+            ctx.set_source_rgba(1, 1, 1, 0.3 + 0.5 * abs(math.sin(t + k)))
+            ctx.fill()
+    # mountain ridges
+    for layer, (y0, amp, col) in enumerate([(0.46, 0.12, "4a5a70" if day else "1a2333"), (0.55, 0.1, "6d7f95" if day else "232f42")]):
+        rnd = np.random.default_rng(30 + layer)
+        pts = [(-40, H)]
+        for i in range(12):
+            pts.append((i * W / 11, H * (y0 - amp * rnd.random())))
+        pts.append((W + 40, H))
+        poly(ctx, pts)
+        fill(ctx, lin(0, H * (y0 - amp), 0, H * 0.7, [(0, hexc(col)), (1, mix(hexc(col), (0, 0, 0, 1), 0.3))]))
+        # snow caps
+        poly(ctx, pts[1:-1] + [(W, H * y0 + 30), (0, H * y0 + 30)])
+        fill(ctx, (0.92, 0.95, 1, 0.25 if day else 0.12))
+    # valley floor with snow
+    poly(ctx, [(-40, H * 0.62), (W * 0.3, H * 0.6), (W * 0.7, H * 0.61), (W + 40, H * 0.63), (W + 40, H + 20), (-40, H + 20)])
+    fill(ctx, lin(0, H * 0.6, 0, H, [(0, hexc("e8eef5") if day else hexc("6b7d96")), (1, hexc("c9d4e2") if day else hexc("3a4760"))]))
+    # frozen lake
+    ellipse(ctx, W * 0.62, H * 0.7, W * 0.22, H * 0.03)
+    fill(ctx, hexc("aebfd3") if day else hexc("2c3e58"))
+    ellipse(ctx, W * 0.58, H * 0.695, W * 0.1, H * 0.006)
+    fill(ctx, (1, 1, 1, 0.35))
+    # farm houses with lit windows and dark spruce
+    for k, (hx, hy, s_) in enumerate([(0.15, 0.68, 1.0), (0.32, 0.72, 1.2), (0.82, 0.69, 0.9), (0.45, 0.66, 0.7)]):
+        x, y, w_ = W * hx, H * hy, 90 * s_
+        ctx.rectangle(x - w_ / 2, y - w_ * 0.6, w_, w_ * 0.6)
+        fill(ctx, hexc("8b3a2a") if k % 2 else hexc("6b4a2c"))
+        poly(ctx, [(x - w_ * 0.62, y - w_ * 0.6), (x, y - w_ * 1.05), (x + w_ * 0.62, y - w_ * 0.6)])
+        fill(ctx, hexc("f2f5f9") if day else hexc("c9d4e2"))
+        ctx.rectangle(x - w_ * 0.25, y - w_ * 0.4, w_ * 0.18, w_ * 0.18)
+        fill(ctx, hexc("ffcf7a") if not day else hexc("394656"))
+        if not day:
+            glow(ctx, x - w_ * 0.16, y - w_ * 0.31, 50, hexc("ffcf7a"), 0.35)
+    for k in range(10):
+        x = W * (0.05 + k * 0.1) + (k % 3) * 20
+        pine(ctx, x, H * (0.78 + (k % 2) * 0.05), 120 + (k % 3) * 40, t, col=hexc("1d2a24") if not day else hexc("2f4a33"), seed=k)
+    # the lights
+    lights = o.get("lights", [])
+    cols = [hexc("ffd87a"), hexc("ffffff"), hexc("ff6a5a"), hexc("ffd87a"), hexc("ffffff")]
+    for k, (lx, ly) in enumerate(lights):
+        drift = math.sin(t * 0.5 + k) * 12
+        r = 46 if o.get("near") else 24
+        x, y = W * lx + drift, H * ly + math.cos(t * 0.4 + k) * 8
+        if o.get("trails"):
+            for j in range(12):
+                ctx.arc(x - (W * 0.5 - x) * 0.04 * j, y + (H * 0.45 - y) * 0.04 * j, r * (1 - j / 13), 0, TAU)
+                ctx.set_source_rgba(1, 0.9, 0.6, 0.25 * (1 - j / 12))
+                ctx.fill()
+        _hlight(ctx, x, y, t, r, cols[k % len(cols)] if o.get("colors") else None, k, o.get("blink"))
+        # reflection on the snow
+        ellipse(ctx, x, H * 0.7, r * 4, r * 0.5)
+        fill(ctx, (1, 0.9, 0.6, 0.12))
+    if o.get("laser") and lights:
+        lx, ly = W * lights[0][0], H * lights[0][1]
+        ctx.set_line_width(5)
+        ctx.set_source_rgba(0.3, 1, 0.4, 0.85)
+        ctx.move_to(W * 0.5, H + 10)
+        ctx.line_to(lx, ly)
+        ctx.stroke()
+        ctx.set_line_width(16)
+        ctx.set_source_rgba(0.3, 1, 0.4, 0.2)
+        ctx.move_to(W * 0.5, H + 10)
+        ctx.line_to(lx, ly)
+        ctx.stroke()
+
+
+def sc_hescamp(ctx, t, o):
+    """Mountain-top research hut: radar dish turning, antennas, camera tripod, snow."""
+    sky(ctx, hexc("02040a"), hexc("1d2a40"), H * 0.55)
+    rnd = np.random.default_rng(5)
+    for k in range(80):
+        ctx.arc(rnd.random() * W, rnd.random() * H * 0.45, 1 + rnd.random() * 2, 0, TAU)
+        ctx.set_source_rgba(1, 1, 1, 0.3 + 0.5 * abs(math.sin(t + k)))
+        ctx.fill()
+    for k, (lx, ly) in enumerate(o.get("lights", [])):
+        _hlight(ctx, W * lx + math.sin(t * 0.5) * 10, H * ly, t, 44 if o.get("near") else 22, None, k)
+    poly(ctx, [(-40, H * 0.62), (W * 0.4, H * 0.56), (W + 40, H * 0.6), (W + 40, H + 20), (-40, H + 20)])
+    fill(ctx, lin(0, H * 0.56, 0, H, [(0, hexc("7a8ba3")), (1, hexc("3f4c63"))]))
+    if o.get("station"):
+        # modern automatic station: white box, solar panel, mast with cameras
+        x, y = W * 0.55, H * 0.62
+        rrect(ctx, x - 140, y - 180, 280, 180, 10)
+        fill(ctx, lin(x - 140, 0, x + 140, 0, [(0, hexc("eef2f6")), (1, hexc("b9c4d2"))]))
+        poly(ctx, [(x - 160, y - 180), (x + 160, y - 180), (x + 120, y - 260), (x - 200, y - 260)])
+        fill(ctx, hexc("1d2c4a"))
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(0.6, 0.7, 0.9, 0.5)
+        for k in range(1, 4):
+            ctx.move_to(x - 160 + k * 80, y - 180)
+            ctx.line_to(x - 200 + k * 80, y - 260)
+        ctx.stroke()
+        ctx.rectangle(x + 180, y - 520, 14, 520)
+        fill(ctx, hexc("8b95a3"))
+        for k in range(3):
+            rrect(ctx, x + 160 + (k % 2) * 30, y - 500 + k * 70, 50, 34, 6)
+            fill(ctx, hexc("2a2f38"))
+        blink = 1.0 if (t % 1.5) < 0.2 else 0.0
+        glow(ctx, x + 187, y - 525, 40, hexc("ff4a3a"), 0.8 * blink)
+    else:
+        # wooden hut with a lit window
+        x, y = W * 0.3, H * 0.6
+        ctx.rectangle(x - 170, y - 220, 340, 220)
+        fill(ctx, lin(x - 170, 0, x + 170, 0, [(0, hexc("8b3a2a")), (1, hexc("5a2218"))]))
+        poly(ctx, [(x - 200, y - 220), (x, y - 330), (x + 200, y - 220)])
+        fill(ctx, hexc("e8eef5"))
+        ctx.rectangle(x - 60, y - 160, 90, 70)
+        fill(ctx, hexc("ffcf7a"))
+        glow(ctx, x - 15, y - 125, 140, hexc("ffcf7a"), 0.35)
+        ctx.rectangle(x + 70, y - 130, 60, 130)
+        fill(ctx, hexc("3a2214"))
+        # antennas
+        ctx.set_line_width(5)
+        ctx.set_source_rgba(0.6, 0.65, 0.72, 1)
+        ctx.move_to(x + 120, y - 260)
+        ctx.line_to(x + 120, y - 480)
+        for k in range(4):
+            ctx.move_to(x + 80, y - 450 + k * 40)
+            ctx.line_to(x + 160, y - 450 + k * 40)
+        ctx.stroke()
+        # radar dish turning
+        rx, ry = W * 0.75, H * 0.52
+        ctx.rectangle(rx - 10, ry, 20, H * 0.1)
+        fill(ctx, hexc("8b95a3"))
+        ang = t * 1.2
+        wdt = abs(math.cos(ang)) * 130 + 20
+        ellipse(ctx, rx, ry - 30, wdt, 90)
+        fill(ctx, lin(rx - wdt, 0, rx + wdt, 0, [(0, hexc("dfe6ef")), (1, hexc("8b95a3"))]))
+        ellipse(ctx, rx + math.sin(ang) * 40, ry - 30, 10, 10)
+        fill(ctx, hexc("3a3f48"))
+    if o.get("camera"):
+        cx = W * 0.62
+        ctx.set_line_width(8)
+        ctx.set_source_rgba(0.1, 0.1, 0.12, 1)
+        for dx in (-60, 0, 60):
+            ctx.move_to(cx, H * 0.78)
+            ctx.line_to(cx + dx, H * 0.92)
+        ctx.stroke()
+        rrect(ctx, cx - 60, H * 0.76, 120, 70, 10)
+        fill(ctx, hexc("1d1f24"))
+        ctx.arc(cx + 70, H * 0.795, 28, 0, TAU)
+        fill(ctx, hexc("2a2f38"))
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, (0.02, 0.03, 0.07, 0.2))
+
+
+def sc_hesinside(ctx, t, o):
+    """Inside the hut: radar screen with its green sweep, instruments, window onto the night (or day)."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, W, 0, [(0, hexc("5a3a24")), (1, hexc("3a2416"))]))
+    ctx.set_line_width(4)
+    for k in range(9):
+        ctx.set_source_rgba(0, 0, 0, 0.25)
+        ctx.move_to(k * 135, 0)
+        ctx.line_to(k * 135, H)
+        ctx.stroke()
+    # window
+    wx, wy = W * 0.62, H * 0.1
+    ctx.rectangle(wx, wy, 300, 240)
+    fill(ctx, lin(0, wy, 0, wy + 240, [(0, hexc("8ea2b8") if o.get("day") else hexc("05080f")), (1, hexc("dfe4ea") if o.get("day") else hexc("1a2538"))]))
+    ctx.set_line_width(12)
+    ctx.set_source_rgba(0.2, 0.13, 0.08, 1)
+    ctx.rectangle(wx, wy, 300, 240)
+    ctx.move_to(wx + 150, wy)
+    ctx.line_to(wx + 150, wy + 240)
+    ctx.stroke()
+    # desk
+    ctx.rectangle(-20, H * 0.62, W + 40, H * 0.4)
+    fill(ctx, lin(0, H * 0.62, 0, H, [(0, hexc("7a5532")), (1, hexc("3a2617"))]))
+    # radar console
+    cx, cy, r = W * 0.5, H * 0.42, 230
+    rrect(ctx, cx - 300, cy - 290, 600, 560, 24)
+    fill(ctx, hexc("2a2f38"))
+    ctx.arc(cx, cy, r, 0, TAU)
+    fill(ctx, hexc("06140a"))
+    ctx.set_line_width(2)
+    for k in (0.33, 0.66, 1.0):
+        ctx.arc(cx, cy, r * k, 0, TAU)
+        ctx.set_source_rgba(0.3, 1, 0.4, 0.3)
+        ctx.stroke()
+    ang = t * 1.5
+    for j in range(20):
+        a = ang - j * 0.04
+        ctx.move_to(cx, cy)
+        ctx.line_to(cx + math.cos(a) * r, cy + math.sin(a) * r)
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(0.3, 1, 0.4, 0.6 * (1 - j / 20))
+        ctx.stroke()
+    if o.get("blip"):
+        bx, by = cx + r * 0.25, cy - r * 0.3
+        a_b = math.atan2(by - cy, bx - cx)
+        since = ((ang - a_b) % TAU) / TAU
+        glow(ctx, bx, by, 40, hexc("6aff7a"), 0.9 * (1 - since))
+        ctx.arc(bx, by, 9, 0, TAU)
+        fill(ctx, (0.6, 1, 0.65, 1 - since * 0.7))
+    # knobs and dials
+    for k in range(5):
+        ctx.arc(cx - 220 + k * 110, cy + 235, 18, 0, TAU)
+        fill(ctx, hexc("8b95a3"))
+    # a thermos and a notebook
+    rrect(ctx, W * 0.08, H * 0.56, 70, 150, 16)
+    fill(ctx, hexc("2f5a3a"))
+    rrect(ctx, W * 0.75, H * 0.7, 200, 140, 8)
+    fill(ctx, hexc("efe6cf"))
+    if o.get("photos"):
+        for k in range(3):
+            ctx.save()
+            ctx.translate(W * (0.22 + k * 0.1), H * 0.74)
+            ctx.rotate(-0.2 + k * 0.15)
+            ctx.rectangle(-90, -70, 180, 140)
+            fill(ctx, hexc("f4f4f0"))
+            ctx.rectangle(-80, -60, 160, 110)
+            fill(ctx, hexc("0a0f1a"))
+            glow(ctx, -10 + k * 15, -10, 30, hexc("ffd87a"), 0.9)
+            ctx.restore()
+    glow(ctx, cx, cy, 500, hexc("4aff6a"), 0.08)
+
+
+def sc_hescompass(ctx, t, o):
+    """Close-up of a compass in a gloved hand; the needle spins wildly."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("1a2538")), (1, hexc("3a4760"))]))
+    ellipse(ctx, W * 0.5, H * 0.62, 380, 300)
+    fill(ctx, hexc("2a2f3a"))
+    cx, cy, r = W * 0.5, H * 0.5, 260
+    ctx.arc(cx, cy, r + 30, 0, TAU)
+    fill(ctx, lin(cx - r, 0, cx + r, 0, [(0, hexc("c9a46a")), (1, hexc("7a5a2e"))]))
+    ctx.arc(cx, cy, r, 0, TAU)
+    fill(ctx, hexc("efe9dc"))
+    for k in range(36):
+        a = k * TAU / 36
+        l = 30 if k % 9 == 0 else 14
+        ctx.move_to(cx + math.cos(a) * (r - 10), cy + math.sin(a) * (r - 10))
+        ctx.line_to(cx + math.cos(a) * (r - 10 - l), cy + math.sin(a) * (r - 10 - l))
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(0.2, 0.2, 0.2, 1)
+        ctx.stroke()
+    for k, ch in enumerate("NESO"):
+        a = -math.pi / 2 + k * math.pi / 2
+        _text(ctx, ch, cx + math.cos(a) * (r - 75) - 16, cy + math.sin(a) * (r - 75) + 16, 48, (0.2, 0.2, 0.2, 1), font="Playfair Display", bold=True)
+    ang = t * 6 + math.sin(t * 3) * 2
+    ctx.save()
+    ctx.translate(cx, cy)
+    ctx.rotate(ang)
+    poly(ctx, [(0, -r * 0.8), (22, 0), (0, r * 0.8), (-22, 0)])
+    fill(ctx, hexc("2a2f38"))
+    poly(ctx, [(0, -r * 0.8), (22, 0), (-22, 0)])
+    fill(ctx, hexc("c8382a"))
+    ctx.restore()
+    ctx.arc(cx, cy, 16, 0, TAU)
+    fill(ctx, P["brass"])
+    glow(ctx, W * 0.8, H * 0.15, 300, hexc("ffd87a"), 0.3)
+
+
+SCENES_HV = {"hesvalley": sc_hesvalley, "hescamp": sc_hescamp, "hesinside": sc_hesinside, "hescompass": sc_hescompass}
+
 
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
@@ -3109,6 +3391,7 @@ SCENES.update(SCENES_P2)
 SCENES.update(SCENES_MC)
 SCENES.update(SCENES_RK)
 SCENES.update(SCENES_OI)
+SCENES.update(SCENES_HV)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

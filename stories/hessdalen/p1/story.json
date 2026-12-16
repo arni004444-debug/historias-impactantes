@@ -1,0 +1,436 @@
+{
+ "story_id": "hessdalen",
+ "title": "Las luces del valle",
+ "subtitle": "HESSDALEN · 1984",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "part": 1,
+ "beats": [
+  {
+   "text": "Febrero de mil novecientos ochenta y cuatro. Un valle helado de Noruega.",
+   "fx": [
+    {
+     "type": "title",
+     "text": "HESSDALEN · 1984",
+     "word": "Noruega",
+     "dur": 2.4
+    }
+   ],
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "helado",
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "text": "En este valle viven unas ciento cincuenta personas. Y todas cuentan lo mismo.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "zoom": 1.4,
+     "focus": [
+      0.4,
+      0.7
+     ]
+    }
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "Desde hace años, por las noches, aparecen luces en el cielo.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.6,
+       0.35
+      ]
+     ]
+    }
+   },
+   "move": "crane_up"
+  },
+  {
+   "text": "Flotan en silencio. A veces durante una hora entera.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.6,
+       0.35
+      ]
+     ],
+     "zoom": 1.5,
+     "focus": [
+      0.6,
+      0.35
+     ]
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Tú formas parte de un grupo de científicos que ha venido a investigarlas.",
+   "vscene": {
+    "scene": "hescamp",
+    "actors": [
+     {
+      "name": "researcher",
+      "x": 0.35,
+      "y": 1.0,
+      "h": 0.52,
+      "enter": "slide_up"
+     },
+     {
+      "name": "researcher2",
+      "x": 0.68,
+      "y": 0.98,
+      "h": 0.48
+     }
+    ],
+    "snow": true,
+    "opts": {}
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "Tenéis cámaras, un radar y una caseta en lo alto de la montaña.",
+   "vscene": {
+    "scene": "hescamp",
+    "actors": [],
+    "snow": true,
+    "opts": {}
+   },
+   "move": "orbit_left",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "montaña"
+    }
+   ]
+  },
+  {
+   "text": "Hace veinticinco grados bajo cero.",
+   "vscene": {
+    "scene": "hescamp",
+    "actors": [
+     {
+      "name": "researcher",
+      "kind": "bust",
+      "expr": "neutral",
+      "look": -0.3
+     }
+    ],
+    "snow": true,
+    "bg_blur": 5,
+    "opts": {}
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "cero"
+    }
+   ]
+  },
+  {
+   "text": "Esperáis noche tras noche. Y no pasa nada.",
+   "vscene": {
+    "scene": "hesinside",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "noche"
+    }
+   ]
+  },
+  {
+   "text": "Hasta que, la quinta noche, el radar emite un pitido.",
+   "vscene": {
+    "scene": "hesinside",
+    "actors": [],
+    "opts": {
+     "blip": true,
+     "zoom": 1.6,
+     "focus": [
+      0.5,
+      0.45
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "pitido"
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.56,
+     "y": 0.4,
+     "r": 0.08,
+     "word": "pitido"
+    }
+   ]
+  },
+  {
+   "text": "Sales corriendo afuera.",
+   "vscene": {
+    "scene": "hescamp",
+    "actors": [
+     {
+      "name": "researcher",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.55,
+      "view": "back",
+      "enter": "slide_up"
+     }
+    ],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.55,
+       0.3
+      ]
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "corriendo"
+    }
+   ]
+  },
+  {
+   "text": "Y ahí está. Una bola de luz amarilla, sobre el valle.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.5,
+       0.4
+      ]
+     ],
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.4
+     ]
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.4,
+     "r": 0.08,
+     "word": "luz"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "luz",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "No hace ningún ruido. No tiene alas. No es un avión.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.5,
+       0.4
+      ]
+     ]
+    }
+   },
+   "move": "orbit_left"
+  },
+  {
+   "text": "Tu compañero la fotografía una y otra vez.",
+   "vscene": {
+    "scene": "hescamp",
+    "actors": [
+     {
+      "name": "researcher2",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.52,
+      "view": "back"
+     }
+    ],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.5,
+       0.3
+      ]
+     ],
+     "camera": true
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "fotografía"
+    },
+    {
+     "type": "thump",
+     "word": "otra"
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "word": "fotografía"
+    }
+   ]
+  },
+  {
+   "text": "Entonces, la luz empieza a acercarse.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.5,
+       0.55
+      ]
+     ],
+     "near": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "acercarse"
+    }
+   ]
+  },
+  {
+   "text": "Cada vez más. Hacia vuestra caseta.",
+   "vscene": {
+    "scene": "hescamp",
+    "actors": [
+     {
+      "name": "researcher",
+      "kind": "bust",
+      "expr": "scared",
+      "look": 0.35
+     }
+    ],
+    "snow": true,
+    "bg_blur": 5,
+    "opts": {
+     "lights": [
+      [
+       0.5,
+       0.3
+      ]
+     ],
+     "near": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "caseta",
+     "offset": -0.4
+    }
+   ]
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.5,
+       0.55
+      ]
+     ],
+     "near": true,
+     "zoom": 1.4
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: sigues la luz a través de la nieve.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: le apuntas con el láser, a ver si reacciona.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver la parte dos.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Sigues la luz a través de la nieve",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Le apuntas con el láser",
+  "image": "cards/b.png"
+ }
+}

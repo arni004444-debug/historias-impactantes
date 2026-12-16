@@ -120,3 +120,5 @@ decide la Parte N+1" + hashtags (#historias #misterio #terror #historiasdemiedo 
   y haz push.
 - Borra del repo vídeos .mp4 de más de 3 días (ya están publicados) para que el repo no crezca.
 - Manda al usuario un resumen corto: qué se publicó, enlaces, votos de la parte anterior, cualquier fallo.
+
+- Hessdalen (escenas hesvalley, hescamp, hesinside, hescompass; personajes researcher, researcher2). QA de voz: `vc/bin/python qa.py <dirs>` compara cada beat con el guion.

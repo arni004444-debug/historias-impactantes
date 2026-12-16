@@ -1,0 +1,427 @@
+{
+ "story_id": "hessdalen",
+ "title": "Las luces del valle",
+ "subtitle": "HESSDALEN · 1984",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A: seguir la luz a través de la nieve.",
+   "vscene": {
+    "scene": "hescamp",
+    "actors": [
+     {
+      "name": "researcher",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.55,
+      "view": "back"
+     }
+    ],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.5,
+       0.3
+      ]
+     ],
+     "near": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "nieve"
+    }
+   ]
+  },
+  {
+   "text": "Bajas por la ladera con la linterna. La nieve te llega a las rodillas.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [
+     {
+      "name": "researcher",
+      "x": 0.5,
+      "y": 0.97,
+      "h": 0.5,
+      "view": "back",
+      "lantern": true
+     }
+    ],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.55,
+       0.45
+      ]
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "Bajas"
+    },
+    {
+     "type": "footsteps",
+     "word": "rodillas"
+    }
+   ]
+  },
+  {
+   "text": "La luz flota quieta sobre un lago helado.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.6,
+       0.62
+      ]
+     ],
+     "zoom": 1.5,
+     "focus": [
+      0.6,
+      0.65
+     ]
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Miras tu brújula… y la aguja gira sin parar.",
+   "vscene": {
+    "scene": "hescompass",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.5,
+     "r": 0.22,
+     "word": "aguja"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "gira",
+     "offset": -0.3
+    }
+   ]
+  },
+  {
+   "text": "De repente, la luz se divide en dos.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.5,
+       0.55
+      ],
+      [
+       0.7,
+       0.5
+      ]
+     ],
+     "zoom": 1.4,
+     "focus": [
+      0.6,
+      0.55
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "dos"
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "word": "divide"
+    }
+   ]
+  },
+  {
+   "text": "Y las dos se alejan a una velocidad imposible.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.2,
+       0.3
+      ],
+      [
+       0.9,
+       0.25
+      ]
+     ],
+     "trails": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "velocidad"
+    }
+   ]
+  },
+  {
+   "text": "Te quedas solo, en la oscuridad, temblando de frío.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [
+     {
+      "name": "researcher",
+      "kind": "bust",
+      "expr": "scared",
+      "look": 0.3
+     }
+    ],
+    "snow": true,
+    "bg_blur": 5,
+    "opts": {}
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "oscuridad"
+    }
+   ]
+  },
+  {
+   "text": "Al día siguiente, revisáis todo lo que habéis grabado.",
+   "vscene": {
+    "scene": "hesinside",
+    "actors": [],
+    "opts": {
+     "day": true
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "revisáis"
+    }
+   ]
+  },
+  {
+   "text": "Las fotos muestran la luz. El radar también la detectó.",
+   "vscene": {
+    "scene": "hesinside",
+    "actors": [],
+    "opts": {
+     "blip": true,
+     "photos": true,
+     "day": true
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.3,
+     "y": 0.72,
+     "r": 0.12,
+     "word": "fotos"
+    }
+   ],
+   "seed": 909
+  },
+  {
+   "text": "Así que no fue una ilusión. Era algo real.",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "hesinside",
+    "actors": [
+     {
+      "name": "researcher",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "day": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "real"
+    }
+   ]
+  },
+  {
+   "text": "Pero nadie sabe qué era.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "day": true
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Uno de los vecinos os cuenta que lleva viéndolas desde que era niño.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "day": true,
+     "zoom": 1.4,
+     "focus": [
+      0.4,
+      0.7
+     ]
+    }
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "Dice que a veces bajan hasta las casas… y siguen a los coches por la carretera.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.45,
+       0.66
+      ]
+     ],
+     "zoom": 1.4,
+     "focus": [
+      0.4,
+      0.7
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "carretera"
+    }
+   ]
+  },
+  {
+   "text": "Esa misma noche, otros vecinos también vieron la luz desde sus ventanas.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.3,
+       0.5
+      ]
+     ],
+     "zoom": 1.4,
+     "focus": [
+      0.3,
+      0.62
+     ]
+    }
+   },
+   "move": "truck_left"
+  },
+  {
+   "text": "Y uno de ellos asegura que su radio se llenó de interferencias justo cuando pasó.",
+   "vscene": {
+    "scene": "hesinside",
+    "actors": [],
+    "opts": {
+     "blip": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "crackle",
+     "word": "interferencias"
+    }
+   ]
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "hescamp",
+    "actors": [
+     {
+      "name": "researcher",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "snow": true,
+    "bg_blur": 5,
+    "opts": {}
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "La A: te quedas una noche más, solo, en el valle.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: llevas los datos a los científicos de la universidad.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Te quedas una noche más en el valle",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Llevas los datos a la universidad",
+  "image": "cards/b.png"
+ }
+}

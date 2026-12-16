@@ -1,0 +1,298 @@
+{
+ "story_id": "hessdalen",
+ "title": "Las luces del valle",
+ "subtitle": "HESSDALEN · 1984",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: llevar los datos a los científicos.",
+   "vscene": {
+    "scene": "hesinside",
+    "actors": [],
+    "opts": {
+     "day": true,
+     "photos": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "datos"
+    }
+   ]
+  },
+  {
+   "text": "En la universidad, estudian tus fotos y las lecturas del radar durante semanas.",
+   "vscene": {
+    "scene": "hesinside",
+    "actors": [
+     {
+      "name": "researcher2",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "day": true,
+     "photos": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Descubren que algunas luces iban a una velocidad enorme… sin hacer ningún ruido.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.2,
+       0.3
+      ],
+      [
+       0.9,
+       0.25
+      ]
+     ],
+     "trails": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "velocidad"
+    }
+   ]
+  },
+  {
+   "text": "Y que el campo magnético del valle cambiaba cuando aparecían.",
+   "vscene": {
+    "scene": "hescompass",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.5,
+     "r": 0.22,
+     "word": "magnético"
+    }
+   ]
+  },
+  {
+   "text": "Pero por más que lo intentan, no encuentran ninguna explicación.",
+   "vscene": {
+    "scene": "hesinside",
+    "actors": [
+     {
+      "name": "researcher",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "bg_blur": 5,
+    "opts": {
+     "day": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "explicación"
+    }
+   ]
+  },
+  {
+   "text": "El valle se convierte en el laboratorio natural más extraño del mundo.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.5,
+       0.35
+      ]
+     ]
+    }
+   },
+   "move": "crane_up"
+  },
+  {
+   "text": "Hoy, más de cuarenta años después, las luces siguen apareciendo.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.4,
+       0.35
+      ]
+     ]
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "En el valle hay una estación automática que vigila el cielo cada noche.",
+   "vscene": {
+    "scene": "hescamp",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "station": true
+    }
+   },
+   "move": "orbit_left",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "estación"
+    }
+   ]
+  },
+  {
+   "text": "Ha grabado cientos de luces. Blancas, amarillas, a veces rojas.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.3,
+       0.35
+      ],
+      [
+       0.6,
+       0.28
+      ],
+      [
+       0.8,
+       0.4
+      ]
+     ],
+     "colors": true
+    }
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "Unos científicos creen que es polvo y gas que brillan por la electricidad.",
+   "vscene": {
+    "scene": "hesinside",
+    "actors": [],
+    "opts": {
+     "blip": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Otros, que son reacciones de las rocas de la montaña.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "zoom": 1.4,
+     "focus": [
+      0.3,
+      0.55
+     ]
+    }
+   },
+   "move": "truck_left"
+  },
+  {
+   "text": "Pero nadie ha conseguido explicar cómo flotan… ni por qué parecen moverse con intención.",
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.5,
+       0.45
+      ]
+     ],
+     "near": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "intención"
+    }
+   ]
+  },
+  {
+   "text": "Es una historia real. Y esta noche, quizá, vuelvan a aparecer.",
+   "fx": [
+    {
+     "type": "title",
+     "text": "HESSDALEN · NORUEGA",
+     "word": "real",
+     "dur": 2.4
+    }
+   ],
+   "vscene": {
+    "scene": "hesvalley",
+    "actors": [],
+    "snow": true,
+    "opts": {
+     "lights": [
+      [
+       0.6,
+       0.35
+      ]
+     ]
+    }
+   },
+   "move": "dolly_out",
+   "strength": 1.2,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "aparecer",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

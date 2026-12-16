@@ -1,66 +1,36 @@
 {
  "current_story": {
-  "id": "oak-island",
-  "title": "El pozo del tesoro",
-  "subtitle": "OAK ISLAND · 1795",
+  "id": "hessdalen",
+  "title": "Las luces del valle",
+  "subtitle": "HESSDALEN · 1984",
   "parts_planned": 3,
+  "url_sha": "f78ce4fb2e65270e3c0601adf5280186f6e100b2",
   "part1": {
-   "folder": "stories/oak-island/p1",
-   "publish_at": "2026-12-15 14:00 Europe/Madrid",
+   "folder": "stories/hessdalen/p1",
+   "publish_at": "2026-12-16 21:30 Europe/Madrid",
    "options": {
-    "A": "Rompes la piedra y sigues cavando",
-    "B": "Sales del pozo cuanto antes"
-   },
-   "published": "2026-12-15 13:51",
-   "instagram": {
-    "media_id": "18432250888157663",
-    "comment_a": "17960590044301767",
-    "comment_b": "18389728276234828"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Sigues la luz a través de la nieve",
+    "B": "Le apuntas con el láser"
    }
   },
   "part2": {
    "folders": {
-    "A": "stories/oak-island/p2a",
-    "B": "stories/oak-island/p2b"
+    "A": "stories/hessdalen/p2a",
+    "B": "stories/hessdalen/p2b"
    },
-   "publish_at": "2026-12-15 21:30 Europe/Madrid",
+   "publish_at": "2026-12-17 14:00 Europe/Madrid",
    "options": {
-    "A": "Cavas un segundo pozo al lado",
-    "B": "Buscas el túnel en la playa"
-   },
-   "branch": "A",
-   "published": "2026-12-15 21:26",
-   "instagram": {
-    "media_id": "18071145062794647",
-    "comment_a": "18126405676975153",
-    "comment_b": "18057390269817372"
-   },
-   "winner": "B",
-   "votes": {
-    "A": 0,
-    "B": 2
+    "A": "Te quedas una noche más en el valle",
+    "B": "Llevas los datos a la universidad"
    }
   },
   "final": {
    "folders": {
-    "A": "stories/oak-island/p3a",
-    "B": "stories/oak-island/p3b"
+    "A": "stories/hessdalen/p3a",
+    "B": "stories/hessdalen/p3b"
    },
-   "publish_at": "2026-12-16 14:00 Europe/Madrid",
-   "branch": "B",
-   "published": "2026-12-16 13:52",
-   "instagram": {
-    "media_id": "18029230661926443"
-   }
-  },
-  "last_part_published": 3,
-  "finished": true
+   "publish_at": "2026-12-17 21:30 Europe/Madrid"
+  }
  },
  "finished_stories": [
   "mary-celeste",
@@ -170,24 +140,22 @@
   }
  ],
  "previous_story": {
-  "id": "roanoke",
-  "title": "La colonia perdida",
-  "subtitle": "ROANOKE · 1590",
+  "id": "oak-island",
+  "title": "El pozo del tesoro",
+  "subtitle": "OAK ISLAND · 1795",
   "parts_planned": 3,
-  "summary": "18 ago 1590: John White vuelve a Roanoke tras 3 años (guerra con España). Humo de noche, nadie responde. Huellas en la arena, 'CRO' tallado en un árbol, casas desmontadas y empalizada, sin la cruz de peligro acordada; 'CROATOAN' tallado en un poste (isla 80 km al sur). Cliffhanger: algo se mueve entre los árboles.",
-  "facts_for_next": "Los cofres de White estaban desenterrados y saqueados: libros rotos, mapas y cuadros podridos por la lluvia, su armadura oxidada. Una tormenta les impidió ir a Croatoan; perdieron anclas y White nunca volvió. Teorías: se unieron a los croatoan/hatteras, se fueron al interior, ataque, hambre, tormentas. Hallazgos arqueológicos posteriores (objetos ingleses en Hatteras) sin prueba definitiva. NO nombrar ni dibujar a la nieta bebé de White.",
   "part1": {
-   "folder": "stories/roanoke/p1",
-   "publish_at": "2026-12-13 21:30 Europe/Madrid",
+   "folder": "stories/oak-island/p1",
+   "publish_at": "2026-12-15 14:00 Europe/Madrid",
    "options": {
-    "A": "Entras en el bosque",
-    "B": "Buscas los cofres que White dejó enterrados"
+    "A": "Rompes la piedra y sigues cavando",
+    "B": "Sales del pozo cuanto antes"
    },
-   "published": "2026-12-13 21:26",
+   "published": "2026-12-15 13:51",
    "instagram": {
-    "media_id": "18227754133349317",
-    "comment_a": "18142695940634568",
-    "comment_b": "18124481288282496"
+    "media_id": "18432250888157663",
+    "comment_a": "17960590044301767",
+    "comment_b": "18389728276234828"
    },
    "winner": "A",
    "votes": {
@@ -196,43 +164,42 @@
     "rule": "sin votos -> A"
    }
   },
-  "last_part_published": 3,
   "part2": {
    "folders": {
-    "A": "stories/roanoke/p2a",
-    "B": "stories/roanoke/p2b"
+    "A": "stories/oak-island/p2a",
+    "B": "stories/oak-island/p2b"
    },
-   "publish_at": "2026-12-14 14:00 Europe/Madrid",
+   "publish_at": "2026-12-15 21:30 Europe/Madrid",
    "options": {
-    "A": "Convences al capitán de ir a Croatoan",
-    "B": "Volvéis a Inglaterra"
+    "A": "Cavas un segundo pozo al lado",
+    "B": "Buscas el túnel en la playa"
    },
    "branch": "A",
-   "published": "2026-12-14 13:51",
+   "published": "2026-12-15 21:26",
    "instagram": {
-    "media_id": "17995695204082799",
-    "comment_a": "18004666560052410",
-    "comment_b": "18103918205435981"
+    "media_id": "18071145062794647",
+    "comment_a": "18126405676975153",
+    "comment_b": "18057390269817372"
    },
-   "winner": "A",
+   "winner": "B",
    "votes": {
     "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "B": 2
    }
   },
   "final": {
    "folders": {
-    "A": "stories/roanoke/p3a",
-    "B": "stories/roanoke/p3b"
+    "A": "stories/oak-island/p3a",
+    "B": "stories/oak-island/p3b"
    },
-   "publish_at": "2026-12-14 21:30 Europe/Madrid",
-   "branch": "A",
-   "published": "2026-12-14 21:26",
+   "publish_at": "2026-12-16 14:00 Europe/Madrid",
+   "branch": "B",
+   "published": "2026-12-16 13:52",
    "instagram": {
-    "media_id": "18140670829801170"
+    "media_id": "18029230661926443"
    }
   },
+  "last_part_published": 3,
   "finished": true
  },
  "youtube_uploaded": [

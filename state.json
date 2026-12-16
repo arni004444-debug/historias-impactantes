@@ -40,6 +40,11 @@
     "media_id": "18071145062794647",
     "comment_a": "18126405676975153",
     "comment_b": "18057390269817372"
+   },
+   "winner": "B",
+   "votes": {
+    "A": 0,
+    "B": 2
    }
   },
   "final": {
@@ -47,13 +52,20 @@
     "A": "stories/oak-island/p3a",
     "B": "stories/oak-island/p3b"
    },
-   "publish_at": "2026-12-16 14:00 Europe/Madrid"
+   "publish_at": "2026-12-16 14:00 Europe/Madrid",
+   "branch": "B",
+   "published": "2026-12-16 13:52",
+   "instagram": {
+    "media_id": "18029230661926443"
+   }
   },
-  "last_part_published": 2
+  "last_part_published": 3,
+  "finished": true
  },
  "finished_stories": [
   "mary-celeste",
-  "roanoke"
+  "roanoke",
+  "oak-island"
  ],
  "schedule": [
   "14:00 Europe/Madrid",
@@ -149,6 +161,12 @@
    "url_sha": "3738886b264f852b9225aaaf3352419a015b296a",
    "path": "stories/oak-island/p2a/yt.mp4",
    "title": "El pozo del tesoro — Parte 2 | ¿Qué harías tú? 💰 #shorts"
+  },
+  {
+   "item": "oak-island p3b FINAL",
+   "url_sha": "3738886b264f852b9225aaaf3352419a015b296a",
+   "path": "stories/oak-island/p3b/yt.mp4",
+   "title": "El pozo del tesoro — FINAL | El misterio real de Oak Island 💰 #shorts"
   }
  ],
  "previous_story": {

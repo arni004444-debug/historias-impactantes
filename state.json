@@ -41,6 +41,12 @@
     "media_id": "17905720371612008",
     "comment_a": "18122187962175181",
     "comment_b": "17984468064132741"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "final": {
@@ -48,13 +54,22 @@
     "A": "stories/hessdalen/p3a",
     "B": "stories/hessdalen/p3b"
    },
-   "publish_at": "2026-12-17 21:30 Europe/Madrid"
-  }
+   "publish_at": "2026-12-17 21:30 Europe/Madrid",
+   "branch": "A",
+   "published": "2026-12-17 21:21",
+   "instagram": {
+    "media_id": "18121191287467969",
+    "comment_close": "18112845371321608"
+   }
+  },
+  "last_part_published": 3,
+  "finished": true
  },
  "finished_stories": [
   "mary-celeste",
   "roanoke",
-  "oak-island"
+  "oak-island",
+  "hessdalen"
  ],
  "schedule": [
   "14:00 Europe/Madrid",
@@ -162,6 +177,12 @@
    "url_sha": "f78ce4fb2e65270e3c0601adf5280186f6e100b2",
    "path": "stories/hessdalen/p2a/yt.mp4",
    "title": "Las luces del valle — Parte 2 | ¿Qué harías tú? 🌌 #shorts"
+  },
+  {
+   "item": "hessdalen p3a FINAL",
+   "url_sha": "f78ce4fb2e65270e3c0601adf5280186f6e100b2",
+   "path": "stories/hessdalen/p3a/yt.mp4",
+   "title": "Las luces del valle — FINAL | El misterio real de Hessdalen 🌌 #shorts"
   }
  ],
  "previous_story": {

@@ -1,69 +1,36 @@
 {
  "current_story": {
-  "id": "hessdalen",
-  "title": "Las luces del valle",
-  "subtitle": "HESSDALEN · 1984",
+  "id": "anticitera",
+  "title": "La máquina del naufragio",
+  "subtitle": "ANTICITERA · 1900",
   "parts_planned": 3,
-  "url_sha": "f78ce4fb2e65270e3c0601adf5280186f6e100b2",
+  "url_sha": "3a586c37dc7f8c3c5f0aee1d03262874c7e48b5e",
   "part1": {
-   "folder": "stories/hessdalen/p1",
-   "publish_at": "2026-12-16 21:30 Europe/Madrid",
+   "folder": "stories/anticitera/p1",
+   "publish_at": "2026-12-18 14:00 Europe/Madrid",
    "options": {
-    "A": "Sigues la luz a través de la nieve",
-    "B": "Le apuntas con el láser"
-   },
-   "published": "2026-12-16 21:21",
-   "instagram": {
-    "media_id": "18080839208770253",
-    "comment_a": "18201305593396718",
-    "comment_b": "17962032777295057"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Subes con el brazo de una estatua",
+    "B": "Te quedas a explorar el barco"
    }
   },
   "part2": {
    "folders": {
-    "A": "stories/hessdalen/p2a",
-    "B": "stories/hessdalen/p2b"
+    "A": "stories/anticitera/p2a",
+    "B": "stories/anticitera/p2b"
    },
-   "publish_at": "2026-12-17 14:00 Europe/Madrid",
+   "publish_at": "2026-12-18 21:30 Europe/Madrid",
    "options": {
-    "A": "Te quedas una noche más en el valle",
-    "B": "Llevas los datos a la universidad"
-   },
-   "branch": "A",
-   "published": "2026-12-17 13:52",
-   "instagram": {
-    "media_id": "17905720371612008",
-    "comment_a": "18122187962175181",
-    "comment_b": "17984468064132741"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Limpias el bronce tú mismo",
+    "B": "Llamas a los expertos"
    }
   },
   "final": {
    "folders": {
-    "A": "stories/hessdalen/p3a",
-    "B": "stories/hessdalen/p3b"
+    "A": "stories/anticitera/p3a",
+    "B": "stories/anticitera/p3b"
    },
-   "publish_at": "2026-12-17 21:30 Europe/Madrid",
-   "branch": "A",
-   "published": "2026-12-17 21:21",
-   "instagram": {
-    "media_id": "18121191287467969",
-    "comment_close": "18112845371321608"
-   }
-  },
-  "last_part_published": 3,
-  "finished": true
+   "publish_at": "2026-12-19 14:00 Europe/Madrid"
+  }
  },
  "finished_stories": [
   "mary-celeste",
@@ -186,22 +153,23 @@
   }
  ],
  "previous_story": {
-  "id": "oak-island",
-  "title": "El pozo del tesoro",
-  "subtitle": "OAK ISLAND · 1795",
+  "id": "hessdalen",
+  "title": "Las luces del valle",
+  "subtitle": "HESSDALEN · 1984",
   "parts_planned": 3,
+  "url_sha": "f78ce4fb2e65270e3c0601adf5280186f6e100b2",
   "part1": {
-   "folder": "stories/oak-island/p1",
-   "publish_at": "2026-12-15 14:00 Europe/Madrid",
+   "folder": "stories/hessdalen/p1",
+   "publish_at": "2026-12-16 21:30 Europe/Madrid",
    "options": {
-    "A": "Rompes la piedra y sigues cavando",
-    "B": "Sales del pozo cuanto antes"
+    "A": "Sigues la luz a través de la nieve",
+    "B": "Le apuntas con el láser"
    },
-   "published": "2026-12-15 13:51",
+   "published": "2026-12-16 21:21",
    "instagram": {
-    "media_id": "18432250888157663",
-    "comment_a": "17960590044301767",
-    "comment_b": "18389728276234828"
+    "media_id": "18080839208770253",
+    "comment_a": "18201305593396718",
+    "comment_b": "17962032777295057"
    },
    "winner": "A",
    "votes": {
@@ -212,37 +180,39 @@
   },
   "part2": {
    "folders": {
-    "A": "stories/oak-island/p2a",
-    "B": "stories/oak-island/p2b"
+    "A": "stories/hessdalen/p2a",
+    "B": "stories/hessdalen/p2b"
    },
-   "publish_at": "2026-12-15 21:30 Europe/Madrid",
+   "publish_at": "2026-12-17 14:00 Europe/Madrid",
    "options": {
-    "A": "Cavas un segundo pozo al lado",
-    "B": "Buscas el túnel en la playa"
+    "A": "Te quedas una noche más en el valle",
+    "B": "Llevas los datos a la universidad"
    },
    "branch": "A",
-   "published": "2026-12-15 21:26",
+   "published": "2026-12-17 13:52",
    "instagram": {
-    "media_id": "18071145062794647",
-    "comment_a": "18126405676975153",
-    "comment_b": "18057390269817372"
+    "media_id": "17905720371612008",
+    "comment_a": "18122187962175181",
+    "comment_b": "17984468064132741"
    },
-   "winner": "B",
+   "winner": "A",
    "votes": {
     "A": 0,
-    "B": 2
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "final": {
    "folders": {
-    "A": "stories/oak-island/p3a",
-    "B": "stories/oak-island/p3b"
+    "A": "stories/hessdalen/p3a",
+    "B": "stories/hessdalen/p3b"
    },
-   "publish_at": "2026-12-16 14:00 Europe/Madrid",
-   "branch": "B",
-   "published": "2026-12-16 13:52",
+   "publish_at": "2026-12-17 21:30 Europe/Madrid",
+   "branch": "A",
+   "published": "2026-12-17 21:21",
    "instagram": {
-    "media_id": "18029230661926443"
+    "media_id": "18121191287467969",
+    "comment_close": "18112845371321608"
    }
   },
   "last_part_published": 3,

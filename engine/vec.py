@@ -3384,6 +3384,610 @@ def sc_hescompass(ctx, t, o):
 
 SCENES_HV = {"hesvalley": sc_hesvalley, "hescamp": sc_hescamp, "hesinside": sc_hesinside, "hescompass": sc_hescompass}
 
+# ------------------------------------------------------------------ Antikythera scenes
+def _diver(ctx, x, y, s, t, arm=False, hose=True, modern=False):
+    """Standard-dress sponge diver (copper helmet, canvas suit). (x,y) = feet."""
+    sw = math.sin(t * 1.2) * 4 * s
+    ctx.save()
+    ctx.translate(x, y + sw)
+    ctx.scale(s, s)
+    if hose and not modern:
+        ctx.set_line_width(10)
+        ctx.set_source_rgba(0.12, 0.12, 0.12, 0.9)
+        ctx.move_to(20, -330)
+        ctx.curve_to(80, -500, -40, -800, 40 + math.sin(t) * 30, -1400)
+        ctx.stroke()
+    suit = hexc("2a3a4a") if modern else hexc("b5aa8e")
+    suit2 = mix(suit, (0, 0, 0, 1), 0.35)
+    # legs and weighted boots
+    for dx in (-38, 38):
+        rrect(ctx, dx - 30, -150, 60, 140, 20)
+        fill(ctx, lin(dx - 30, 0, dx + 30, 0, [(0, suit), (1, suit2)]))
+        rrect(ctx, dx - 40, -22, 84 if dx > 0 else 80, 30, 10)
+        fill(ctx, hexc("2b2620") if not modern else hexc("111111"))
+    # body
+    rrect(ctx, -80, -330, 160, 200, 50)
+    fill(ctx, lin(-80, 0, 80, 0, [(0, suit), (1, suit2)]))
+    ctx.set_line_width(3)
+    ctx.set_source_rgba(0, 0, 0, 0.18)
+    for k in range(3):
+        ctx.move_to(-60, -280 + k * 50)
+        ctx.curve_to(-20, -270 + k * 50, 20, -270 + k * 50, 60, -280 + k * 50)
+    ctx.stroke()
+    if modern:
+        rrect(ctx, -60, -340, 120, 160, 20)
+        fill(ctx, hexc("8b95a3"))
+    # weight on chest (old dress)
+    if not modern:
+        rrect(ctx, -50, -300, 100, 50, 8)
+        fill(ctx, hexc("4a4a4a"))
+    # arms
+    ang = -0.6 if arm else 0.25
+    for side in (-1, 1):
+        ctx.save()
+        ctx.translate(side * 75, -310)
+        ctx.rotate(side * (0.25 if side < 0 else ang))
+        rrect(ctx, -24, 0, 48, 150, 22)
+        fill(ctx, lin(-24, 0, 24, 0, [(0, suit), (1, suit2)]))
+        ctx.arc(0, 158, 22, 0, TAU)
+        fill(ctx, hexc("3a3028"))
+        ctx.restore()
+    if arm:
+        # the bronze statue arm held up
+        ctx.save()
+        ctx.translate(125, -440)
+        ctx.rotate(-0.5)
+        rrect(ctx, -22, -150, 44, 190, 20)
+        fill(ctx, lin(-22, 0, 22, 0, [(0, hexc("6f8a5a")), (0.5, hexc("4c6a44")), (1, hexc("2c4030"))]))
+        for k in range(4):
+            rrect(ctx, -20 + k * 11, -195, 9, 50, 4)
+            fill(ctx, hexc("4c6a44"))
+        ctx.restore()
+    # helmet
+    if modern:
+        ellipse(ctx, 0, -380, 55, 60)
+        fill(ctx, hexc("15181d"))
+        rrect(ctx, -40, -405, 80, 40, 14)
+        fill(ctx, (0.6, 0.8, 0.95, 0.7))
+    else:
+        rrect(ctx, -95, -360, 190, 50, 14)
+        fill(ctx, lin(-95, 0, 95, 0, [(0, hexc("d99a5a")), (1, hexc("8a5328"))]))
+        ctx.arc(0, -430, 92, 0, TAU)
+        fill(ctx, rad(-30, -460, 10, 110, [(0, hexc("f4c08a")), (0.5, hexc("c27a3e")), (1, hexc("6e3e1a"))]))
+        for px, py, pr in ((0, -430, 40), (-70, -440, 22), (70, -440, 22)):
+            ctx.arc(px, py, pr + 8, 0, TAU)
+            fill(ctx, hexc("a8a8a8"))
+            ctx.arc(px, py, pr, 0, TAU)
+            fill(ctx, (0.15, 0.25, 0.3, 0.9))
+            ctx.arc(px - pr * 0.3, py - pr * 0.3, pr * 0.25, 0, TAU)
+            fill(ctx, (1, 1, 1, 0.35))
+        ctx.set_line_width(5)
+        ctx.set_source_rgba(0.6, 0.6, 0.6, 1)
+        ctx.move_to(-22, -430)
+        ctx.line_to(22, -430)
+        ctx.move_to(0, -452)
+        ctx.line_to(0, -408)
+        ctx.stroke()
+    ctx.restore()
+
+
+def _caique(ctx, cx, wl, s, t, diver=False, arm=False):
+    """Small Greek sponge boat."""
+    rock = math.sin(t * 1.3) * 0.04
+    ctx.save()
+    ctx.translate(cx, wl + math.sin(t * 1.1) * 8)
+    ctx.rotate(rock)
+    ctx.scale(s, s)
+    # mast and lowered sail
+    ctx.rectangle(-12, -620, 24, 620)
+    fill(ctx, hexc("5a3a1e"))
+    ctx.set_line_width(4)
+    ctx.set_source_rgba(0.15, 0.1, 0.05, 0.9)
+    ctx.move_to(0, -600)
+    ctx.line_to(-330, -40)
+    ctx.move_to(0, -600)
+    ctx.line_to(330, -40)
+    ctx.stroke()
+    rrect(ctx, -200, -170, 400, 40, 16)
+    fill(ctx, hexc("e8dcc0"))
+    # hull
+    ctx.move_to(-380, -60)
+    ctx.curve_to(-200, -40, 200, -40, 400, -90)
+    ctx.curve_to(360, 40, 200, 90, 0, 95)
+    ctx.curve_to(-220, 90, -360, 40, -380, -60)
+    ctx.close_path()
+    fill(ctx, lin(0, -80, 0, 95, [(0, hexc("2f6f9a")), (0.35, hexc("2f6f9a")), (0.36, hexc("f2efe6")), (0.5, hexc("f2efe6")), (0.51, hexc("b8432f")), (1, hexc("7a2a1c"))]))
+    ctx.set_line_width(6)
+    ctx.set_source_rgba(0.1, 0.06, 0.03, 0.8)
+    ctx.move_to(-380, -60)
+    ctx.curve_to(-200, -40, 200, -40, 400, -90)
+    ctx.stroke()
+    # eye on the bow
+    ellipse(ctx, 300, -30, 22, 12)
+    fill(ctx, hexc("f2efe6"))
+    ctx.arc(300, -30, 7, 0, TAU)
+    fill(ctx, hexc("1d2433"))
+    # air pump wheel
+    ctx.arc(-150, -110, 45, 0, TAU)
+    ctx.set_line_width(10)
+    ctx.set_source_rgba(0.25, 0.25, 0.28, 1)
+    ctx.stroke()
+    a = t * 3
+    ctx.move_to(-150, -110)
+    ctx.line_to(-150 + math.cos(a) * 45, -110 + math.sin(a) * 45)
+    ctx.stroke()
+    ctx.restore()
+    if diver:
+        _diver(ctx, cx + 80 * s, wl - 50 * s, s * 0.9, t, arm=arm, hose=False)
+
+
+def sc_antsea(ctx, t, o):
+    storm = o.get("storm")
+    if storm:
+        sky(ctx, hexc("1c232e"), hexc("5d6b7e"), H * 0.52)
+        clouds(ctx, t, 200, 8, (0.12, 0.14, 0.18, 0.92), 12, 1.6, 71.0)
+        if (t % 4.0) < 0.12:
+            ctx.rectangle(0, 0, W, H)
+            fill(ctx, (1, 1, 1, 0.35))
+    else:
+        sky(ctx, hexc("1f4f80"), hexc("b9d0e0"), H * 0.52)
+        glow(ctx, W * 0.8, H * 0.12, 300, hexc("fff4d0"), 0.6)
+        clouds(ctx, t, 260, 5, (1, 1, 1, 0.55), 10, 1.0, 72.0)
+    # Antikythera: rocky island on the left, terraced brown slopes
+    pts = [(-40, H * 0.53), (W * 0.05, H * 0.38), (W * 0.18, H * 0.33), (W * 0.3, H * 0.4), (W * 0.42, H * 0.47), (W * 0.5, H * 0.53)]
+    poly(ctx, pts)
+    fill(ctx, lin(0, H * 0.33, 0, H * 0.53, [(0, hexc("8a7a5e") if not storm else hexc("4a4436")), (1, hexc("5a4c38") if not storm else hexc("2a261e"))]))
+    rnd = np.random.default_rng(12)
+    for k in range(14):
+        x, y = W * (0.02 + rnd.random() * 0.42), H * (0.42 + rnd.random() * 0.1)
+        ellipse(ctx, x, y, 20 + rnd.random() * 20, 8)
+        fill(ctx, (0.25, 0.3, 0.18, 0.6))
+    sea(ctx, t, H * 0.52, [hexc("2f6f9a"), hexc("1c4d72"), hexc("0d2c48")] if not storm else [hexc("3b5268"), hexc("24384c"), hexc("111e2c")], amp=26 if storm else 12, bands=7, speed=1.5 if storm else 0.7)
+    if o.get("boats"):
+        for k, (bx, bs) in enumerate([(0.25, 0.25), (0.78, 0.3)]):
+            _caique(ctx, W * bx + math.sin(t * 0.2 + k) * 15, H * 0.58, bs, t + k)
+    _caique(ctx, W * 0.55, H * 0.7, 0.75, t, diver=o.get("diver"), arm=o.get("arm"))
+    if o.get("splash"):
+        ph = (t * 0.6) % 1.0
+        for k in range(26):
+            a = math.pi + k * math.pi / 25
+            r = 60 + ph * 220
+            ctx.arc(W * 0.85 + math.cos(a) * r * 0.8, H * 0.78 + math.sin(a) * r * 0.6, 10 * (1 - ph) + 3, 0, TAU)
+            ctx.set_source_rgba(0.92, 0.97, 1, 0.8 * (1 - ph))
+            ctx.fill()
+    if storm:
+        ctx.set_line_width(3)
+        for k in range(80):
+            x = (k * 137 + t * 900) % (W + 200) - 100
+            y = (k * 251 + t * 1600) % H
+            ctx.move_to(x, y)
+            ctx.line_to(x - 18, y + 50)
+            ctx.set_source_rgba(0.8, 0.85, 0.95, 0.25)
+            ctx.stroke()
+
+
+def _statue_lying(ctx, x, y, s, bronze, rot=0.0):
+    col = [hexc("4c6a44"), hexc("2c4030")] if bronze else [hexc("e8e2d4"), hexc("a8a294")]
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(rot)
+    ctx.scale(s, s)
+    g = lin(0, -40, 0, 40, [(0, col[0]), (1, col[1])])
+    ellipse(ctx, -170, -4, 44, 40)          # head
+    fill(ctx, g)
+    rrect(ctx, -130, -46, 170, 84, 36)       # torso
+    fill(ctx, g)
+    rrect(ctx, 30, -40, 190, 34, 16)         # legs
+    fill(ctx, g)
+    rrect(ctx, 30, 2, 200, 34, 16)
+    fill(ctx, g)
+    rrect(ctx, -110, -70, 140, 26, 12)       # arm
+    fill(ctx, g)
+    ctx.restore()
+
+
+def sc_antunder(ctx, t, o):
+    d = o.get("depth", 0.6)
+    top = mix(hexc("3f9ac4"), hexc("0b2a44"), d)
+    bot = mix(hexc("0e4a6e"), hexc("020b16"), d)
+    if o.get("modern"):
+        top, bot = hexc("2a7fae"), hexc("06243c")
+    sky(ctx, top, bot, H)
+    # light rays
+    for k in range(6):
+        x = W * (0.1 + k * 0.17) + math.sin(t * 0.3 + k) * 30
+        poly(ctx, [(x, 0), (x + 70, 0), (x + 220, H * 0.9), (x + 120, H * 0.9)])
+        ctx.set_source_rgba(0.7, 0.9, 1, 0.08 * (1 - d * 0.7))
+        ctx.fill()
+    # sea floor
+    if d > 0.5:
+        ctx.move_to(-40, H * 0.72)
+        for i in range(12):
+            ctx.line_to(i * W / 11, H * (0.72 + 0.02 * math.sin(i * 1.7)))
+        ctx.line_to(W + 40, H * 0.72)
+        ctx.line_to(W + 40, H + 20)
+        ctx.line_to(-40, H + 20)
+        ctx.close_path()
+        fill(ctx, lin(0, H * 0.7, 0, H, [(0, mix(hexc("b6a27a"), bot, 0.45)), (1, mix(hexc("6e5c3e"), bot, 0.5))]))
+        rnd = np.random.default_rng(4)
+        for k in range(10):
+            x = rnd.random() * W
+            ellipse(ctx, x, H * (0.74 + rnd.random() * 0.2), 60 + rnd.random() * 60, 22)
+            fill(ctx, mix(hexc("5b5a4c"), bot, 0.4))
+        # posidonia
+        for k in range(16):
+            x = (k * 83) % W
+            ctx.move_to(x, H * 0.76)
+            ctx.curve_to(x + math.sin(t + k) * 30, H * 0.7, x - 10, H * 0.66, x + math.sin(t * 1.3 + k) * 40, H * 0.62)
+            ctx.set_line_width(6)
+            ctx.set_source_rgba(0.2, 0.4, 0.25, 0.6)
+            ctx.stroke()
+    if o.get("wreck"):
+        cx, cy = W * 0.55, H * 0.78
+        for k in range(8):
+            ctx.save()
+            ctx.translate(cx - 360 + k * 100, cy)
+            ctx.rotate(-0.15 + k * 0.04)
+            rrect(ctx, -12, -220 + (k % 3) * 40, 24, 230 - (k % 3) * 40, 8)
+            fill(ctx, mix(hexc("4a3420"), bot, 0.35))
+            ctx.restore()
+        rrect(ctx, cx - 420, cy - 20, 840, 30, 10)
+        fill(ctx, mix(hexc("3a2817"), bot, 0.35))
+        # amphorae
+        rnd = np.random.default_rng(8)
+        for k in range(14):
+            ax, ay = cx - 450 + rnd.random() * 900, cy + 20 + rnd.random() * 120
+            ctx.save()
+            ctx.translate(ax, ay)
+            ctx.rotate(1.2 + rnd.random() * 0.8)
+            ctx.move_to(0, -60)
+            ctx.curve_to(40, -40, 40, 40, 0, 70)
+            ctx.curve_to(-40, 40, -40, -40, 0, -60)
+            fill(ctx, mix(hexc("b8643a"), bot, 0.35))
+            rrect(ctx, -8, -90, 16, 34, 5)
+            fill(ctx, mix(hexc("9a5030"), bot, 0.35))
+            ctx.restore()
+    if o.get("statues"):
+        _statue_lying(ctx, W * 0.3, H * 0.83, 1.25, True, 0.1)
+        _statue_lying(ctx, W * 0.72, H * 0.79, 1.1, False, -0.15)
+        _statue_lying(ctx, W * 0.5, H * 0.92, 1.0, True, 0.25)
+    if o.get("coin"):
+        g = 0.6 + 0.4 * abs(math.sin(t * 3))
+        glow(ctx, W * 0.62, H * 0.82, 70, hexc("ffd87a"), 0.7 * g)
+        ellipse(ctx, W * 0.62, H * 0.82, 18, 12)
+        fill(ctx, hexc("d9b44a"))
+    if o.get("diver"):
+        dx = W * (0.42 if d > 0.5 else 0.5)
+        dy = H * (0.86 if d > 0.5 else 0.7) - (0 if d > 0.5 else math.sin(t * 0.5) * 30)
+        _diver(ctx, dx, dy, 0.75, t, arm=o.get("arm"), modern=o.get("modern"))
+        for k in range(10):
+            ph = (t * 0.5 + k * 0.1) % 1.0
+            ctx.arc(dx + 30 + math.sin(t * 3 + k) * 10, dy - 380 * 0.75 - ph * 700, 6 + 8 * ph, 0, TAU)
+            ctx.set_source_rgba(0.85, 0.95, 1, 0.6 * (1 - ph))
+            ctx.stroke() if False else ctx.fill()
+    if o.get("silt"):
+        for k in range(30):
+            ellipse(ctx, W * 0.4 + math.sin(k) * 260 + t * 8, H * 0.82 - (k % 6) * 25, 90, 40)
+            ctx.set_source_rgba(0.7, 0.62, 0.45, 0.08)
+            ctx.fill()
+    # floating particles
+    rnd = np.random.default_rng(3)
+    for k in range(60):
+        x = (rnd.random() * W + t * 10) % W
+        y = (rnd.random() * H - t * 15) % H
+        ctx.arc(x, y, 2, 0, TAU)
+        ctx.set_source_rgba(0.85, 0.95, 1, 0.3)
+        ctx.fill()
+    if o.get("dark"):
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, rad(W * 0.5, H * 0.75, 200, 1100, [(0, (0, 0, 0, 0)), (1, (0, 0.02, 0.05, 0.75))]))
+
+
+def sc_anthelmet(ctx, t, o):
+    """Close-up through the front glass of the copper helmet."""
+    sky(ctx, hexc("0b2a44"), hexc("020b16"), H)
+    for k in range(40):
+        ph = (t * 0.6 + k * 0.025) % 1.0
+        ctx.arc(W * (0.2 + (k * 0.37) % 0.6), H * (1 - ph), 5 + 10 * ph, 0, TAU)
+        ctx.set_source_rgba(0.85, 0.95, 1, 0.4 * (1 - ph))
+        ctx.fill()
+    cx, cy = W * 0.5, H * 0.5
+    ctx.arc(cx, cy, 470, 0, TAU)
+    fill(ctx, rad(cx - 150, cy - 200, 50, 520, [(0, hexc("f4c08a")), (0.5, hexc("c27a3e")), (1, hexc("5e3416"))]))
+    for k in range(8):
+        a = k * TAU / 8
+        ctx.arc(cx + math.cos(a) * 330, cy + math.sin(a) * 330, 16, 0, TAU)
+        fill(ctx, hexc("a8a8a8"))
+    ctx.arc(cx, cy, 280, 0, TAU)
+    fill(ctx, hexc("b0b0b0"))
+    ctx.arc(cx, cy, 250, 0, TAU)
+    fill(ctx, hexc("0c1a22"))
+    # face behind the glass
+    ctx.save()
+    ctx.arc(cx, cy, 250, 0, TAU)
+    ctx.clip()
+    sc = o.get("scared")
+    ellipse(ctx, cx, cy + 30, 150, 190)
+    fill(ctx, lin(cx - 150, 0, cx + 150, 0, [(0, hexc("d9a27a")), (1, hexc("9a6a48"))]))
+    ctx.rectangle(cx - 160, cy - 200, 320, 90)
+    fill(ctx, hexc("2a1c14"))
+    blink = 1.0 if (t % 3.2) > 0.12 else 0.1
+    for side in (-1, 1):
+        ex, ey = cx + side * 58, cy - 10
+        ellipse(ctx, ex, ey, 30, (26 if sc else 18) * blink)
+        fill(ctx, hexc("f4f0ea"))
+        ctx.arc(ex + math.sin(t * 2) * 4, ey, 13 * blink, 0, TAU)
+        fill(ctx, hexc("3a2616"))
+        ctx.move_to(ex - 34, ey - (42 if sc else 34))
+        ctx.line_to(ex + 30, ey - (50 if sc else 36) + side * 6 * (1 if sc else 0))
+        ctx.set_line_width(9)
+        ctx.set_source_rgba(0.16, 0.1, 0.06, 1)
+        ctx.stroke()
+    # moustache and mouth
+    ctx.move_to(cx - 70, cy + 80)
+    ctx.curve_to(cx - 30, cy + 60, cx + 30, cy + 60, cx + 70, cy + 80)
+    ctx.curve_to(cx + 30, cy + 75, cx - 30, cy + 75, cx - 70, cy + 80)
+    fill(ctx, hexc("2a1c14"))
+    if sc:
+        ellipse(ctx, cx, cy + 118, 22, 28)
+        fill(ctx, hexc("3a1612"))
+    else:
+        ctx.move_to(cx - 30, cy + 115)
+        ctx.line_to(cx + 30, cy + 115)
+        ctx.set_line_width(6)
+        ctx.set_source_rgba(0.35, 0.15, 0.12, 1)
+        ctx.stroke()
+    ctx.restore()
+    # glass reflection + condensation
+    ctx.arc(cx, cy, 250, 0, TAU)
+    fill(ctx, (0.3, 0.6, 0.8, 0.12))
+    ctx.arc(cx - 90, cy - 110, 70, 0, TAU)
+    fill(ctx, (1, 1, 1, 0.12))
+    ctx.set_line_width(8)
+    ctx.set_source_rgba(0.75, 0.75, 0.75, 1)
+    ctx.move_to(cx - 250, cy)
+    ctx.line_to(cx + 250, cy)
+    ctx.move_to(cx, cy - 250)
+    ctx.line_to(cx, cy + 250)
+    ctx.stroke()
+
+
+def _lump(ctx, x, y, s, t, cracked=False):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    halves = [(-1, -0.06), (1, 0.06)] if cracked else [(0, 0)]
+    for side, rot in halves:
+        ctx.save()
+        ctx.translate(side * 40, 0)
+        ctx.rotate(rot)
+        if cracked:
+            ctx.rectangle(-170 if side < 0 else 0, -120, 170, 240)
+            ctx.clip()
+        poly(ctx, [(-160, -80), (-90, -115), (20, -105), (150, -90), (170, 0), (140, 95), (10, 110), (-120, 100), (-170, 20)])
+        fill(ctx, rad(-40, -40, 10, 220, [(0, hexc("7a9a6a")), (0.6, hexc("4c6a50")), (1, hexc("2c3e30"))]))
+        rnd = np.random.default_rng(6)
+        for k in range(30):
+            ellipse(ctx, -150 + rnd.random() * 300, -90 + rnd.random() * 180, 6 + rnd.random() * 10, 4 + rnd.random() * 6)
+            fill(ctx, (0.55, 0.68, 0.5, 0.5))
+        ctx.restore()
+    if cracked:
+        # inner face: bronze gear revealed
+        gx, gy = 0, 0
+        r = 62
+        ctx.save()
+        ctx.translate(gx, gy)
+        ctx.rotate(0.15)
+        for k in range(36):
+            a = k * TAU / 36
+            ctx.save()
+            ctx.rotate(a)
+            ctx.rectangle(r - 2, -5, 14, 10)
+            fill(ctx, hexc("b98a4a"))
+            ctx.restore()
+        ctx.arc(0, 0, r, 0, TAU)
+        fill(ctx, lin(-r, 0, r, 0, [(0, hexc("d6a65e")), (1, hexc("8a5f2a"))]))
+        for k in range(4):
+            ctx.save()
+            ctx.rotate(k * TAU / 4 + 0.4)
+            rrect(ctx, 14, -12, 36, 24, 8)
+            fill(ctx, hexc("3a4a36"))
+            ctx.restore()
+        ctx.arc(0, 0, 10, 0, TAU)
+        fill(ctx, hexc("5a3a1c"))
+        ctx.restore()
+        glow(ctx, 0, 0, 160, hexc("ffd18a"), 0.3)
+    ctx.restore()
+
+
+def sc_antmuseum(ctx, t, o):
+    """National Museum storeroom, Athens 1902."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("4a3d2e")), (1, hexc("2e251b"))]))
+    # tall window with sunbeam
+    wx = W * 0.62
+    rrect(ctx, wx, H * 0.06, 300, 520, 150)
+    fill(ctx, lin(0, H * 0.06, 0, H * 0.35, [(0, hexc("bfe0f4")), (1, hexc("f4f0e0"))]))
+    ctx.set_line_width(10)
+    ctx.set_source_rgba(0.35, 0.28, 0.2, 1)
+    ctx.move_to(wx + 150, H * 0.06)
+    ctx.line_to(wx + 150, H * 0.06 + 520)
+    ctx.move_to(wx, H * 0.2)
+    ctx.line_to(wx + 300, H * 0.2)
+    ctx.stroke()
+    poly(ctx, [(wx, H * 0.33), (wx + 300, H * 0.33), (W * 0.65, H * 0.62), (W * 0.2, H * 0.62)])
+    ctx.set_source_rgba(1, 0.85, 0.55, 0.07 + 0.02 * math.sin(t))
+    ctx.fill()
+    # shelves with amphorae and fragments
+    for row in range(3):
+        y = H * (0.12 + row * 0.14)
+        ctx.rectangle(-10, y, W * 0.55, 16)
+        fill(ctx, hexc("5a3e24"))
+        for k in range(5):
+            x = 40 + k * 110 + (row % 2) * 40
+            ctx.move_to(x, y)
+            ctx.curve_to(x - 40, y - 30, x - 40, y - 90, x, y - 110)
+            ctx.curve_to(x + 40, y - 90, x + 40, y - 30, x, y)
+            fill(ctx, hexc("b8643a") if (k + row) % 2 else hexc("9a8a70"))
+    # marble bust on a column (right)
+    px = W * 0.86
+    rrect(ctx, px - 70, H * 0.42, 140, H * 0.3, 6)
+    fill(ctx, lin(px - 70, 0, px + 70, 0, [(0, hexc("e6dfd0")), (1, hexc("b5ac98"))]))
+    for k in range(4):
+        ctx.rectangle(px - 55 + k * 35, H * 0.43, 6, H * 0.28)
+        fill(ctx, (0, 0, 0, 0.08))
+    rrect(ctx, px - 90, H * 0.4, 180, 30, 6)
+    fill(ctx, hexc("d6cdb9"))
+    ctx.move_to(px - 110, H * 0.4)
+    ctx.curve_to(px - 100, H * 0.33, px - 50, H * 0.31, px, H * 0.31)
+    ctx.curve_to(px + 50, H * 0.31, px + 100, H * 0.33, px + 110, H * 0.4)
+    fill(ctx, lin(px - 110, 0, px + 110, 0, [(0, hexc("f4efe4")), (1, hexc("c9c1ae"))]))
+    rrect(ctx, px - 22, H * 0.28, 44, 50, 10)
+    fill(ctx, hexc("e6dfd0"))
+    ellipse(ctx, px, H * 0.245, 52, 64)
+    fill(ctx, lin(px - 52, 0, px + 52, 0, [(0, hexc("f6f1e7")), (1, hexc("c4bba6"))]))
+    for k in range(7):
+        ctx.arc(px - 48 + k * 16, H * 0.215 - abs(3 - k) * 3, 14, 0, TAU)
+        fill(ctx, hexc("e2dac8"))
+    ctx.move_to(px - 4, H * 0.24)
+    ctx.line_to(px - 12, H * 0.26)
+    ctx.line_to(px - 2, H * 0.262)
+    ctx.set_line_width(3)
+    ctx.set_source_rgba(0.5, 0.45, 0.38, 0.6)
+    ctx.stroke()
+    # table with the lump
+    ty = H * 0.72
+    rrect(ctx, W * 0.08, ty, W * 0.84, 40, 8)
+    fill(ctx, lin(0, ty, 0, ty + 40, [(0, hexc("7a5532")), (1, hexc("4a3018"))]))
+    for x in (W * 0.12, W * 0.86):
+        ctx.rectangle(x, ty + 40, 30, H * 0.3)
+        fill(ctx, hexc("4a3018"))
+    rrect(ctx, W * 0.25, ty - 22, W * 0.5, 24, 6)
+    fill(ctx, hexc("e8e0cc"))
+    _lump(ctx, W * 0.5, H * 0.67, 0.8, t, cracked=o.get("cracked"))
+    # small labelled fragments next to it
+    for k, x in enumerate((0.3, 0.68)):
+        ellipse(ctx, W * x, ty - 18, 40, 20)
+        fill(ctx, hexc("5a7a5a"))
+    if o.get("lamp"):
+        lx, ly = W * 0.2, H * 0.6
+        rrect(ctx, lx - 30, ly, 60, 80, 10)
+        fill(ctx, hexc("2a2620"))
+        fl = 0.9 + 0.1 * math.sin(t * 8)
+        glow(ctx, lx, ly - 30, 260 * fl, hexc("ffcf7a"), 0.5)
+        ellipse(ctx, lx, ly - 30, 30, 45)
+        fill(ctx, (1, 0.92, 0.7, 0.9))
+        # tools
+        ctx.set_line_width(8)
+        ctx.set_source_rgba(0.3, 0.3, 0.32, 1)
+        ctx.move_to(W * 0.62, ty - 30)
+        ctx.line_to(W * 0.74, ty - 50)
+        ctx.stroke()
+    # dust motes in the sunbeam
+    for k in range(30):
+        x = W * 0.3 + ((k * 97 + t * 12) % (W * 0.4))
+        y = H * 0.35 + ((k * 53 + t * 6) % (H * 0.25))
+        ctx.arc(x, y, 2, 0, TAU)
+        ctx.set_source_rgba(1, 1, 0.9, 0.35)
+        ctx.fill()
+
+
+def _gear(ctx, x, y, r, n, a, col, col2):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(a)
+    for k in range(n):
+        ctx.save()
+        ctx.rotate(k * TAU / n)
+        poly(ctx, [(r - 2, -r * 0.06), (r + r * 0.1, -r * 0.025), (r + r * 0.1, r * 0.025), (r - 2, r * 0.06)])
+        fill(ctx, col2)
+        ctx.restore()
+    ctx.arc(0, 0, r, 0, TAU)
+    fill(ctx, rad(-r * 0.3, -r * 0.3, r * 0.1, r * 1.2, [(0, col), (1, col2)]))
+    for k in range(4):
+        ctx.save()
+        ctx.rotate(k * TAU / 4 + 0.3)
+        rrect(ctx, r * 0.22, -r * 0.18, r * 0.55, r * 0.36, r * 0.12)
+        fill(ctx, (0.08, 0.06, 0.04, 0.85))
+        ctx.restore()
+    ctx.arc(0, 0, r * 0.12, 0, TAU)
+    fill(ctx, hexc("3a2614"))
+    ctx.restore()
+
+
+def sc_antgears(ctx, t, o):
+    """The mechanism: reconstruction with turning gears, or corroded fragments, or an X-ray view."""
+    xr = o.get("xray")
+    frag = o.get("fragment")
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, rad(W * 0.5, H * 0.45, 100, 1200, [(0, hexc("2a2118") if not xr else hexc("0c1a2a")), (1, hexc("0a0806") if not xr else hexc("02060c"))]))
+    br, br2 = (hexc("e0b06a"), hexc("7a4f20"))
+    if frag:
+        br, br2 = hexc("7a9a6a"), hexc("2c3e30")
+    if xr:
+        br, br2 = hexc("dff2ff"), hexc("3a6a8a")
+    sp = 0.0 if frag else 0.35
+    gears = [(0.5, 0.52, 230, 223 // 4, 1), (0.25, 0.71, 120, 32, -1), (0.74, 0.73, 140, 38, -1), (0.3, 0.36, 90, 24, -1), (0.72, 0.35, 100, 28, -1), (0.52, 0.84, 80, 22, -1)]
+    for i, (gx, gy, r, n, dirn) in enumerate(gears):
+        if o.get("broken") and i in (2, 4):
+            continue
+        a = t * sp * dirn * (230 / r)
+        _gear(ctx, W * gx, H * gy, r, n, a, br, br2)
+    if not frag and not xr:
+        # front dial ring with pointers for sun and moon
+        cx, cy = W * 0.5, H * 0.52
+        ctx.arc(cx, cy, 300, 0, TAU)
+        ctx.set_line_width(14)
+        ctx.set_source_rgba(0.85, 0.65, 0.35, 0.8)
+        ctx.stroke()
+        for k in range(36):
+            a = k * TAU / 36
+            ctx.move_to(cx + math.cos(a) * 285, cy + math.sin(a) * 285)
+            ctx.line_to(cx + math.cos(a) * 310, cy + math.sin(a) * 310)
+            ctx.set_line_width(3)
+            ctx.stroke()
+        for rr, spd, col in ((250, 0.2, hexc("ffd34a")), (200, 0.55, hexc("cfd8e6"))):
+            a = t * spd
+            ctx.move_to(cx, cy)
+            ctx.line_to(cx + math.cos(a) * rr, cy + math.sin(a) * rr)
+            ctx.set_line_width(6)
+            ctx.set_source_rgba(*col[:3], 1)
+            ctx.stroke()
+            ctx.arc(cx + math.cos(a) * rr, cy + math.sin(a) * rr, 22, 0, TAU)
+            fill(ctx, col)
+        # crank handle
+        hx, hy = W * 0.9, H * 0.6
+        ctx.set_line_width(16)
+        ctx.set_source_rgba(0.5, 0.35, 0.18, 1)
+        ctx.move_to(W * 0.78, H * 0.6)
+        ctx.line_to(hx, hy)
+        ctx.line_to(hx + math.cos(t * 0.8) * 50, hy + math.sin(t * 0.8) * 50)
+        ctx.stroke()
+    if frag or xr:
+        rnd = np.random.default_rng(10)
+        for k in range(160 if xr else 70):
+            x, y = W * (0.1 + rnd.random() * 0.8), H * (0.2 + rnd.random() * 0.6)
+            ctx.set_font_size(26)
+            ctx.select_font_face("Serif")
+            ctx.move_to(x, y)
+            ctx.set_source_rgba(*((0.85, 0.95, 1, 0.45) if xr else (0.75, 0.8, 0.6, 0.35)))
+            ctx.show_text("ΑΒΓΔΕΖΗΘΚΛΜΝΞΠΡΣΤΦΧΨΩ"[k % 21])
+    if frag:
+        # crust over everything
+        rnd = np.random.default_rng(11)
+        for k in range(40):
+            ellipse(ctx, W * (0.15 + rnd.random() * 0.7), H * (0.2 + rnd.random() * 0.6), 30 + rnd.random() * 50, 20 + rnd.random() * 30)
+            fill(ctx, (0.3, 0.4, 0.3, 0.45))
+    if xr:
+        y = (t * 0.25 % 1.0) * H
+        ctx.rectangle(0, y - 6, W, 12)
+        fill(ctx, (0.7, 0.9, 1, 0.35))
+        glow(ctx, W * 0.5, y, 400, hexc("9fd8ff"), 0.15)
+    glow(ctx, W * 0.5, H * 0.42, 600, hexc("ffcf7a") if not xr else hexc("9fd8ff"), 0.08)
+
+
+SCENES_AK = {"antsea": sc_antsea, "antunder": sc_antunder, "anthelmet": sc_anthelmet, "antmuseum": sc_antmuseum, "antgears": sc_antgears}
+
 
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
@@ -3392,6 +3996,7 @@ SCENES.update(SCENES_MC)
 SCENES.update(SCENES_RK)
 SCENES.update(SCENES_OI)
 SCENES.update(SCENES_HV)
+SCENES.update(SCENES_AK)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

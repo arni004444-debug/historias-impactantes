@@ -122,3 +122,5 @@ decide la Parte N+1" + hashtags (#historias #misterio #terror #historiasdemiedo 
 - Manda al usuario un resumen corto: qué se publicó, enlaces, votos de la parte anterior, cualquier fallo.
 
 - Hessdalen (escenas hesvalley, hescamp, hesinside, hescompass; personajes researcher, researcher2). QA de voz: `vc/bin/python qa.py <dirs>` compara cada beat con el guion.
+- Anticitera (escenas antsea, antunder, anthelmet, antmuseum, antgears). Subtítulos: nunca blancos sobre fondo claro; en primeros planos con barba usar caption_y 1720 (sobre el abrigo). stills.sh <dir> genera una hoja con un fotograma por frase.
+- Comentarios A/B en Instagram con el formato: «🅰️ OPCIÓN A: … 🕯️ — dale ❤️ si eliges esta».

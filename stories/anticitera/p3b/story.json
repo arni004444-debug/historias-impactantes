@@ -1,0 +1,253 @@
+{
+ "story_id": "anticitera",
+ "title": "La máquina del naufragio",
+ "subtitle": "ANTICITERA · 1900",
+ "ambience": [
+  "ocean"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: llamar a los expertos.",
+   "vscene": {
+    "scene": "antmuseum",
+    "actors": [],
+    "opts": {
+     "cracked": true,
+     "lamp": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "Al principio, muchos creen que es imposible. Que tiene que ser algo moderno, caído al mar por error.",
+   "vscene": {
+    "scene": "antmuseum",
+    "actors": [
+     {
+      "name": "researcher2",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "opts": {
+     "bg_blur": 5
+    },
+    "bg_blur": 5
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Pasan los años. En los años cincuenta, un científico empieza a estudiarlo en serio.",
+   "vscene": {
+    "scene": "antgears",
+    "actors": [],
+    "opts": {
+     "fragment": true
+    }
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "Y mucho después, con rayos X, consiguen ver su interior sin romperlo.",
+   "vscene": {
+    "scene": "antgears",
+    "actors": [],
+    "opts": {
+     "xray": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "rayos",
+     "offset": -0.4
+    }
+   ]
+  },
+  {
+   "text": "Aparecen miles de letras griegas escondidas. Eran las instrucciones de la máquina.",
+   "vscene": {
+    "scene": "antgears",
+    "actors": [],
+    "opts": {
+     "xray": true,
+     "zoom": 1.4,
+     "focus": [
+      0.5,
+      0.55
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.55,
+     "r": 0.15,
+     "word": "letras"
+    }
+   ]
+  },
+  {
+   "text": "Hoy sabemos qué era. El mecanismo de Anticitera.",
+   "vscene": {
+    "scene": "antgears",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "Anticitera",
+     "offset": -0.6
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "EL MECANISMO",
+     "word": "mecanismo",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Dentro tenía unos treinta engranajes de bronce, que se movían con una manivela.",
+   "vscene": {
+    "scene": "antgears",
+    "actors": [],
+    "opts": {
+     "zoom": 1.4,
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "manivela"
+    }
+   ]
+  },
+  {
+   "text": "Calculaba dónde estarían el sol y la luna. Y podía predecir los eclipses.",
+   "vscene": {
+    "scene": "antgears",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "orbit_left",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.52,
+     "r": 0.14,
+     "word": "eclipses"
+    }
+   ],
+   "seed": 909
+  },
+  {
+   "text": "Incluso marcaba cuándo se celebraban los juegos olímpicos.",
+   "vscene": {
+    "scene": "antgears",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "Se construyó hace más de dos mil años. Y no se conoce nada parecido en los mil años siguientes.",
+   "vscene": {
+    "scene": "antgears",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "parecido"
+    }
+   ]
+  },
+  {
+   "text": "Nadie sabe quién lo hizo. Ni si existieron otros.",
+   "vscene": {
+    "scene": "antmuseum",
+    "actors": [],
+    "opts": {
+     "cracked": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Solo se ha encontrado una parte de la máquina. El resto podría seguir bajo el mar.",
+   "vscene": {
+    "scene": "antunder",
+    "actors": [],
+    "opts": {
+     "depth": 0.9,
+     "wreck": true,
+     "dark": true
+    }
+   },
+   "move": "crane_down"
+  },
+  {
+   "text": "Es una historia real. Y todavía hoy, los buzos siguen buscando en ese barco.",
+   "vscene": {
+    "scene": "antunder",
+    "actors": [],
+    "opts": {
+     "depth": 0.6,
+     "wreck": true,
+     "diver": true,
+     "modern": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "barco",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "ANTICITERA · GRECIA",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

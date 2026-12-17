@@ -1,0 +1,286 @@
+{
+ "story_id": "anticitera",
+ "title": "La máquina del naufragio",
+ "subtitle": "ANTICITERA · 1900",
+ "ambience": [
+  "ocean"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A: subir con el brazo de una estatua.",
+   "vscene": {
+    "scene": "antunder",
+    "actors": [],
+    "opts": {
+     "depth": 0.7,
+     "diver": true,
+     "arm": true
+    }
+   },
+   "move": "crane_up"
+  },
+  {
+   "text": "Tiras de la cuerda. Y tus compañeros te suben poco a poco.",
+   "vscene": {
+    "scene": "antunder",
+    "actors": [],
+    "opts": {
+     "depth": 0.3,
+     "diver": true,
+     "arm": true
+    }
+   },
+   "move": "crane_up"
+  },
+  {
+   "text": "Sales del agua con un brazo de bronce entre las manos.",
+   "vscene": {
+    "scene": "antsea",
+    "actors": [],
+    "opts": {
+     "diver": true,
+     "arm": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "Sales"
+    }
+   ]
+  },
+  {
+   "text": "Nadie se lo cree. El capitán lo mira en silencio.",
+   "vscene": {
+    "scene": "antsea",
+    "actors": [
+     {
+      "name": "captain",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Y decide volver a ese lugar, con más hombres.",
+   "vscene": {
+    "scene": "antsea",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "volver"
+    }
+   ]
+  },
+  {
+   "text": "Grecia envía barcos para sacar el tesoro. Durante meses, suben estatuas, monedas y vasijas.",
+   "vscene": {
+    "scene": "antsea",
+    "actors": [],
+    "opts": {
+     "boats": true
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "suben"
+    }
+   ]
+  },
+  {
+   "text": "Todo se lleva al museo de Atenas.",
+   "vscene": {
+    "scene": "antmuseum",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "museo"
+    }
+   ]
+  },
+  {
+   "text": "Entre tantas piezas, hay un bloque de bronce verde y corroído, del tamaño de una caja de zapatos.",
+   "vscene": {
+    "scene": "antmuseum",
+    "actors": [],
+    "opts": {
+     "zoom": 1.4,
+     "focus": [
+      0.5,
+      0.68
+     ]
+    }
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.66,
+     "r": 0.1,
+     "word": "bronce"
+    }
+   ]
+  },
+  {
+   "text": "Nadie le presta atención.",
+   "vscene": {
+    "scene": "antmuseum",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Se queda guardado meses en un almacén, entre trozos de madera y piedras del fondo del mar.",
+   "vscene": {
+    "scene": "antmuseum",
+    "actors": [],
+    "opts": {
+     "zoom": 1.3,
+     "focus": [
+      0.3,
+      0.5
+     ]
+    }
+   },
+   "move": "truck_left"
+  },
+  {
+   "text": "Hasta que un día, el bloque se seca… y se parte en dos.",
+   "vscene": {
+    "scene": "antmuseum",
+    "actors": [],
+    "opts": {
+     "cracked": true,
+     "zoom": 1.5,
+     "focus": [
+      0.5,
+      0.68
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "bang",
+     "word": "parte"
+    }
+   ]
+  },
+  {
+   "text": "Y dentro se ve algo imposible. Una rueda con dientes. Un engranaje.",
+   "vscene": {
+    "scene": "antmuseum",
+    "actors": [],
+    "opts": {
+     "cracked": true,
+     "zoom": 2.2,
+     "focus": [
+      0.5,
+      0.68
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "engranaje",
+     "offset": -0.6
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.67,
+     "r": 0.06,
+     "word": "rueda"
+    }
+   ]
+  },
+  {
+   "text": "Algo así no debería existir en la antigua Grecia.",
+   "vscene": {
+    "scene": "antgears",
+    "actors": [],
+    "opts": {
+     "fragment": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "Grecia"
+    }
+   ]
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "antmuseum",
+    "actors": [],
+    "opts": {
+     "cracked": true,
+     "zoom": 1.6,
+     "focus": [
+      0.5,
+      0.68
+     ]
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: limpias el bronce tú mismo, para ver qué hay dentro.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: llamas a los expertos para que lo estudien.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Limpias el bronce tú mismo",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Llamas a los expertos",
+  "image": "cards/b.png"
+ }
+}

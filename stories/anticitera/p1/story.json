@@ -1,0 +1,330 @@
+{
+ "story_id": "anticitera",
+ "title": "La máquina del naufragio",
+ "subtitle": "ANTICITERA · 1900",
+ "ambience": [
+  "ocean"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "part": 1,
+ "beats": [
+  {
+   "text": "Primavera de mil novecientos. Una tormenta en el mar Egeo.",
+   "vscene": {
+    "scene": "antsea",
+    "actors": [],
+    "opts": {
+     "storm": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "tormenta"
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "ANTICITERA · 1900",
+     "word": "Egeo",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Eres buzo de esponjas. Tu barco se refugia junto a una isla rocosa, llamada Anticitera.",
+   "vscene": {
+    "scene": "antsea",
+    "actors": [],
+    "opts": {
+     "storm": true
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "refugia"
+    }
+   ]
+  },
+  {
+   "text": "Mientras esperáis a que pase el temporal, el capitán quiere aprovechar el tiempo.",
+   "vscene": {
+    "scene": "antsea",
+    "actors": [
+     {
+      "name": "captain",
+      "kind": "bust",
+      "expr": "neutral",
+      "look": -0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Te pones el traje de lona y el pesado casco de cobre.",
+   "vscene": {
+    "scene": "antsea",
+    "actors": [],
+    "opts": {
+     "diver": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "casco"
+    }
+   ]
+  },
+  {
+   "text": "Te atan una cuerda y un tubo para respirar. Y saltas al agua.",
+   "vscene": {
+    "scene": "antsea",
+    "actors": [],
+    "opts": {
+     "diver": true,
+     "splash": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "saltas"
+    }
+   ]
+  },
+  {
+   "text": "Bajas. Diez metros. Veinte. Cuarenta.",
+   "vscene": {
+    "scene": "antunder",
+    "actors": [],
+    "opts": {
+     "depth": 0.4,
+     "diver": true
+    }
+   },
+   "move": "crane_down",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "Cuarenta",
+     "offset": -0.6
+    }
+   ]
+  },
+  {
+   "text": "Ya casi no entra la luz. Solo oyes tu respiración dentro del casco.",
+   "vscene": {
+    "scene": "anthelmet",
+    "actors": [],
+    "opts": {},
+    "bg_blur": 0
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "respiración"
+    }
+   ]
+  },
+  {
+   "text": "Entonces, en el fondo, ves algo que no debería estar ahí.",
+   "vscene": {
+    "scene": "antunder",
+    "actors": [],
+    "opts": {
+     "depth": 0.9,
+     "statues": true,
+     "dark": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "Brazos. Piernas. Cuerpos tumbados en la arena.",
+   "vscene": {
+    "scene": "antunder",
+    "actors": [],
+    "opts": {
+     "depth": 0.9,
+     "statues": true,
+     "dark": true,
+     "zoom": 1.4,
+     "focus": [
+      0.5,
+      0.78
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "Cuerpos"
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.78,
+     "r": 0.14,
+     "word": "Cuerpos"
+    }
+   ]
+  },
+  {
+   "text": "Te quedas helado. Parecen personas muertas.",
+   "vscene": {
+    "scene": "anthelmet",
+    "actors": [],
+    "opts": {
+     "scared": true
+    },
+    "bg_blur": 0
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Te acercas un poco más… y lo entiendes.",
+   "vscene": {
+    "scene": "antunder",
+    "actors": [],
+    "opts": {
+     "depth": 0.9,
+     "statues": true,
+     "diver": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "No son cuerpos. Son estatuas, de bronce y de mármol.",
+   "vscene": {
+    "scene": "antunder",
+    "actors": [],
+    "opts": {
+     "depth": 0.9,
+     "statues": true,
+     "zoom": 1.5,
+     "focus": [
+      0.5,
+      0.78
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "estatuas"
+    }
+   ]
+  },
+  {
+   "text": "Alrededor hay cientos de vasijas antiguas, y la madera de un barco hundido.",
+   "vscene": {
+    "scene": "antunder",
+    "actors": [],
+    "opts": {
+     "depth": 0.9,
+     "statues": true,
+     "wreck": true
+    }
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "Un barco que lleva aquí más de dos mil años.",
+   "vscene": {
+    "scene": "antunder",
+    "actors": [],
+    "opts": {
+     "depth": 0.9,
+     "statues": true,
+     "wreck": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "años",
+     "offset": -0.6
+    }
+   ]
+  },
+  {
+   "text": "Te queda poco aire. Tienes que decidir rápido.",
+   "vscene": {
+    "scene": "anthelmet",
+    "actors": [],
+    "opts": {
+     "scared": true
+    },
+    "bg_blur": 0
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "aire"
+    }
+   ]
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "antunder",
+    "actors": [],
+    "opts": {
+     "depth": 0.9,
+     "statues": true,
+     "wreck": true,
+     "diver": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: subes con el brazo de una estatua, para demostrarlo.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: te quedas un poco más para explorar el barco.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver la parte dos.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Subes con el brazo de una estatua",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Te quedas a explorar el barco",
+  "image": "cards/b.png"
+ }
+}

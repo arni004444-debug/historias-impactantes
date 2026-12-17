@@ -17,6 +17,12 @@
     "media_id": "18080839208770253",
     "comment_a": "18201305593396718",
     "comment_b": "17962032777295057"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "part2": {
@@ -28,6 +34,13 @@
    "options": {
     "A": "Te quedas una noche más en el valle",
     "B": "Llevas los datos a la universidad"
+   },
+   "branch": "A",
+   "published": "2026-12-17 13:52",
+   "instagram": {
+    "media_id": "17905720371612008",
+    "comment_a": "18122187962175181",
+    "comment_b": "17984468064132741"
    }
   },
   "final": {
@@ -143,6 +156,12 @@
    "url_sha": "f78ce4fb2e65270e3c0601adf5280186f6e100b2",
    "path": "stories/hessdalen/p1/yt.mp4",
    "title": "Las luces del valle — Parte 1 | ¿Qué harías tú? 🌌 #shorts"
+  },
+  {
+   "item": "hessdalen p2a",
+   "url_sha": "f78ce4fb2e65270e3c0601adf5280186f6e100b2",
+   "path": "stories/hessdalen/p2a/yt.mp4",
+   "title": "Las luces del valle — Parte 2 | ¿Qué harías tú? 🌌 #shorts"
   }
  ],
  "previous_story": {

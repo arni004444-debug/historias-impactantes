@@ -115,12 +115,6 @@
  "story_finished": true,
  "youtube_queue": [
   {
-   "item": "roanoke p2a",
-   "url_sha": "ed3929be6cd689a49fe70cc1c321318fe62bf0c7",
-   "path": "stories/roanoke/p2a/yt.mp4",
-   "title": "La colonia perdida — Parte 2 | ¿Qué harías tú? 🌲 #shorts"
-  },
-  {
    "item": "roanoke p3a FINAL",
    "url_sha": "ed3929be6cd689a49fe70cc1c321318fe62bf0c7",
    "path": "stories/roanoke/p3a/yt.mp4",
@@ -224,6 +218,11 @@
    "item": "roanoke p1",
    "video_id": "woLmFTeLUgo",
    "date": "2026-12-16"
+  },
+  {
+   "item": "roanoke p2a",
+   "video_id": "e1EBIYFTIBc",
+   "date": "2026-12-17"
   }
  ]
 }

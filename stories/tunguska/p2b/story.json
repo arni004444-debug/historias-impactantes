@@ -1,0 +1,295 @@
+{
+ "story_id": "tunguska",
+ "title": "El cielo en llamas",
+ "subtitle": "TUNGUSKA · 1908",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: refugiarte y esperar.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "broken": true,
+     "inside": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "refugiarte"
+    }
+   ]
+  },
+  {
+   "text": "Te quedas en casa, tapando las ventanas rotas con mantas.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "broken": true,
+     "inside": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Esa noche pasa algo increíble. El cielo no se oscurece.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "night_glow": true
+    }
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "cielo",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Hay tanta luz, que puedes leer en plena noche, como si fuera de día.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [
+     {
+      "name": "trader",
+      "kind": "bust",
+      "expr": "scared",
+      "look": -0.3
+     }
+    ],
+    "opts": {
+     "night_glow": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Más tarde se sabrá que esa luz se vio en media Europa.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "night_glow": true,
+     "zoom": 1.2,
+     "focus": [
+      0.5,
+      0.3
+     ]
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Pero nadie viene a explicarte qué ha pasado.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "broken": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "nadie"
+    }
+   ]
+  },
+  {
+   "text": "Pasan diecinueve años. Por fin, en mil novecientos veintisiete, llega una expedición de científicos.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "camp": true
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "expedición"
+    }
+   ]
+  },
+  {
+   "text": "Buscan un meteorito gigante. Algo que haya caído del cielo.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [
+     {
+      "name": "researcher2",
+      "kind": "bust",
+      "expr": "neutral",
+      "look": 0.3
+     }
+    ],
+    "opts": {
+     "camp": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Tardan semanas en llegar, cruzando ríos y pantanos.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "swamp": true
+    }
+   },
+   "move": "truck_left",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "ríos"
+    }
+   ]
+  },
+  {
+   "text": "Pero lo que encuentran es todavía más extraño.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "flattened": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "extraño"
+    }
+   ]
+  },
+  {
+   "text": "Millones de árboles tumbados. Todos apuntando hacia fuera, como si algo los hubiera soplado desde el centro.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "aerial": true
+    }
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "soplado"
+    }
+   ]
+  },
+  {
+   "text": "Y en el centro, los árboles siguen de pie. Pero sin ramas. Quemados.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "center": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "centro",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Y lo más raro de todo. No hay ningún cráter.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "center": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "cráter"
+    }
+   ]
+  },
+  {
+   "text": "Si algo hubiera caído del cielo, tendría que haber un agujero enorme.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "center": true,
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.7
+     ]
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "center": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: cavas en el centro, buscando el meteorito.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: buscas restos en los pantanos de los alrededores.",
+   "hold": true,
+   "end": true,
+   "cards": "AB",
+   "seed": 909
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Cavas en el centro",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Buscas en los pantanos",
+  "image": "cards/b.png"
+ }
+}

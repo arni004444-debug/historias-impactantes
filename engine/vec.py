@@ -336,6 +336,8 @@ CHAR = {
                     stubble=False, skin=hexc("e0ad88"), skin2=hexc("bf8565"), age=0.3),
     "sailor2": dict(coat=hexc("4a3b2e"), coat2=hexc("30261d"), cap=hexc("20262e"), hair=hexc("1e1a18"), beard=None, stubble=True,
                     skin=hexc("d29c78"), skin2=hexc("ad7656"), age=0.25),
+    "trader": dict(coat=hexc("6b4a2c"), coat2=hexc("442c18"), cap=hexc("3a3430"), hair=hexc("3a2616"), beard=hexc("4a3220"), stubble=False,
+                   skin=hexc("e8b894"), skin2=hexc("c48e6c"), age=0.4),
     "researcher": dict(coat=hexc("b8322a"), coat2=hexc("7e1f19"), cap=hexc("1d2433"), hair=hexc("5a3a22"), beard=None, stubble=True,
                        skin=hexc("ecc0a0"), skin2=hexc("cc9878"), age=0.25),
     "researcher2": dict(coat=hexc("2f5a8a"), coat2=hexc("1e3c5e"), cap=hexc("6b1f1a"), hair=hexc("c9a46a"), beard=hexc("b08a50"), stubble=False,
@@ -3988,6 +3990,365 @@ def sc_antgears(ctx, t, o):
 
 SCENES_AK = {"antsea": sc_antsea, "antunder": sc_antunder, "anthelmet": sc_anthelmet, "antmuseum": sc_antmuseum, "antgears": sc_antgears}
 
+# ------------------------------------------------------------------ Tunguska scenes
+def _tgsky(ctx, t, o, hor=0.55):
+    if o.get("night_glow"):
+        sky(ctx, hexc("1a2038"), hexc("b8b2d0"), H * hor)
+        glow(ctx, W * 0.5, H * hor, 900, hexc("f0e6ff"), 0.35)
+        return
+    if o.get("blast"):
+        sky(ctx, hexc("7a1e10"), hexc("ffa040"), H * hor)
+        return
+    sky(ctx, hexc("143660"), hexc("a8b8c6"), H * hor)
+    clouds(ctx, t, 200, 5, (1, 1, 1, 0.45), 8, 1.0, 91.0)
+    fb = o.get("fireball")
+    if fb:
+        # streak from upper left to the right, brighter as it goes
+        x0, y0 = W * -0.1, H * 0.02
+        x1, y1 = W * 0.62 + fb * W * 0.1, H * 0.2 + fb * H * 0.05
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for k, (w_, a_) in enumerate(((90, 0.25), (45, 0.5), (16, 0.9))):
+            ctx.set_line_width(w_)
+            ctx.set_source(lin(x0, y0, x1, y1, [(0, (1, 0.8, 0.4, 0)), (1, (1, 0.95, 0.8, a_))]))
+            ctx.move_to(x0, y0)
+            ctx.line_to(x1, y1)
+            ctx.stroke()
+        fl = 0.9 + 0.1 * math.sin(t * 20)
+        glow(ctx, x1, y1, (250 + 400 * fb) * fl, hexc("fff0b0"), 0.9)
+        ctx.arc(x1, y1, 40 + 30 * fb, 0, TAU)
+        fill(ctx, (1, 1, 0.95, 1))
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, (1, 0.7, 0.4, 0.06 + 0.12 * fb))
+
+
+def _cabin(ctx, x, y, s, t, broken=False, glow_win=False):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    w_, h_ = 520, 300
+    for k in range(9):
+        rrect(ctx, -w_ / 2 - 10, -h_ + k * (h_ / 9), w_ + 20, h_ / 9 - 2, 14)
+        fill(ctx, lin(0, -h_ + k * h_ / 9, 0, -h_ + (k + 1) * h_ / 9, [(0, hexc("8a5a32")), (1, hexc("5a3a1e"))]))
+    poly(ctx, [(-w_ / 2 - 60, -h_), (0, -h_ - 200), (w_ / 2 + 60, -h_)])
+    fill(ctx, lin(0, -h_ - 200, 0, -h_, [(0, hexc("4a3a2a")), (1, hexc("2e2418"))]))
+    for wx in (-150, 120):
+        ctx.rectangle(wx - 50, -h_ + 70, 100, 90)
+        fill(ctx, hexc("ffcf7a") if glow_win else hexc("1a2230"))
+        ctx.set_line_width(8)
+        ctx.set_source_rgba(0.85, 0.8, 0.7, 1)
+        ctx.rectangle(wx - 50, -h_ + 70, 100, 90)
+        ctx.stroke()
+        if broken:
+            ctx.set_line_width(3)
+            ctx.set_source_rgba(0.9, 0.95, 1, 0.8)
+            for a in range(6):
+                ctx.move_to(wx, -h_ + 115)
+                ctx.line_to(wx + math.cos(a) * 60, -h_ + 115 + math.sin(a) * 50)
+            ctx.stroke()
+        else:
+            ctx.move_to(wx, -h_ + 70)
+            ctx.line_to(wx, -h_ + 160)
+            ctx.stroke()
+    ctx.rectangle(-30, -170, 80, 170)
+    fill(ctx, hexc("3a2614"))
+    # porch with bench
+    ctx.rectangle(-w_ / 2 - 40, -12, w_ + 80, 24)
+    fill(ctx, hexc("6b4626"))
+    for px in (-w_ / 2 - 30, w_ / 2 + 20):
+        ctx.rectangle(px, -h_ + 20, 16, h_ - 20)
+        fill(ctx, hexc("5a3a1e"))
+    ctx.restore()
+
+
+def sc_tgpost(ctx, t, o):
+    shake = o.get("shake")
+    if shake:
+        ctx.save()
+        ctx.translate(math.sin(t * 47) * 14, math.cos(t * 39) * 10)
+    hor = 0.55
+    if o.get("inside"):
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, lin(0, 0, 0, H, [(0, hexc("5a3a1e")), (1, hexc("2e1e10"))]))
+        for k in range(12):
+            ctx.rectangle(0, k * H / 12, W, 6)
+            fill(ctx, (0, 0, 0, 0.3))
+        for wx in (0.25, 0.7):
+            ctx.rectangle(W * wx - 140, H * 0.25, 280, 260)
+            fill(ctx, hexc("8a2f24"))
+            for k in range(6):
+                ctx.rectangle(W * wx - 140 + k * 47, H * 0.25, 20, 260)
+                fill(ctx, (0, 0, 0, 0.18))
+            glow(ctx, W * wx, H * 0.25 + 130, 120, hexc("ffe6b0"), 0.25)
+        ctx.rectangle(0, H * 0.75, W, H * 0.25)
+        fill(ctx, hexc("3a2614"))
+        fl = 0.9 + 0.1 * math.sin(t * 9)
+        rrect(ctx, W * 0.45, H * 0.6, 120, 160, 16)
+        fill(ctx, hexc("2a2620"))
+        glow(ctx, W * 0.5, H * 0.58, 320 * fl, hexc("ffcf7a"), 0.55)
+        ellipse(ctx, W * 0.5, H * 0.58, 22, 34)
+        fill(ctx, (1, 0.9, 0.6, 1))
+        if shake:
+            ctx.restore()
+        return
+    _tgsky(ctx, t, o, hor)
+    # distant taiga
+    treeline(ctx, H * hor + 20, t, n=40, hmin=120, hmax=220, col=hexc("2e4a3a") if not o.get("night_glow") else hexc("1f2a33"), seed=21)
+    if o.get("smoke"):
+        sx = W * 0.72
+        for k in range(14):
+            yy = H * hor - k * 70
+            r = 40 + k * k * 4 + math.sin(t + k) * 6
+            ctx.arc(sx + k * k * 3 + math.sin(t * 0.3 + k * 0.7) * 20, yy, r, 0, TAU)
+            ctx.set_source_rgba(0.35, 0.32, 0.3, 0.3 - k * 0.015)
+            ctx.fill()
+    # ground
+    ctx.rectangle(-20, H * hor + 10, W + 40, H)
+    fill(ctx, lin(0, H * hor, 0, H, [(0, hexc("5a6a3a")), (1, hexc("3a4424"))]))
+    bend = 0.0
+    if o.get("blast"):
+        bend = 0.35 + 0.1 * math.sin(t * 9)
+    for k in range(6):
+        x = W * (0.03 + k * 0.19)
+        if 0.25 < x / W < 0.75:
+            continue
+        ctx.save()
+        ctx.translate(x, H * 0.9)
+        ctx.rotate(bend)
+        pine(ctx, 0, 0, 520 + (k % 2) * 120, t, col=hexc("1f3a2a"), seed=k)
+        ctx.restore()
+    _cabin(ctx, W * 0.5, H * 0.86, 1.05, t, broken=o.get("broken"), glow_win=o.get("night_glow"))
+    if o.get("blast"):
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, (1, 0.6, 0.3, 0.15 + 0.08 * math.sin(t * 12)))
+        r = (t * 900) % 1600
+        ctx.arc(W * 0.8, H * 0.5, r, 0, TAU)
+        ctx.set_line_width(40)
+        ctx.set_source_rgba(1, 1, 1, 0.25)
+        ctx.stroke()
+    if o.get("dust"):
+        for k in range(30):
+            ellipse(ctx, (k * 73 + t * 60) % (W + 200) - 100, H * (0.7 + (k % 5) * 0.05), 150, 50)
+            ctx.set_source_rgba(0.6, 0.55, 0.45, 0.12)
+            ctx.fill()
+        for k in range(25):
+            ctx.save()
+            ctx.translate((k * 131 + t * 300) % W, (k * 211 + t * 200) % H)
+            ctx.rotate(t * 3 + k)
+            ellipse(ctx, 0, 0, 10, 5)
+            fill(ctx, (0.3, 0.45, 0.2, 0.8))
+            ctx.restore()
+    if shake:
+        ctx.restore()
+
+
+def _fallen(ctx, x, y, L, ang, col=None):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(ang)
+    rrect(ctx, 0, -9, L, 18, 8)
+    fill(ctx, col or hexc("4a3420"))
+    ctx.restore()
+
+
+def sc_tgforest(ctx, t, o):
+    if o.get("aerial"):
+        # seen from above: trees fallen radially out from the centre
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, rad(W * 0.5, H * 0.5, 50, 1200, [(0, hexc("3a2e22")), (0.4, hexc("5a4a32")), (1, hexc("3d5a34"))]))
+        rnd = np.random.default_rng(5)
+        cx, cy = W * 0.5, H * 0.5
+        for k in range(700):
+            a = rnd.random() * TAU
+            r = 120 + rnd.random() ** 0.6 * 1100
+            x, y = cx + math.cos(a) * r, cy + math.sin(a) * r * 1.1
+            _fallen(ctx, x, y, 40 + rnd.random() * 40, a + rnd.normal(0, 0.08), hexc("2a1e14") if r < 400 else hexc("5a4630"))
+        for k in range(30):
+            a = rnd.random() * TAU
+            r = rnd.random() * 110
+            ctx.arc(cx + math.cos(a) * r, cy + math.sin(a) * r, 9, 0, TAU)
+            fill(ctx, hexc("111111"))
+        # living forest at the corners
+        for k in range(40):
+            x, y = rnd.random() * W, rnd.random() * H
+            if math.hypot(x - cx, (y - cy) / 1.1) > 1050:
+                ctx.arc(x, y, 40, 0, TAU)
+                fill(ctx, hexc("2e4a30"))
+        glow(ctx, cx, cy, 200, hexc("ffb070"), 0.08 * (1 + math.sin(t)))
+        return
+    hor = 0.48
+    if o.get("night_glow"):
+        sky(ctx, hexc("1a2038"), hexc("b8b2d0"), H * hor)
+        glow(ctx, W * 0.5, H * hor, 900, hexc("f0e6ff"), 0.35)
+    else:
+        sky(ctx, hexc("143660"), hexc("a8b8c6"), H * hor)
+        clouds(ctx, t, 200, 5, (1, 1, 1, 0.4), 8, 0.8, 92.0)
+    burnt = o.get("burnt") or o.get("center") or o.get("flattened")
+    if o.get("smoke"):
+        for k in range(12):
+            ctx.arc(W * 0.6 + k * 8, H * hor - k * 70, 50 + k * 16, 0, TAU)
+            ctx.set_source_rgba(0.25, 0.22, 0.2, 0.45 - k * 0.03)
+            ctx.fill()
+    # far ridge: living taiga
+    treeline(ctx, H * hor + 30, t, n=44, hmin=90, hmax=170, col=hexc("2e4a3a"), seed=33)
+    ground = (hexc("3a3026"), hexc("1e1812")) if burnt else (hexc("5a6a3a"), hexc("34401f"))
+    ctx.rectangle(-20, H * hor + 20, W + 40, H)
+    fill(ctx, lin(0, H * hor, 0, H, [(0, ground[0]), (1, ground[1])]))
+    if o.get("swamp"):
+        for k, (px, py, rx) in enumerate([(0.3, 0.68, 0.18), (0.72, 0.72, 0.14), (0.5, 0.82, 0.22)]):
+            ellipse(ctx, W * px, H * py, W * rx, H * 0.03)
+            fill(ctx, lin(0, H * py - 30, 0, H * py + 30, [(0, hexc("5a7088")), (1, hexc("2a3a48"))]))
+            ellipse(ctx, W * px - 40, H * py - 6, W * rx * 0.4, 5)
+            fill(ctx, (1, 1, 1, 0.25 + 0.1 * math.sin(t * 2 + k)))
+        rnd = np.random.default_rng(9)
+        for k in range(60):
+            ctx.arc(rnd.random() * W, H * (0.6 + rnd.random() * 0.4), 10 + rnd.random() * 14, 0, TAU)
+            fill(ctx, (0.45, 0.55, 0.25, 0.7))
+    if o.get("flattened"):
+        rnd = np.random.default_rng(14)
+        for k in range(60):
+            y = H * (0.56 + rnd.random() * 0.42)
+            sc_ = 0.5 + (y - H * 0.56) / (H * 0.42)
+            _fallen(ctx, rnd.random() * W, y, (160 + rnd.random() * 120) * sc_, rnd.normal(0, 0.12) + (math.pi if k % 2 else 0) * 0, hexc("4a3420") if k % 3 else hexc("2a1e14"))
+    if o.get("center"):
+        rnd = np.random.default_rng(17)
+        for k in range(16):
+            x = W * (0.04 + k * 0.062) + rnd.normal(0, 10)
+            h = 400 + rnd.random() * 300
+            base = H * (0.7 + (k % 3) * 0.06)
+            ctx.rectangle(x - 10, base - h, 20, h)
+            fill(ctx, lin(x - 10, 0, x + 10, 0, [(0, hexc("2a201a")), (1, hexc("0e0a08"))]))
+            for j in range(3):
+                yy = base - h * (0.5 + j * 0.15)
+                ctx.move_to(x, yy)
+                ctx.line_to(x + (1 if j % 2 else -1) * 30, yy - 25)
+                ctx.set_line_width(6)
+                ctx.set_source_rgba(0.08, 0.06, 0.05, 1)
+                ctx.stroke()
+    if o.get("burnt") and not o.get("flattened"):
+        rnd = np.random.default_rng(19)
+        for k in range(20):
+            x = rnd.random() * W
+            ctx.rectangle(x - 8, H * 0.62 - 120, 16, 120)
+            fill(ctx, hexc("1a1410"))
+    if o.get("dig"):
+        ellipse(ctx, W * 0.5, H * 0.8, 260, 70)
+        fill(ctx, hexc("1a120c"))
+        if o.get("water"):
+            ellipse(ctx, W * 0.5, H * 0.81, 220, 50)
+            fill(ctx, lin(0, H * 0.78, 0, H * 0.84, [(0, hexc("5a6a78")), (1, hexc("2a323a"))]))
+            ellipse(ctx, W * 0.45, H * 0.8, 80, 6)
+            fill(ctx, (1, 1, 1, 0.25 + 0.1 * math.sin(t * 2)))
+        poly(ctx, [(W * 0.72, H * 0.8), (W * 0.82, H * 0.7), (W * 0.95, H * 0.81)])
+        fill(ctx, hexc("4a3626"))
+        ctx.set_line_width(10)
+        ctx.set_source_rgba(0.45, 0.32, 0.18, 1)
+        ctx.move_to(W * 0.8, H * 0.72)
+        ctx.line_to(W * 0.86, H * 0.6)
+        ctx.stroke()
+        rrect(ctx, W * 0.775, H * 0.71, 50, 40, 6)
+        fill(ctx, hexc("6a6a6a"))
+    if o.get("camp"):
+        for k, x in enumerate((0.25, 0.48)):
+            poly(ctx, [(W * x - 130, H * 0.72), (W * x, H * 0.58), (W * x + 130, H * 0.72)])
+            fill(ctx, lin(W * x - 130, 0, W * x + 130, 0, [(0, hexc("d8ccb0")), (1, hexc("9a8e74"))]))
+            poly(ctx, [(W * x - 25, H * 0.72), (W * x, H * 0.64), (W * x + 25, H * 0.72)])
+            fill(ctx, hexc("2a2218"))
+        fx_, fy = W * 0.7, H * 0.76
+        fl = 0.85 + 0.15 * math.sin(t * 11)
+        glow(ctx, fx_, fy - 30, 200 * fl, hexc("ffb050"), 0.5)
+        poly(ctx, [(fx_ - 40, fy), (fx_, fy - 90 * fl), (fx_ + 40, fy)])
+        fill(ctx, (1, 0.7, 0.25, 0.9))
+        for k in range(5):
+            ctx.arc(fx_ + math.sin(t + k) * 20, fy - 120 - ((t * 60 + k * 50) % 250), 20 + k * 4, 0, TAU)
+            ctx.set_source_rgba(0.6, 0.6, 0.6, 0.2)
+            ctx.fill()
+        # horse
+        hx, hy = W * 0.88, H * 0.74
+        ellipse(ctx, hx, hy, 80, 40)
+        fill(ctx, hexc("5a3a22"))
+        rrect(ctx, hx - 100, hy - 70, 40, 80, 14)
+        fill(ctx, hexc("5a3a22"))
+        for dx in (-50, -20, 30, 60):
+            ctx.rectangle(hx + dx, hy + 20, 12, 70)
+            fill(ctx, hexc("4a2e18"))
+    if o.get("reindeer"):
+        for k, (rx, ry, s_) in enumerate([(0.66, 0.8, 1.5), (0.8, 0.86, 1.3)]):
+            x, y = W * rx + math.sin(t * 0.5 + k) * 8, H * ry
+            ctx.save()
+            ctx.translate(x, y)
+            ctx.scale(s_, s_)
+            ellipse(ctx, 0, 0, 80, 38)
+            fill(ctx, hexc("7a6a58"))
+            rrect(ctx, -110, -70, 40, 70, 14)
+            fill(ctx, hexc("7a6a58"))
+            ctx.set_line_width(5)
+            ctx.set_source_rgba(0.35, 0.28, 0.2, 1)
+            for sd in (-1, 1):
+                ctx.move_to(-95, -70)
+                ctx.line_to(-95 + sd * 30, -130)
+                ctx.line_to(-95 + sd * 45, -150)
+                ctx.move_to(-95 + sd * 15, -100)
+                ctx.line_to(-95 + sd * 40, -110)
+            ctx.stroke()
+            for dx in (-50, -25, 30, 55):
+                ctx.rectangle(dx, 20, 10, 60)
+                fill(ctx, hexc("5a4a3a"))
+            ctx.restore()
+    # foreground standing pines when the forest is alive
+    if not burnt and not o.get("swamp"):
+        for k, x in enumerate((0.04, 0.95)):
+            pine(ctx, W * x, H * 1.02, 900, t, col=hexc("1f3a2a"), seed=40 + k)
+
+
+def sc_tgsky(ctx, t, o):
+    """High above Siberia: the rock/comet entering the atmosphere, or bursting."""
+    sky(ctx, hexc("03060f"), hexc("2a4a78"), H * 0.75)
+    rnd = np.random.default_rng(8)
+    for k in range(80):
+        ctx.arc(rnd.random() * W, rnd.random() * H * 0.4, 1 + rnd.random() * 2, 0, TAU)
+        ctx.set_source_rgba(1, 1, 1, 0.4 + 0.4 * abs(math.sin(t + k)))
+        ctx.fill()
+    # curved horizon with forest far below
+    ctx.arc(W * 0.5, H * 2.6, H * 1.85, 0, TAU)
+    fill(ctx, rad(W * 0.5, H * 0.8, 50, 1600, [(0, hexc("3a5a3a")), (1, hexc("1c2e22"))]))
+    ctx.arc(W * 0.5, H * 2.6, H * 1.87, math.pi * 1.2, math.pi * 1.8)
+    ctx.set_line_width(30)
+    ctx.set_source_rgba(0.5, 0.75, 1, 0.35)
+    ctx.stroke()
+    if o.get("burst"):
+        r = 150 + (t * 250) % 900
+        bx, by = W * 0.5, H * 0.58
+        glow(ctx, bx, by, r * 1.6, hexc("fff0b0"), 0.9)
+        ctx.arc(bx, by, r * 0.5, 0, TAU)
+        fill(ctx, (1, 1, 0.95, 0.95))
+        ctx.arc(bx, by, r, 0, TAU)
+        ctx.set_line_width(20)
+        ctx.set_source_rgba(1, 0.85, 0.5, 0.5)
+        ctx.stroke()
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, (1, 0.9, 0.6, 0.18))
+    else:
+        p = (t * 0.12) % 1.0
+        x, y = W * (0.15 + p * 0.5), H * (0.12 + p * 0.4)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for w_, a_ in ((80, 0.25), (35, 0.6), (12, 1)):
+            ctx.set_line_width(w_)
+            ctx.set_source(lin(x - 600, y - 480, x, y, [(0, (0.6, 0.85, 1, 0)), (1, (1, 0.95, 0.85, a_))]))
+            ctx.move_to(x - 600, y - 480)
+            ctx.line_to(x, y)
+            ctx.stroke()
+        glow(ctx, x, y, 220, hexc("ffe0a0"), 0.9)
+        # rocky body
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(t * 0.5)
+        poly(ctx, [(-40, -20), (-10, -42), (30, -30), (45, 5), (20, 38), (-25, 35), (-45, 10)])
+        fill(ctx, rad(-10, -10, 5, 50, [(0, hexc("ffefc0")), (1, hexc("a8643a"))]))
+        ctx.restore()
+
+
+SCENES_TG = {"tgpost": sc_tgpost, "tgforest": sc_tgforest, "tgsky": sc_tgsky}
+
 
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
@@ -3997,6 +4358,7 @@ SCENES.update(SCENES_RK)
 SCENES.update(SCENES_OI)
 SCENES.update(SCENES_HV)
 SCENES.update(SCENES_AK)
+SCENES.update(SCENES_TG)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

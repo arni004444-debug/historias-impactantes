@@ -1,0 +1,288 @@
+{
+ "story_id": "tunguska",
+ "title": "El cielo en llamas",
+ "subtitle": "TUNGUSKA · 1908",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: buscar en los pantanos.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "swamp": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "pantanos"
+    }
+   ]
+  },
+  {
+   "text": "Encuentras unos agujeros redondos y llenos de agua. Parecen cráteres pequeños.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "swamp": true,
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.78
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "agujeros"
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.78,
+     "r": 0.12,
+     "word": "agujeros"
+    }
+   ]
+  },
+  {
+   "text": "Durante años, los vacías y los excavas, seguro de que el meteorito está ahí.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [
+     {
+      "name": "researcher2",
+      "kind": "bust",
+      "expr": "neutral",
+      "look": 0.3
+     }
+    ],
+    "opts": {
+     "swamp": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "excavas"
+    }
+   ],
+   "caption_y": 1720
+  },
+  {
+   "text": "Pero en el fondo solo hay musgo, barro… y troncos de árboles muy antiguos.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "swamp": true,
+     "zoom": 1.6,
+     "focus": [
+      0.5,
+      0.8
+     ]
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "No eran cráteres. Eran simples charcas del pantano.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "swamp": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "charcas"
+    }
+   ]
+  },
+  {
+   "text": "Nunca se ha encontrado el meteorito. Ni un solo trozo grande.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "center": true
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Hoy, la mayoría de científicos cree que fue una roca del espacio, o un cometa.",
+   "vscene": {
+    "scene": "tgsky",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "espacio",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Y que explotó en el aire, a varios kilómetros del suelo, antes de llegar a tocarlo.",
+   "vscene": {
+    "scene": "tgsky",
+    "actors": [],
+    "opts": {
+     "burst": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "explotó"
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "word": "explotó"
+    }
+   ]
+  },
+  {
+   "text": "Unos aparatos que miden terremotos notaron la explosión a miles de kilómetros.",
+   "vscene": {
+    "scene": "tgsky",
+    "actors": [],
+    "opts": {
+     "burst": true
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "explosión"
+    }
+   ],
+   "seed": 777
+  },
+  {
+   "text": "Incluso en Inglaterra, los barómetros notaron la onda de aire.",
+   "vscene": {
+    "scene": "tgsky",
+    "actors": [],
+    "opts": {
+     "burst": true
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Por eso no hay cráter. Y por eso los árboles del centro quedaron de pie.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "aerial": true
+    }
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "árboles"
+    }
+   ]
+  },
+  {
+   "text": "Fue cientos de veces más potente que la bomba de Hiroshima.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "aerial": true,
+     "zoom": 1.4,
+     "focus": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "Hiroshima"
+    }
+   ]
+  },
+  {
+   "text": "Arrasó un bosque más grande que una ciudad entera. Y por suerte, cayó donde casi no vivía nadie.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "flattened": true
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Es una historia real. Y nadie puede asegurar que no vuelva a pasar.",
+   "vscene": {
+    "scene": "tgsky",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "pasar",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "TUNGUSKA · SIBERIA",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

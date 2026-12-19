@@ -1,0 +1,333 @@
+{
+ "story_id": "tunguska",
+ "title": "El cielo en llamas",
+ "subtitle": "TUNGUSKA · 1908",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "part": 1,
+ "beats": [
+  {
+   "text": "Treinta de junio de mil novecientos ocho. Siberia.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "Siberia"
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "TUNGUSKA · 1908",
+     "word": "Siberia",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Vives en un puesto de comercio, en medio de un bosque inmenso.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right"
+  },
+  {
+   "text": "Son las siete de la mañana. Estás sentado en el porche, como cada día.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [
+     {
+      "name": "trader",
+      "x": 0.32,
+      "y": 0.98,
+      "h": 0.5
+     }
+    ],
+    "opts": {}
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "Entonces, el cielo se parte en dos.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "fireball": 0.3
+    }
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "parte",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Una bola de fuego cruza el cielo. Más brillante que el sol.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "fireball": 0.6
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "fuego",
+     "offset": -0.3
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.62,
+     "y": 0.2,
+     "r": 0.1,
+     "word": "bola"
+    }
+   ],
+   "seed": 777
+  },
+  {
+   "text": "Sientes un calor tan fuerte, que parece que la camisa se te va a quemar.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [
+     {
+      "name": "trader",
+      "kind": "bust",
+      "expr": "scared",
+      "look": 0.35
+     }
+    ],
+    "opts": {
+     "fireball": 0.8
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Y de repente, una explosión.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "blast": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "explosión"
+    }
+   ],
+   "fx": [
+    {
+     "type": "flash",
+     "word": "explosión"
+    }
+   ]
+  },
+  {
+   "text": "La onda te tira del porche. Los cristales de las ventanas estallan.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "blast": true,
+     "broken": true
+    }
+   },
+   "move": "truck_left",
+   "sfx": [
+    {
+     "type": "glass",
+     "word": "cristales"
+    },
+    {
+     "type": "thump",
+     "word": "tira"
+    }
+   ]
+  },
+  {
+   "text": "La tierra tiembla. Durante unos segundos, parece el fin del mundo.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "shake": true,
+     "broken": true,
+     "dust": true
+    }
+   },
+   "move": "orbit_left",
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "tierra"
+    }
+   ]
+  },
+  {
+   "text": "Después, silencio.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "broken": true,
+     "dust": true,
+     "smoke": true
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "Te pitan los oídos. Te levantas temblando, sin entender nada.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "broken": true,
+     "dust": true
+    }
+   },
+   "move": "push_focus"
+  },
+  {
+   "text": "A lo lejos, una columna de humo sube hacia el cielo.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "broken": true,
+     "smoke": true
+    }
+   },
+   "move": "crane_up",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "humo"
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.7,
+     "y": 0.35,
+     "r": 0.12,
+     "word": "columna"
+    }
+   ]
+  },
+  {
+   "text": "Los perros aúllan. Los caballos han roto las cuerdas y han huido.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "broken": true,
+     "smoke": true
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "aúllan"
+    }
+   ]
+  },
+  {
+   "text": "La explosión ha sido a decenas de kilómetros. Y aun así, la has sentido aquí.",
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [
+     {
+      "name": "trader",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "opts": {
+     "smoke": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Nadie sabe qué ha pasado. No hay ciudades cerca. Solo bosque.",
+   "vscene": {
+    "scene": "tgforest",
+    "actors": [],
+    "opts": {
+     "smoke": true
+    }
+   },
+   "move": "dolly_out"
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "tgpost",
+    "actors": [],
+    "opts": {
+     "smoke": true,
+     "broken": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: vas hacia el lugar de la explosión.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: te refugias y esperas a que alguien venga.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver la parte dos.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Vas hacia la explosión",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Te refugias y esperas",
+  "image": "cards/b.png"
+ }
+}

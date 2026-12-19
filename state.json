@@ -41,6 +41,12 @@
     "media_id": "17920969509547622",
     "comment_a": "18356548129267010",
     "comment_b": "18098042054204079"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "final": {
@@ -48,14 +54,23 @@
     "A": "stories/anticitera/p3a",
     "B": "stories/anticitera/p3b"
    },
-   "publish_at": "2026-12-19 14:00 Europe/Madrid"
-  }
+   "publish_at": "2026-12-19 14:00 Europe/Madrid",
+   "branch": "A",
+   "published": "2026-12-19 13:51",
+   "instagram": {
+    "media_id": "17950147881368863",
+    "comment_close": "18028756892715059"
+   }
+  },
+  "last_part_published": 3,
+  "finished": true
  },
  "finished_stories": [
   "mary-celeste",
   "roanoke",
   "oak-island",
-  "hessdalen"
+  "hessdalen",
+  "anticitera"
  ],
  "schedule": [
   "14:00 Europe/Madrid",
@@ -169,6 +184,12 @@
    "url_sha": "3a586c37dc7f8c3c5f0aee1d03262874c7e48b5e",
    "path": "stories/anticitera/p2a/yt.mp4",
    "title": "La máquina del naufragio — Parte 2 | ¿Qué harías tú? ⚙️ #shorts"
+  },
+  {
+   "item": "anticitera p3a FINAL",
+   "url_sha": "3a586c37dc7f8c3c5f0aee1d03262874c7e48b5e",
+   "path": "stories/anticitera/p3a/yt.mp4",
+   "title": "La máquina del naufragio — FINAL | El misterio real de Anticitera ⚙️ #shorts"
   }
  ],
  "previous_story": {

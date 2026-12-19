@@ -11,6 +11,12 @@
    "options": {
     "A": "Vas hacia la explosión",
     "B": "Te refugias y esperas"
+   },
+   "published": "2026-12-19 21:21",
+   "instagram": {
+    "media_id": "17881060797581790",
+    "comment_a": "18184574416430920",
+    "comment_b": "18006212511046678"
    }
   },
   "part2": {
@@ -157,6 +163,12 @@
    "url_sha": "3a586c37dc7f8c3c5f0aee1d03262874c7e48b5e",
    "path": "stories/anticitera/p3a/yt.mp4",
    "title": "La máquina del naufragio — FINAL | El misterio real de Anticitera ⚙️ #shorts"
+  },
+  {
+   "item": "tunguska p1",
+   "url_sha": "70d814b4bea46e9ccfd21a567ec0bd02b29e71de",
+   "path": "stories/tunguska/p1/yt.mp4",
+   "title": "El cielo en llamas — Parte 1 | ¿Qué harías tú? 🔥 #shorts"
   }
  ],
  "previous_story": {

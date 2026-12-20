@@ -17,6 +17,12 @@
     "media_id": "17881060797581790",
     "comment_a": "18184574416430920",
     "comment_b": "18006212511046678"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "part2": {
@@ -28,6 +34,13 @@
    "options": {
     "A": "Cavas en el centro",
     "B": "Buscas en los pantanos"
+   },
+   "branch": "A",
+   "published": "2026-12-20 13:51",
+   "instagram": {
+    "media_id": "18671096029013685",
+    "comment_a": "18075451070505718",
+    "comment_b": "18119162294146063"
    }
   },
   "final": {
@@ -163,6 +176,12 @@
    "url_sha": "70d814b4bea46e9ccfd21a567ec0bd02b29e71de",
    "path": "stories/tunguska/p1/yt.mp4",
    "title": "El cielo en llamas — Parte 1 | ¿Qué harías tú? 🔥 #shorts"
+  },
+  {
+   "item": "tunguska p2a",
+   "url_sha": "70d814b4bea46e9ccfd21a567ec0bd02b29e71de",
+   "path": "stories/tunguska/p2a/yt.mp4",
+   "title": "El cielo en llamas — Parte 2 | ¿Qué harías tú? 🔥 #shorts"
   }
  ],
  "previous_story": {

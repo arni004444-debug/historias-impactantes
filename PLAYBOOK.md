@@ -125,3 +125,4 @@ decide la Parte N+1" + hashtags (#historias #misterio #terror #historiasdemiedo 
 - Anticitera (escenas antsea, antunder, anthelmet, antmuseum, antgears). Subtítulos: nunca blancos sobre fondo claro; en primeros planos con barba usar caption_y 1720 (sobre el abrigo). stills.sh <dir> genera una hoja con un fotograma por frase.
 - Comentarios A/B en Instagram con el formato: «🅰️ OPCIÓN A: … 🕯️ — dale ❤️ si eliges esta».
 - Tunguska (escenas tgpost, tgforest, tgsky; personaje trader). Cielos de día oscuros arriba para que se lean los subtítulos blancos.
+- Voynich (escenas vyvilla, vylibrary, vybook, vystudy, vytrain, vyvault; personajes dealer, analyst). Nuevo: "caption_box": true en una frase pone una banda oscura detrás del subtítulo (usar en fondos claros, p. ej. páginas de libro).

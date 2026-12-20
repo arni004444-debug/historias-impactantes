@@ -338,6 +338,10 @@ CHAR = {
                     skin=hexc("d29c78"), skin2=hexc("ad7656"), age=0.25),
     "trader": dict(coat=hexc("6b4a2c"), coat2=hexc("442c18"), cap=hexc("3a3430"), hair=hexc("3a2616"), beard=hexc("4a3220"), stubble=False,
                    skin=hexc("e8b894"), skin2=hexc("c48e6c"), age=0.4),
+    "dealer": dict(coat=hexc("2e2e34"), coat2=hexc("1a1a1e"), cap=hexc("15151a"), hair=hexc("2a1e18"), beard=None, moustache=hexc("2a1e18"),
+                   stubble=False, skin=hexc("ecc0a0"), skin2=hexc("cc9878"), age=0.45),
+    "analyst": dict(coat=hexc("6a5a44"), coat2=hexc("463a2a"), cap=hexc("4a4a4e"), hair=hexc("8a6a4a"), beard=None, stubble=False,
+                    skin=hexc("f0c8a8"), skin2=hexc("d0a080"), age=0.5),
     "researcher": dict(coat=hexc("b8322a"), coat2=hexc("7e1f19"), cap=hexc("1d2433"), hair=hexc("5a3a22"), beard=None, stubble=True,
                        skin=hexc("ecc0a0"), skin2=hexc("cc9878"), age=0.25),
     "researcher2": dict(coat=hexc("2f5a8a"), coat2=hexc("1e3c5e"), cap=hexc("6b1f1a"), hair=hexc("c9a46a"), beard=hexc("b08a50"), stubble=False,
@@ -4349,6 +4353,496 @@ def sc_tgsky(ctx, t, o):
 
 SCENES_TG = {"tgpost": sc_tgpost, "tgforest": sc_tgforest, "tgsky": sc_tgsky}
 
+# ------------------------------------------------------------------ Voynich scenes
+def sc_vyvilla(ctx, t, o):
+    sky(ctx, hexc("2a3a66"), hexc("f0a86a"), H * 0.52)
+    glow(ctx, W * 0.25, H * 0.45, 400, hexc("ffcf8a"), 0.5)
+    clouds(ctx, t, 220, 5, (1, 0.85, 0.75, 0.35), 8, 0.6, 101.0)
+    # rolling hills
+    for k, (y0, col) in enumerate([(0.5, "6a6a4a"), (0.56, "5a6a3a")]):
+        ctx.move_to(-40, H)
+        for i in range(13):
+            ctx.line_to(i * W / 12, H * (y0 + 0.025 * math.sin(i * 1.3 + k)))
+        ctx.line_to(W + 40, H)
+        ctx.close_path()
+        fill(ctx, hexc(col))
+    # villa: ochre facade with arches and a tower
+    vx, vy = W * 0.5, H * 0.66
+    ctx.rectangle(vx - 380, vy - 330, 760, 330)
+    fill(ctx, lin(vx - 380, 0, vx + 380, 0, [(0, hexc("e0b27a")), (1, hexc("b07e4e"))]))
+    ctx.rectangle(vx + 160, vy - 520, 180, 190)
+    fill(ctx, lin(vx + 160, 0, vx + 340, 0, [(0, hexc("e0b27a")), (1, hexc("a87244"))]))
+    poly(ctx, [(vx + 140, vy - 520), (vx + 250, vy - 590), (vx + 360, vy - 520)])
+    fill(ctx, hexc("9a4a30"))
+    poly(ctx, [(vx - 410, vy - 330), (vx - 380, vy - 370), (vx + 380, vy - 370), (vx + 410, vy - 330)])
+    fill(ctx, hexc("9a4a30"))
+    for k in range(7):
+        ax = vx - 330 + k * 100
+        ctx.move_to(ax - 30, vy)
+        ctx.line_to(ax - 30, vy - 110)
+        ctx.arc(ax, vy - 110, 30, math.pi, 0)
+        ctx.line_to(ax + 30, vy)
+        ctx.close_path()
+        fill(ctx, hexc("4a3020"))
+        ctx.rectangle(ax - 22, vy - 270, 44, 70)
+        fill(ctx, hexc("ffcf7a") if k % 3 == 1 else hexc("3a2a1e"))
+    for k in range(3):
+        ctx.rectangle(vx + 210 + k * 0, vy - 480, 80, 60)
+        fill(ctx, hexc("3a2a1e"))
+    # cypresses
+    for k, x in enumerate((0.08, 0.16, 0.86, 0.94)):
+        cx_, cy_ = W * x, H * 0.72
+        sw = math.sin(t * 0.8 + k) * 6
+        ctx.move_to(cx_, cy_)
+        ctx.curve_to(cx_ - 55, cy_ - 150, cx_ - 30 + sw, cy_ - 420, cx_ + sw, cy_ - 520)
+        ctx.curve_to(cx_ + 30 + sw, cy_ - 420, cx_ + 55, cy_ - 150, cx_, cy_)
+        fill(ctx, lin(cx_ - 50, 0, cx_ + 50, 0, [(0, hexc("2a3a22")), (1, hexc("15201a"))]))
+    # gravel path
+    poly(ctx, [(W * 0.42, H), (W * 0.47, vy), (W * 0.53, vy), (W * 0.58, H)])
+    fill(ctx, lin(0, vy, 0, H, [(0, hexc("c8b088")), (1, hexc("8a7458"))]))
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, (0.05, 0.03, 0.08, 0.12))
+
+
+def _glyphs(ctx, x, y, w, rows, size, seed, col=(0.25, 0.18, 0.12, 0.9)):
+    rnd = np.random.default_rng(seed)
+    ctx.set_source_rgba(*col)
+    ctx.set_line_width(size * 0.13)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for r in range(rows):
+        cx = x
+        yy = y + r * size * 1.5
+        while cx < x + w - size:
+            n = rnd.integers(2, 6)
+            for _ in range(n):
+                g = rnd.integers(0, 6)
+                s = size * 0.5
+                if g == 0:
+                    ctx.arc(cx + s * 0.5, yy, s * 0.4, 0, TAU)
+                elif g == 1:
+                    ctx.move_to(cx, yy + s * 0.4)
+                    ctx.curve_to(cx + s * 0.3, yy - s, cx + s * 0.8, yy - s, cx + s, yy + s * 0.4)
+                elif g == 2:
+                    ctx.move_to(cx + s * 0.2, yy - s * 0.9)
+                    ctx.line_to(cx + s * 0.2, yy + s * 0.4)
+                    ctx.arc(cx + s * 0.55, yy, s * 0.35, math.pi, 0)
+                elif g == 3:
+                    ctx.move_to(cx, yy)
+                    ctx.curve_to(cx + s * 0.4, yy - s * 0.6, cx + s * 0.8, yy + s * 0.6, cx + s, yy)
+                elif g == 4:
+                    ctx.arc(cx + s * 0.5, yy, s * 0.4, 0.3, TAU - 0.3)
+                else:
+                    ctx.move_to(cx + s * 0.1, yy + s * 0.4)
+                    ctx.line_to(cx + s * 0.5, yy - s * 0.9)
+                    ctx.line_to(cx + s * 0.9, yy + s * 0.4)
+                ctx.new_sub_path()
+                cx += s * 1.15
+            cx += size * 0.6
+        ctx.stroke()
+
+
+def _vyplant(ctx, x, y, s, t, seed, kind=0):
+    rnd = np.random.default_rng(seed)
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    # tangled roots
+    ctx.set_line_width(10)
+    for k in range(7):
+        ctx.move_to(0, 0)
+        a = rnd.uniform(0.3, 2.8)
+        ctx.curve_to(math.cos(a) * 60, 40 + rnd.random() * 30, math.cos(a) * 120, 80 + rnd.random() * 60, math.cos(a) * (140 + rnd.random() * 60), 150 + rnd.random() * 60)
+        ctx.set_source_rgba(0.55, 0.38, 0.2, 0.9)
+        ctx.stroke()
+    ellipse(ctx, 0, 30, 60, 40)
+    fill(ctx, hexc("9a6a3a"))
+    # stem
+    sw = math.sin(t * 0.8 + seed) * 8
+    ctx.move_to(0, 0)
+    ctx.curve_to(10, -120, -10 + sw, -260, sw, -360)
+    ctx.set_line_width(12)
+    ctx.set_source_rgba(0.35, 0.5, 0.25, 1)
+    ctx.stroke()
+    # odd leaves
+    for k in range(5 if kind == 0 else 7):
+        yy = -60 - k * 55
+        side = 1 if k % 2 else -1
+        ctx.save()
+        ctx.translate(sw * (k / 5), yy)
+        ctx.rotate(side * (0.6 + 0.1 * math.sin(t + k)))
+        ellipse(ctx, side * 70, 0, 75, 24 if kind == 0 else 34)
+        fill(ctx, lin(0, -30, 0, 30, [(0, hexc("7aa04a")), (1, hexc("3f6a2c"))]))
+        if kind == 1:
+            for j in range(4):
+                ctx.arc(side * (30 + j * 25), 0, 6, 0, TAU)
+                fill(ctx, hexc("2f5a24"))
+        ctx.restore()
+    # flower: blue and red petals in a strange ring
+    fx_, fy = sw, -380
+    for k in range(9 if kind == 0 else 6):
+        a = k * TAU / (9 if kind == 0 else 6) + t * 0.1
+        ellipse(ctx, fx_ + math.cos(a) * 45, fy + math.sin(a) * 45, 32, 22)
+        fill(ctx, hexc("4a6ab8") if k % 2 else hexc("c8563a"))
+    ctx.arc(fx_, fy, 30, 0, TAU)
+    fill(ctx, hexc("e0b84a"))
+    ctx.restore()
+
+
+def sc_vybook(ctx, t, o):
+    page = o.get("page", "plant")
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, rad(W * 0.5, H * 0.5, 100, 1100, [(0, hexc("4a3020")), (1, hexc("1a100a"))]))
+    # candle light
+    fl = 0.9 + 0.1 * math.sin(t * 9)
+    glow(ctx, W * 0.15, H * 0.15, 600 * fl, hexc("ffcf7a"), 0.25)
+    if page == "copy":
+        # dealer's notebook with copied glyphs and a pencil
+        rrect(ctx, W * 0.1, H * 0.2, W * 0.8, H * 0.62, 10)
+        fill(ctx, hexc("efe9d8"))
+        for k in range(22):
+            ctx.rectangle(W * 0.1, H * 0.24 + k * 50, W * 0.8, 2)
+            fill(ctx, (0.4, 0.5, 0.7, 0.35))
+        _glyphs(ctx, W * 0.14, H * 0.27, W * 0.7, 12, 46, 77, (0.15, 0.15, 0.2, 0.85))
+        ctx.save()
+        ctx.translate(W * 0.62 + math.sin(t * 3) * 20, H * 0.62)
+        ctx.rotate(-0.7)
+        rrect(ctx, 0, -10, 340, 22, 6)
+        fill(ctx, hexc("d8a23a"))
+        poly(ctx, [(0, -11), (-40, 0), (0, 11)])
+        fill(ctx, hexc("e8c8a0"))
+        ctx.restore()
+        return
+    # open vellum book, two pages
+    bx, by, bw, bh = W * 0.06, H * 0.18, W * 0.88, H * 0.66
+    rrect(ctx, bx - 14, by - 14, bw + 28, bh + 28, 18)
+    fill(ctx, hexc("5a3a22"))
+    for side in (0, 1):
+        px = bx + side * bw / 2
+        ctx.rectangle(px, by, bw / 2, bh)
+        fill(ctx, lin(px, 0, px + bw / 2, 0, [(0, hexc("e8dcbc") if side else hexc("c9b890")), (0.15, hexc("efe4c6")), (1, hexc("d6c6a0") if side else hexc("efe4c6"))]))
+    ctx.rectangle(bx + bw / 2 - 3, by, 6, bh)
+    fill(ctx, (0.3, 0.2, 0.1, 0.4))
+    # stains
+    rnd = np.random.default_rng(31)
+    for k in range(10):
+        ellipse(ctx, bx + rnd.random() * bw, by + rnd.random() * bh, 30 + rnd.random() * 50, 20 + rnd.random() * 30)
+        fill(ctx, (0.6, 0.45, 0.25, 0.08))
+    if page in ("plant", "plant2"):
+        _glyphs(ctx, bx + 40, by + 60, bw / 2 - 80, 9, 34, 5 if page == "plant" else 6)
+        _vyplant(ctx, bx + bw * 0.73, by + bh * 0.62, 1.0, t, 3 if page == "plant" else 8, 0 if page == "plant" else 1)
+        _glyphs(ctx, bx + bw / 2 + 40, by + bh - 160, bw / 2 - 80, 3, 30, 9)
+        _glyphs(ctx, bx + 40, by + bh * 0.55, bw / 2 - 80, 9, 34, 15 if page == "plant" else 16)
+    elif page == "stars":
+        cx, cy = bx + bw * 0.5, by + bh * 0.47
+        for k, (r, col) in enumerate(((330, "4a6ab8"), (250, "e0b84a"), (170, "c8563a"))):
+            ctx.arc(cx, cy, r, 0, TAU)
+            ctx.set_line_width(5)
+            ctx.set_source_rgba(0.3, 0.2, 0.12, 0.9)
+            ctx.stroke()
+            ctx.arc(cx, cy, r - 6, 0, TAU)
+            ctx.arc_negative(cx, cy, r - 70, TAU, 0)
+            fill(ctx, (*hexc(col)[:3], 0.25))
+        for k in range(12):
+            a = k * TAU / 12 + t * 0.05
+            r = 290
+            x, y = cx + math.cos(a) * r, cy + math.sin(a) * r
+            for j in range(5):
+                b = j * TAU / 5 - math.pi / 2
+                ctx.line_to(x + math.cos(b) * 18, y + math.sin(b) * 18)
+                ctx.line_to(x + math.cos(b + 0.63) * 7, y + math.sin(b + 0.63) * 7)
+            ctx.close_path()
+            fill(ctx, hexc("e0b84a"))
+        # sun face in centre
+        ctx.arc(cx, cy, 90, 0, TAU)
+        fill(ctx, hexc("e8c04a"))
+        for k in range(16):
+            a = k * TAU / 16 + t * 0.2
+            poly(ctx, [(cx + math.cos(a - 0.1) * 90, cy + math.sin(a - 0.1) * 90), (cx + math.cos(a) * 130, cy + math.sin(a) * 130), (cx + math.cos(a + 0.1) * 90, cy + math.sin(a + 0.1) * 90)])
+            fill(ctx, hexc("d89a3a"))
+        _glyphs(ctx, cx - 200, cy + 370, 400, 2, 30, 41)
+    elif page == "letter":
+        _glyphs(ctx, bx + 40, by + 60, bw - 80, 6, 34, 51)
+        ctx.save()
+        ctx.translate(W * 0.5, H * 0.56)
+        ctx.rotate(-0.06 + 0.01 * math.sin(t))
+        rrect(ctx, -330, -260, 660, 520, 6)
+        fill(ctx, hexc("f4ecd6"))
+        ctx.set_source_rgba(0.2, 0.15, 0.1, 0.85)
+        ctx.select_font_face("Caveat")
+        ctx.set_font_size(54)
+        for k, line in enumerate(("Reverende et Eximie", "Domine…", "librum hunc…", "nemo legere potuit", "", "Pragae, 1665")):
+            ctx.move_to(-280, -170 + k * 75)
+            ctx.show_text(line)
+        ctx.arc(200, 190, 50, 0, TAU)
+        fill(ctx, (0.6, 0.12, 0.1, 0.9))
+        ctx.restore()
+
+
+def _bookstack(ctx, x, y, n, seed):
+    rnd = np.random.default_rng(seed)
+    yy = y
+    for k in range(n):
+        w = 160 + rnd.random() * 80
+        h = 26 + rnd.random() * 20
+        rrect(ctx, x - w / 2 + rnd.normal(0, 8), yy - h, w, h, 4)
+        fill(ctx, [hexc("6a2a1e"), hexc("3a4a2a"), hexc("5a3a22"), hexc("2a3a5a")][k % 4])
+        yy -= h
+
+
+def sc_vylibrary(ctx, t, o):
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("3a2a1e")), (1, hexc("1e140c"))]))
+    # tall window with dusty beam
+    wx = W * 0.62
+    ctx.move_to(wx, H * 0.36)
+    ctx.line_to(wx, H * 0.12)
+    ctx.arc(wx + 120, H * 0.12, 120, math.pi, 0)
+    ctx.line_to(wx + 240, H * 0.36)
+    ctx.close_path()
+    fill(ctx, lin(0, 0, 0, H * 0.36, [(0, hexc("b8d0e0")), (1, hexc("f0d8a8"))]))
+    poly(ctx, [(wx, H * 0.36), (wx + 240, H * 0.36), (W * 0.7, H * 0.8), (W * 0.25, H * 0.8)])
+    ctx.set_source_rgba(1, 0.85, 0.55, 0.07 + 0.02 * math.sin(t))
+    ctx.fill()
+    # shelves full of books
+    for row in range(4):
+        y = H * (0.12 + row * 0.11)
+        ctx.rectangle(0, y, W * 0.5, 14)
+        fill(ctx, hexc("4a2e18"))
+        rnd = np.random.default_rng(row)
+        x = 10
+        while x < W * 0.48:
+            w = 18 + rnd.random() * 22
+            h = 90 + rnd.random() * 40
+            ctx.rectangle(x, y - h, w, h)
+            fill(ctx, [hexc("6a2a1e"), hexc("3a4a2a"), hexc("5a3a22"), hexc("2a3a5a"), hexc("7a5a2a")][int(rnd.random() * 5)])
+            x += w + 2
+    # floor
+    ctx.rectangle(0, H * 0.78, W, H * 0.22)
+    fill(ctx, lin(0, H * 0.78, 0, H, [(0, hexc("4a3220")), (1, hexc("241810"))]))
+    if o.get("chests"):
+        for k, (cx, s_) in enumerate(((0.22, 1.0), (0.78, 0.9))):
+            x, y = W * cx, H * 0.86
+            rrect(ctx, x - 200 * s_, y - 180 * s_, 400 * s_, 180 * s_, 10)
+            fill(ctx, lin(0, y - 180, 0, y, [(0, hexc("6a4424")), (1, hexc("3a2412"))]))
+            for b in (-120, 0, 120):
+                ctx.rectangle(x + b * s_ - 10, y - 180 * s_, 20, 180 * s_)
+                fill(ctx, hexc("2a2a2a"))
+        cx, y = W * 0.5, H * 0.92
+        rrect(ctx, cx - 230, y - 200, 460, 200, 10)
+        fill(ctx, lin(0, y - 200, 0, y, [(0, hexc("7a5028")), (1, hexc("3a2412"))]))
+        if o.get("open"):
+            poly(ctx, [(cx - 230, y - 200), (cx - 250, y - 420), (cx + 210, y - 420), (cx + 230, y - 200)])
+            fill(ctx, hexc("5a381c"))
+            _bookstack(ctx, cx - 110, y - 200, 4, 2)
+            _bookstack(ctx, cx + 110, y - 200, 3, 3)
+            if o.get("glow_book"):
+                gb = 0.6 + 0.4 * abs(math.sin(t * 1.5))
+                glow(ctx, cx, y - 250, 160, hexc("ffd88a"), 0.5 * gb)
+                rrect(ctx, cx - 60, y - 290, 120, 80, 8)
+                fill(ctx, hexc("c8a878"))
+                rrect(ctx, cx - 50, y - 282, 100, 64, 6)
+                fill(ctx, hexc("b8966a"))
+        else:
+            rrect(ctx, cx - 240, y - 220, 480, 40, 10)
+            fill(ctx, hexc("5a381c"))
+    # dust in the beam
+    for k in range(30):
+        x = W * 0.3 + ((k * 97 + t * 12) % (W * 0.4))
+        y = H * 0.4 + ((k * 53 + t * 6) % (H * 0.35))
+        ctx.arc(x, y, 2, 0, TAU)
+        ctx.set_source_rgba(1, 1, 0.9, 0.35)
+        ctx.fill()
+
+
+def sc_vystudy(ctx, t, o):
+    night = o.get("night")
+    modern = o.get("modern")
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("2e3238") if not modern else hexc("3a4452")), (1, hexc("15181c"))]))
+    # window
+    ctx.rectangle(W * 0.6, H * 0.08, 340, 380)
+    fill(ctx, lin(0, H * 0.08, 0, H * 0.3, [(0, hexc("0a1020") if night else hexc("8aa8c8")), (1, hexc("1a2440") if night else hexc("cfd8e0"))]))
+    ctx.set_line_width(12)
+    ctx.set_source_rgba(0.2, 0.2, 0.22, 1)
+    ctx.rectangle(W * 0.6, H * 0.08, 340, 380)
+    ctx.move_to(W * 0.6 + 170, H * 0.08)
+    ctx.line_to(W * 0.6 + 170, H * 0.08 + 380)
+    ctx.stroke()
+    # wall board with pinned pages and strings
+    rrect(ctx, W * 0.05, H * 0.08, W * 0.48, H * 0.28, 6)
+    fill(ctx, hexc("8a6a4a"))
+    rnd = np.random.default_rng(12)
+    pts = []
+    for k in range(7):
+        x, y = W * (0.08 + rnd.random() * 0.38), H * (0.1 + rnd.random() * 0.2)
+        rrect(ctx, x, y, 110, 80, 3)
+        fill(ctx, hexc("efe6cf"))
+        _glyphs(ctx, x + 8, y + 18, 95, 3, 18, 100 + k)
+        pts.append((x + 55, y + 5))
+    ctx.set_line_width(3)
+    ctx.set_source_rgba(0.8, 0.15, 0.12, 0.9)
+    for a, b in zip(pts, pts[1:]):
+        ctx.move_to(*a)
+        ctx.line_to(*b)
+    ctx.stroke()
+    # desk
+    ty = H * 0.66
+    ctx.rectangle(-20, ty, W + 40, 40)
+    fill(ctx, hexc("5a3a22"))
+    ctx.rectangle(-20, ty + 40, W + 40, H)
+    fill(ctx, hexc("2a1c12"))
+    for k in range(4):
+        ctx.save()
+        ctx.translate(W * (0.12 + k * 0.12), ty - 6)
+        ctx.rotate(-0.1 + k * 0.08)
+        ctx.rectangle(-80, -30, 160, 36)
+        fill(ctx, hexc("efe6cf"))
+        ctx.restore()
+    if o.get("machine"):
+        mx = W * 0.65
+        rrect(ctx, mx - 170, ty - 200, 340, 200, 16)
+        fill(ctx, lin(0, ty - 200, 0, ty, [(0, hexc("3a3a36")), (1, hexc("1e1e1c"))]))
+        for r in range(3):
+            for c in range(8):
+                ctx.arc(mx - 140 + c * 40, ty - 120 + r * 38, 14, 0, TAU)
+                lit = (int(t * 3) + r * 3 + c) % 11 == 0
+                fill(ctx, hexc("ffd06a") if lit else hexc("cfc8b0"))
+        for k in range(3):
+            ctx.arc(mx - 60 + k * 60, ty - 175, 22, 0, TAU)
+            fill(ctx, hexc("8a8478"))
+    if modern:
+        mx = W * 0.62
+        rrect(ctx, mx - 190, ty - 300, 380, 250, 12)
+        fill(ctx, hexc("1a1c20"))
+        rrect(ctx, mx - 175, ty - 285, 350, 220, 6)
+        fill(ctx, hexc("0e2a3a"))
+        _glyphs(ctx, mx - 160, ty - 250, 320, 5, 22, 300 + int(t * 2) % 5, (0.4, 0.9, 1, 0.8))
+        ctx.rectangle(mx - 20, ty - 50, 40, 50)
+        fill(ctx, hexc("1a1c20"))
+    if o.get("lamp") or night:
+        lx = W * 0.25
+        ctx.move_to(lx, ty)
+        ctx.line_to(lx + 40, ty - 200)
+        ctx.set_line_width(10)
+        ctx.set_source_rgba(0.2, 0.3, 0.2, 1)
+        ctx.stroke()
+        poly(ctx, [(lx - 20, ty - 220), (lx + 100, ty - 220), (lx + 70, ty - 170), (lx + 10, ty - 170)])
+        fill(ctx, hexc("2a5a3a"))
+        glow(ctx, lx + 40, ty - 60, 360, hexc("ffd88a"), 0.45)
+    if o.get("people"):
+        for k, (x, s_) in enumerate(((0.2, 0.9), (0.82, 1.0))):
+            ctx.save()
+            ctx.translate(W * x, H * 0.9)
+            ctx.scale(s_, s_)
+            ellipse(ctx, 0, -470, 55, 65)
+            fill(ctx, hexc("1e1a18"))
+            rrect(ctx, -110, -410, 220, 420, 70)
+            fill(ctx, hexc("1e1a18"))
+            ctx.restore()
+    if night and not o.get("lamp"):
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, (0.02, 0.03, 0.08, 0.25))
+
+
+def sc_vytrain(ctx, t, o):
+    night = o.get("night")
+    # landscape rushing by through the window
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, hexc("3a2418"))
+    wx, wy, ww, wh = W * 0.08, H * 0.12, W * 0.84, H * 0.38
+    ctx.save()
+    rrect(ctx, wx, wy, ww, wh, 40)
+    ctx.clip()
+    sky(ctx, hexc("0a1020") if night else hexc("6a9ac8"), hexc("1a2a40") if night else hexc("f0d8b0"), wy + wh * 0.6)
+    for k in range(10):
+        x = ((k * 230 - t * 600) % (W + 400)) - 200
+        ctx.arc(x, wy + wh * 0.65, 140, math.pi, 0)
+        fill(ctx, hexc("1a2a1a") if night else hexc("5a7a3a"))
+    for k in range(3):
+        x = ((k * 460 - t * 1500) % (W + 300)) - 150
+        ctx.rectangle(x, wy + wh * 0.15, 10, wh)
+        fill(ctx, (0.15, 0.1, 0.06, 0.7))
+        ctx.rectangle(x - 30, wy + wh * 0.18, 70, 6)
+        fill(ctx, (0.15, 0.1, 0.06, 0.7))
+    if night:
+        ctx.arc(wx + ww * 0.8, wy + 80, 40, 0, TAU)
+        fill(ctx, hexc("efe9d8"))
+    ctx.restore()
+    ctx.set_line_width(26)
+    ctx.set_source_rgba(0.45, 0.3, 0.18, 1)
+    rrect(ctx, wx, wy, ww, wh, 40)
+    ctx.stroke()
+    # seat backs and small table
+    rrect(ctx, W * 0.04, H * 0.55, W * 0.92, H * 0.2, 30)
+    fill(ctx, lin(0, H * 0.55, 0, H * 0.75, [(0, hexc("7a2a24")), (1, hexc("4a1814"))]))
+    for k in range(6):
+        ctx.arc(W * (0.12 + k * 0.15), H * 0.62, 10, 0, TAU)
+        fill(ctx, hexc("3a100c"))
+    ty = H * 0.78 + math.sin(t * 14) * 3
+    rrect(ctx, W * 0.15, ty, W * 0.7, 40, 8)
+    fill(ctx, hexc("6a4424"))
+    ctx.rectangle(0, ty + 40, W, H)
+    fill(ctx, hexc("2a1810"))
+    if o.get("book"):
+        rrect(ctx, W * 0.36, ty - 30, W * 0.28, 40, 6)
+        fill(ctx, hexc("c8a878"))
+        rrect(ctx, W * 0.36, ty - 40, W * 0.28, 14, 6)
+        fill(ctx, hexc("efe4c6"))
+    else:
+        # leather suitcase
+        rrect(ctx, W * 0.3, ty - 220, W * 0.4, 220, 18)
+        fill(ctx, lin(0, ty - 220, 0, ty, [(0, hexc("8a5a2a")), (1, hexc("5a3818"))]))
+        rrect(ctx, W * 0.46, ty - 260, W * 0.08, 50, 14)
+        ctx.set_line_width(12)
+        ctx.set_source_rgba(0.3, 0.2, 0.1, 1)
+        ctx.stroke()
+        for x in (0.36, 0.64):
+            ctx.rectangle(W * x - 10, ty - 220, 20, 220)
+            fill(ctx, hexc("4a2a10"))
+
+
+def sc_vyvault(ctx, t, o):
+    """Rare-book library: dark marble hall, glass case with the open manuscript."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("1a1e24")), (1, hexc("0a0c10"))]))
+    # translucent marble wall panels glowing
+    for k in range(4):
+        x = W * (0.02 + k * 0.25)
+        rrect(ctx, x, H * 0.06, W * 0.22, H * 0.5, 6)
+        fill(ctx, rad(x + W * 0.11, H * 0.3, 20, 500, [(0, hexc("d8a860")), (1, hexc("5a3a1c"))]))
+        rnd = np.random.default_rng(k)
+        for j in range(6):
+            ctx.move_to(x + rnd.random() * W * 0.22, H * 0.06)
+            ctx.curve_to(x + rnd.random() * W * 0.22, H * 0.2, x + rnd.random() * W * 0.22, H * 0.4, x + rnd.random() * W * 0.22, H * 0.56)
+            ctx.set_line_width(3)
+            ctx.set_source_rgba(0.95, 0.8, 0.5, 0.3)
+            ctx.stroke()
+    # glass case on a plinth
+    cx = W * 0.5
+    rrect(ctx, cx - 260, H * 0.7, 520, H * 0.3, 8)
+    fill(ctx, lin(cx - 260, 0, cx + 260, 0, [(0, hexc("2a2e34")), (1, hexc("15181c"))]))
+    rrect(ctx, cx - 280, H * 0.5, 560, H * 0.2, 6)
+    fill(ctx, (0.6, 0.8, 0.9, 0.12))
+    ctx.set_line_width(4)
+    ctx.set_source_rgba(0.8, 0.9, 1, 0.45)
+    rrect(ctx, cx - 280, H * 0.5, 560, H * 0.2, 6)
+    ctx.stroke()
+    # tiny open book inside
+    bx, by = cx - 200, H * 0.6
+    poly(ctx, [(bx, by), (cx, by - 40), (cx + 200, by), (cx + 200, by + 110), (cx, by + 80), (bx, by + 110)])
+    fill(ctx, hexc("efe4c6"))
+    _vyplant(ctx, cx + 100, by + 80, 0.18, t, 3)
+    _glyphs(ctx, bx + 20, by + 10, 160, 4, 14, 9)
+    glow(ctx, cx, by + 40, 300, hexc("fff0c8"), 0.25 + 0.05 * math.sin(t))
+    poly(ctx, [(cx - 270, H * 0.51), (cx - 200, H * 0.51), (cx - 320, H * 0.69), (cx - 390, H * 0.69)])
+    fill(ctx, (1, 1, 1, 0.08))
+    if o.get("dark"):
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, rad(cx, H * 0.6, 200, 1200, [(0, (0, 0, 0, 0)), (1, (0, 0, 0, 0.7))]))
+
+
+SCENES_VY = {"vyvilla": sc_vyvilla, "vybook": sc_vybook, "vylibrary": sc_vylibrary, "vystudy": sc_vystudy, "vytrain": sc_vytrain, "vyvault": sc_vyvault}
+
 
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
@@ -4359,6 +4853,7 @@ SCENES.update(SCENES_OI)
 SCENES.update(SCENES_HV)
 SCENES.update(SCENES_AK)
 SCENES.update(SCENES_TG)
+SCENES.update(SCENES_VY)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

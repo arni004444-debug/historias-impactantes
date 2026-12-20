@@ -1,0 +1,270 @@
+{
+ "story_id": "voynich",
+ "title": "El libro que nadie puede leer",
+ "subtitle": "ITALIA · 1912",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A: comprar el libro, cueste lo que cueste.",
+   "vscene": {
+    "scene": "vylibrary",
+    "actors": [],
+    "opts": {
+     "chests": true,
+     "open": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Los monjes aceptan. Y te piden que no cuentes nunca de dónde lo sacaste.",
+   "vscene": {
+    "scene": "vylibrary",
+    "actors": [
+     {
+      "name": "dealer",
+      "kind": "bust",
+      "expr": "neutral",
+      "look": 0.3
+     }
+    ],
+    "opts": {
+     "chests": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Lo guardas en tu maleta, y vuelves a casa en tren.",
+   "vscene": {
+    "scene": "vytrain",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "maleta"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Durante todo el viaje, no puedes dejar de mirarlo.",
+   "vscene": {
+    "scene": "vytrain",
+    "actors": [],
+    "opts": {
+     "book": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Pasas las páginas una y otra vez, buscando alguna pista. Una palabra conocida. Lo que sea.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "plant2"
+    },
+    "caption_box": true
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "Pasas"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Enseñas el libro a profesores, a expertos en idiomas antiguos, a sabios de todo el mundo.",
+   "vscene": {
+    "scene": "vystudy",
+    "actors": [],
+    "opts": {
+     "people": true
+    }
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "Enseñas"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Ninguno consigue leer ni una sola palabra.",
+   "vscene": {
+    "scene": "vystudy",
+    "actors": [
+     {
+      "name": "analyst",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Uno dice que es un libro de medicina. Otro, que habla de las estrellas. Nadie puede demostrarlo.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "stars"
+    },
+    "caption_box": true
+   },
+   "move": "truck_left",
+   "caption_box": true
+  },
+  {
+   "text": "Pasan los años. Llega la guerra. Y los mejores descifradores de códigos secretos lo intentan también.",
+   "vscene": {
+    "scene": "vystudy",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "machine": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "guerra"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Son los mismos que rompen los mensajes cifrados del enemigo.",
+   "vscene": {
+    "scene": "vystudy",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "machine": true,
+     "zoom": 1.3,
+     "focus": [
+      0.65,
+      0.62
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "enemigo",
+     "offset": -0.5
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Y fracasan.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "stars"
+    },
+    "caption_box": true
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "fracasan"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Algunos empiezan a pensar que el libro es una broma. Un engaño muy antiguo.",
+   "vscene": {
+    "scene": "vystudy",
+    "actors": [
+     {
+      "name": "analyst",
+      "kind": "bust",
+      "expr": "neutral",
+      "look": -0.3
+     }
+    ],
+    "opts": {
+     "night": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "truck_left",
+   "caption_y": 1720
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "plant"
+    },
+    "caption_box": true
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "seed": 4321
+  },
+  {
+   "text": "La A: intentas descifrarlo tú mismo, letra por letra.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: lo dejas en una gran biblioteca, para que lo estudie todo el mundo.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Lo descifras tú mismo",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Lo dejas en una biblioteca",
+  "image": "cards/b.png"
+ }
+}

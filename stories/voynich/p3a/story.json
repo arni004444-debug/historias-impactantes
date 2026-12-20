@@ -1,0 +1,295 @@
+{
+ "story_id": "voynich",
+ "title": "El libro que nadie puede leer",
+ "subtitle": "ITALIA · 1912",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A: descifrarlo tú mismo.",
+   "vscene": {
+    "scene": "vystudy",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "lamp": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Durante años, apuntas cada letra. Cuentas cuántas veces aparece cada una.",
+   "vscene": {
+    "scene": "vystudy",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "lamp": true,
+     "zoom": 1.3,
+     "focus": [
+      0.4,
+      0.65
+     ]
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "apuntas"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Tus apuntes llenan cajas enteras.",
+   "vscene": {
+    "scene": "vystudy",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "lamp": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Encuentras palabras que se repiten. Dos, tres veces seguidas.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "copy"
+    },
+    "caption_box": true
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.3,
+     "y": 0.35,
+     "r": 0.1,
+     "word": "repiten"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Crees que estás cerca. Pero cada vez que lo intentas, el sentido se escapa.",
+   "vscene": {
+    "scene": "vystudy",
+    "actors": [
+     {
+      "name": "dealer",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {
+     "night": true,
+     "lamp": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Mueres sin haber leído ni una línea.",
+   "vscene": {
+    "scene": "vyvault",
+    "actors": [],
+    "opts": {
+     "dark": true
+    }
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "línea"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Hoy, ese libro se llama el manuscrito Voynich. Por el librero que lo compró.",
+   "vscene": {
+    "scene": "vyvault",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "Voynich",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "EL MANUSCRITO VOYNICH",
+     "word": "Voynich",
+     "dur": 2.4
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Está guardado en una biblioteca de Estados Unidos. Y cualquiera puede ver sus páginas por internet.",
+   "vscene": {
+    "scene": "vyvault",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.58,
+     "r": 0.14,
+     "word": "guardado"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "En dos mil nueve analizaron el pergamino. Se hizo hace unos seiscientos años.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "stars"
+    },
+    "caption_box": true
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Sus letras se repiten como las de un idioma de verdad. Pero nadie sabe cuál.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "plant",
+     "zoom": 1.4,
+     "focus": [
+      0.3,
+      0.35
+     ]
+    },
+    "caption_box": true
+   },
+   "move": "push_focus",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.3,
+     "y": 0.35,
+     "r": 0.1,
+     "word": "letras"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Unos creen que es un código secreto. Otros, un idioma inventado. Otros, un engaño perfecto.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "plant2"
+    },
+    "caption_box": true
+   },
+   "move": "orbit_left",
+   "caption_box": true
+  },
+  {
+   "text": "Lo han analizado ordenadores e inteligencias artificiales. Y tampoco lo han conseguido.",
+   "vscene": {
+    "scene": "vystudy",
+    "actors": [],
+    "opts": {
+     "modern": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Hasta hoy, nadie ha conseguido leer ni una sola frase.",
+   "vscene": {
+    "scene": "vyvault",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "frase"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Es una historia real. Y quizá, la respuesta esté esperando a alguien como tú.",
+   "vscene": {
+    "scene": "vyvault",
+    "actors": [],
+    "opts": {
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.6
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "tú",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "MANUSCRITO VOYNICH",
+     "word": "real",
+     "dur": 2.4
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

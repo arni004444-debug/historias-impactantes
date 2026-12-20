@@ -625,6 +625,11 @@ def main():
                         active = j
                 cb, ca = caps.render(idxs, active)
                 y = sh.get("spec", {}).get("caption_y", 470 if in_end else 420)
+                if sh.get("spec", {}).get("caption_box") and not in_end:
+                    x0 = max((W - ca.shape[1]) // 2 - 36, 0); x1 = min((W + ca.shape[1]) // 2 + 36, W)
+                    y0 = max(y - ca.shape[0] // 2 - 18, 0); y1 = min(y + ca.shape[0] // 2 + 18, H)
+                    roi = fr[y0:y1, x0:x1]
+                    fr[y0:y1, x0:x1] = cv2.addWeighted(roi, 0.4, np.zeros_like(roi), 0.6, 0)
                 blit(fr, cb, ca, (W - ca.shape[1]) // 2, y - ca.shape[0] // 2)
                 break
         if cover is not None and t < 0.45:

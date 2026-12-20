@@ -1,0 +1,354 @@
+{
+ "story_id": "voynich",
+ "title": "El libro que nadie puede leer",
+ "subtitle": "ITALIA · 1912",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "part": 1,
+ "beats": [
+  {
+   "text": "Mil novecientos doce. Una villa antigua, en las colinas cerca de Roma.",
+   "vscene": {
+    "scene": "vyvilla",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "villa"
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "ITALIA · 1912",
+     "word": "Roma",
+     "dur": 2.4
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Eres comerciante de libros raros. Y te han llamado en secreto.",
+   "vscene": {
+    "scene": "vyvilla",
+    "actors": [
+     {
+      "name": "dealer",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.55,
+      "view": "back"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Los monjes que viven aquí necesitan dinero. Quieren vender parte de su biblioteca.",
+   "vscene": {
+    "scene": "vylibrary",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "sfx": [
+    {
+     "type": "door",
+     "word": "monjes"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Te llevan a una sala llena de baúles viejos, cubiertos de polvo.",
+   "vscene": {
+    "scene": "vylibrary",
+    "actors": [],
+    "opts": {
+     "chests": true
+    }
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "sala"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Abres uno. Dentro hay cientos de libros antiguos.",
+   "vscene": {
+    "scene": "vylibrary",
+    "actors": [],
+    "opts": {
+     "chests": true,
+     "open": true
+    }
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "Abres"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Y entre todos ellos, uno pequeño, de piel, sin título.",
+   "vscene": {
+    "scene": "vylibrary",
+    "actors": [],
+    "opts": {
+     "chests": true,
+     "open": true,
+     "glow_book": true,
+     "zoom": 1.4,
+     "focus": [
+      0.5,
+      0.72
+     ]
+    },
+    "caption_box": true
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "pequeño"
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.7,
+     "r": 0.08,
+     "word": "pequeño"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Lo abres. Y no entiendes nada.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "plant"
+    },
+    "caption_box": true
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "abres"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Está escrito con unas letras que no has visto nunca. No es latín. No es griego. No es ningún idioma conocido.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "plant",
+     "zoom": 1.4,
+     "focus": [
+      0.3,
+      0.35
+     ]
+    },
+    "caption_box": true
+   },
+   "move": "truck_right",
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.3,
+     "y": 0.35,
+     "r": 0.1,
+     "word": "letras"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Y está lleno de dibujos de plantas… que no existen.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "plant"
+    },
+    "caption_box": true
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "existen",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.73,
+     "y": 0.45,
+     "r": 0.17,
+     "word": "plantas"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Raíces extrañas. Hojas imposibles. Flores que ningún botánico ha visto jamás.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "plant2"
+    },
+    "caption_box": true
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Pasas las páginas. Hay estrellas, soles, y círculos llenos de símbolos.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "stars"
+    },
+    "caption_box": true
+   },
+   "move": "orbit_left",
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "Pasas"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Dentro hay una carta antigua, de hace doscientos cincuenta años.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "letter"
+    },
+    "caption_box": true
+   },
+   "move": "push_focus",
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "carta"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Dice que ya entonces, nadie fue capaz de leerlo.",
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "letter",
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.5
+     ]
+    },
+    "caption_box": true
+   },
+   "move": "dolly_in",
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "nadie"
+    }
+   ],
+   "caption_box": true
+  },
+  {
+   "text": "Sientes un escalofrío. Tienes en las manos un misterio de siglos.",
+   "vscene": {
+    "scene": "vylibrary",
+    "actors": [
+     {
+      "name": "dealer",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "opts": {
+     "chests": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "vscene": {
+    "scene": "vybook",
+    "actors": [],
+    "opts": {
+     "page": "plant"
+    },
+    "caption_box": true
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "La A: compras el libro, cueste lo que cueste.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: copias algunas páginas, y lo dejas donde estaba.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver la parte dos.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Compras el libro",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Copias unas páginas",
+  "image": "cards/b.png"
+ }
+}

@@ -41,6 +41,12 @@
     "media_id": "18671096029013685",
     "comment_a": "18075451070505718",
     "comment_b": "18119162294146063"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "final": {
@@ -48,15 +54,24 @@
     "A": "stories/tunguska/p3a",
     "B": "stories/tunguska/p3b"
    },
-   "publish_at": "2026-12-20 21:30 Europe/Madrid"
-  }
+   "publish_at": "2026-12-20 21:30 Europe/Madrid",
+   "branch": "A",
+   "published": "2026-12-20 21:21",
+   "instagram": {
+    "media_id": "17988279674900712",
+    "comment_close": "18104018426464230"
+   }
+  },
+  "last_part_published": 3,
+  "finished": true
  },
  "finished_stories": [
   "mary-celeste",
   "roanoke",
   "oak-island",
   "hessdalen",
-  "anticitera"
+  "anticitera",
+  "tunguska"
  ],
  "schedule": [
   "14:00 Europe/Madrid",
@@ -182,6 +197,12 @@
    "url_sha": "70d814b4bea46e9ccfd21a567ec0bd02b29e71de",
    "path": "stories/tunguska/p2a/yt.mp4",
    "title": "El cielo en llamas — Parte 2 | ¿Qué harías tú? 🔥 #shorts"
+  },
+  {
+   "item": "tunguska p3a FINAL",
+   "url_sha": "70d814b4bea46e9ccfd21a567ec0bd02b29e71de",
+   "path": "stories/tunguska/p3a/yt.mp4",
+   "title": "El cielo en llamas — FINAL | El misterio real de Tunguska 🔥 #shorts"
   }
  ],
  "previous_story": {

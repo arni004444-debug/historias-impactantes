@@ -117,12 +117,6 @@
  "story_finished": true,
  "youtube_queue": [
   {
-   "item": "oak-island p2a",
-   "url_sha": "3738886b264f852b9225aaaf3352419a015b296a",
-   "path": "stories/oak-island/p2a/yt.mp4",
-   "title": "El pozo del tesoro — Parte 2 | ¿Qué harías tú? 💰 #shorts"
-  },
-  {
    "item": "oak-island p3b FINAL",
    "url_sha": "3738886b264f852b9225aaaf3352419a015b296a",
    "path": "stories/oak-island/p3b/yt.mp4",
@@ -262,6 +256,11 @@
    "item": "oak-island p1",
    "video_id": "OITXhOXWkK8",
    "date": "2026-12-19"
+  },
+  {
+   "item": "oak-island p2a",
+   "video_id": "84Hho_1O5no",
+   "date": "2026-12-20"
   }
  ]
 }

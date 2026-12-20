@@ -1,69 +1,36 @@
 {
  "current_story": {
-  "id": "tunguska",
-  "title": "El cielo en llamas",
-  "subtitle": "TUNGUSKA · 1908",
+  "id": "voynich",
+  "title": "El libro que nadie puede leer",
+  "subtitle": "ITALIA · 1912",
   "parts_planned": 3,
-  "url_sha": "70d814b4bea46e9ccfd21a567ec0bd02b29e71de",
+  "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
   "part1": {
-   "folder": "stories/tunguska/p1",
-   "publish_at": "2026-12-19 21:30 Europe/Madrid",
+   "folder": "stories/voynich/p1",
+   "publish_at": "2026-12-21 14:00 Europe/Madrid",
    "options": {
-    "A": "Vas hacia la explosión",
-    "B": "Te refugias y esperas"
-   },
-   "published": "2026-12-19 21:21",
-   "instagram": {
-    "media_id": "17881060797581790",
-    "comment_a": "18184574416430920",
-    "comment_b": "18006212511046678"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Compras el libro",
+    "B": "Copias unas páginas"
    }
   },
   "part2": {
    "folders": {
-    "A": "stories/tunguska/p2a",
-    "B": "stories/tunguska/p2b"
+    "A": "stories/voynich/p2a",
+    "B": "stories/voynich/p2b"
    },
-   "publish_at": "2026-12-20 14:00 Europe/Madrid",
+   "publish_at": "2026-12-21 21:30 Europe/Madrid",
    "options": {
-    "A": "Cavas en el centro",
-    "B": "Buscas en los pantanos"
-   },
-   "branch": "A",
-   "published": "2026-12-20 13:51",
-   "instagram": {
-    "media_id": "18671096029013685",
-    "comment_a": "18075451070505718",
-    "comment_b": "18119162294146063"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Lo descifras tú mismo",
+    "B": "Lo dejas en una biblioteca"
    }
   },
   "final": {
    "folders": {
-    "A": "stories/tunguska/p3a",
-    "B": "stories/tunguska/p3b"
+    "A": "stories/voynich/p3a",
+    "B": "stories/voynich/p3b"
    },
-   "publish_at": "2026-12-20 21:30 Europe/Madrid",
-   "branch": "A",
-   "published": "2026-12-20 21:21",
-   "instagram": {
-    "media_id": "17988279674900712",
-    "comment_close": "18104018426464230"
-   }
-  },
-  "last_part_published": 3,
-  "finished": true
+   "publish_at": "2026-12-22 14:00 Europe/Madrid"
+  }
  },
  "finished_stories": [
   "mary-celeste",
@@ -206,23 +173,23 @@
   }
  ],
  "previous_story": {
-  "id": "anticitera",
-  "title": "La máquina del naufragio",
-  "subtitle": "ANTICITERA · 1900",
+  "id": "tunguska",
+  "title": "El cielo en llamas",
+  "subtitle": "TUNGUSKA · 1908",
   "parts_planned": 3,
-  "url_sha": "3a586c37dc7f8c3c5f0aee1d03262874c7e48b5e",
+  "url_sha": "70d814b4bea46e9ccfd21a567ec0bd02b29e71de",
   "part1": {
-   "folder": "stories/anticitera/p1",
-   "publish_at": "2026-12-18 14:00 Europe/Madrid",
+   "folder": "stories/tunguska/p1",
+   "publish_at": "2026-12-19 21:30 Europe/Madrid",
    "options": {
-    "A": "Subes con el brazo de una estatua",
-    "B": "Te quedas a explorar el barco"
+    "A": "Vas hacia la explosión",
+    "B": "Te refugias y esperas"
    },
-   "published": "2026-12-18 13:51",
+   "published": "2026-12-19 21:21",
    "instagram": {
-    "media_id": "18143932468729145",
-    "comment_a": "18177251815504007",
-    "comment_b": "18079778393597080"
+    "media_id": "17881060797581790",
+    "comment_a": "18184574416430920",
+    "comment_b": "18006212511046678"
    },
    "winner": "A",
    "votes": {
@@ -233,20 +200,20 @@
   },
   "part2": {
    "folders": {
-    "A": "stories/anticitera/p2a",
-    "B": "stories/anticitera/p2b"
+    "A": "stories/tunguska/p2a",
+    "B": "stories/tunguska/p2b"
    },
-   "publish_at": "2026-12-18 21:30 Europe/Madrid",
+   "publish_at": "2026-12-20 14:00 Europe/Madrid",
    "options": {
-    "A": "Limpias el bronce tú mismo",
-    "B": "Llamas a los expertos"
+    "A": "Cavas en el centro",
+    "B": "Buscas en los pantanos"
    },
    "branch": "A",
-   "published": "2026-12-18 21:21",
+   "published": "2026-12-20 13:51",
    "instagram": {
-    "media_id": "17920969509547622",
-    "comment_a": "18356548129267010",
-    "comment_b": "18098042054204079"
+    "media_id": "18671096029013685",
+    "comment_a": "18075451070505718",
+    "comment_b": "18119162294146063"
    },
    "winner": "A",
    "votes": {
@@ -257,15 +224,15 @@
   },
   "final": {
    "folders": {
-    "A": "stories/anticitera/p3a",
-    "B": "stories/anticitera/p3b"
+    "A": "stories/tunguska/p3a",
+    "B": "stories/tunguska/p3b"
    },
-   "publish_at": "2026-12-19 14:00 Europe/Madrid",
+   "publish_at": "2026-12-20 21:30 Europe/Madrid",
    "branch": "A",
-   "published": "2026-12-19 13:51",
+   "published": "2026-12-20 21:21",
    "instagram": {
-    "media_id": "17950147881368863",
-    "comment_close": "18028756892715059"
+    "media_id": "17988279674900712",
+    "comment_close": "18104018426464230"
    }
   },
   "last_part_published": 3,

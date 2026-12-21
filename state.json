@@ -17,6 +17,12 @@
     "media_id": "17984558231923004",
     "comment_a": "18111273506573271",
     "comment_b": "18123933026080943"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "part2": {
@@ -28,6 +34,13 @@
    "options": {
     "A": "Lo descifras tú mismo",
     "B": "Lo dejas en una biblioteca"
+   },
+   "branch": "A",
+   "published": "2026-12-21 21:21",
+   "instagram": {
+    "media_id": "18149275294614910",
+    "comment_a": "18035873630863225",
+    "comment_b": "17987352161912960"
    }
   },
   "final": {
@@ -176,6 +189,12 @@
    "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
    "path": "stories/voynich/p1/yt.mp4",
    "title": "El libro que nadie puede leer — Parte 1 | ¿Qué harías tú? 📜 #shorts"
+  },
+  {
+   "item": "voynich p2a",
+   "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
+   "path": "stories/voynich/p2a/yt.mp4",
+   "title": "El libro que nadie puede leer — Parte 2 | ¿Qué harías tú? 📜 #shorts"
   }
  ],
  "previous_story": {

@@ -1,69 +1,36 @@
 {
  "current_story": {
-  "id": "voynich",
-  "title": "El libro que nadie puede leer",
-  "subtitle": "ITALIA · 1912",
+  "id": "piedras",
+  "title": "Las piedras que caminan",
+  "subtitle": "VALLE DE LA MUERTE · 1948",
   "parts_planned": 3,
-  "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
+  "url_sha": "a994f5ee6e6acce4229b821e9900b3672f256260",
   "part1": {
-   "folder": "stories/voynich/p1",
-   "publish_at": "2026-12-21 14:00 Europe/Madrid",
+   "folder": "stories/piedras/p1",
+   "publish_at": "2026-12-22 21:30 Europe/Madrid",
    "options": {
-    "A": "Compras el libro",
-    "B": "Copias unas páginas"
-   },
-   "published": "2026-12-21 13:51",
-   "instagram": {
-    "media_id": "17984558231923004",
-    "comment_a": "18111273506573271",
-    "comment_b": "18123933026080943"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Acampas para verlas moverse",
+    "B": "Las marcas y vuelves en un año"
    }
   },
   "part2": {
    "folders": {
-    "A": "stories/voynich/p2a",
-    "B": "stories/voynich/p2b"
+    "A": "stories/piedras/p2a",
+    "B": "stories/piedras/p2b"
    },
-   "publish_at": "2026-12-21 21:30 Europe/Madrid",
+   "publish_at": "2026-12-23 14:00 Europe/Madrid",
    "options": {
-    "A": "Lo descifras tú mismo",
-    "B": "Lo dejas en una biblioteca"
-   },
-   "branch": "A",
-   "published": "2026-12-21 21:21",
-   "instagram": {
-    "media_id": "18149275294614910",
-    "comment_a": "18035873630863225",
-    "comment_b": "17987352161912960"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Cámaras y GPS",
+    "B": "Esperas al invierno"
    }
   },
   "final": {
    "folders": {
-    "A": "stories/voynich/p3a",
-    "B": "stories/voynich/p3b"
+    "A": "stories/piedras/p3a",
+    "B": "stories/piedras/p3b"
    },
-   "publish_at": "2026-12-22 14:00 Europe/Madrid",
-   "branch": "A",
-   "published": "2026-12-22 13:51",
-   "instagram": {
-    "media_id": "18115267748250574",
-    "comment_close": "18079868828785121"
-   }
-  },
-  "last_part_published": 3,
-  "finished": true
+   "publish_at": "2026-12-23 21:30 Europe/Madrid"
+  }
  },
  "finished_stories": [
   "mary-celeste",
@@ -213,23 +180,23 @@
   }
  ],
  "previous_story": {
-  "id": "tunguska",
-  "title": "El cielo en llamas",
-  "subtitle": "TUNGUSKA · 1908",
+  "id": "voynich",
+  "title": "El libro que nadie puede leer",
+  "subtitle": "ITALIA · 1912",
   "parts_planned": 3,
-  "url_sha": "70d814b4bea46e9ccfd21a567ec0bd02b29e71de",
+  "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
   "part1": {
-   "folder": "stories/tunguska/p1",
-   "publish_at": "2026-12-19 21:30 Europe/Madrid",
+   "folder": "stories/voynich/p1",
+   "publish_at": "2026-12-21 14:00 Europe/Madrid",
    "options": {
-    "A": "Vas hacia la explosión",
-    "B": "Te refugias y esperas"
+    "A": "Compras el libro",
+    "B": "Copias unas páginas"
    },
-   "published": "2026-12-19 21:21",
+   "published": "2026-12-21 13:51",
    "instagram": {
-    "media_id": "17881060797581790",
-    "comment_a": "18184574416430920",
-    "comment_b": "18006212511046678"
+    "media_id": "17984558231923004",
+    "comment_a": "18111273506573271",
+    "comment_b": "18123933026080943"
    },
    "winner": "A",
    "votes": {
@@ -240,20 +207,20 @@
   },
   "part2": {
    "folders": {
-    "A": "stories/tunguska/p2a",
-    "B": "stories/tunguska/p2b"
+    "A": "stories/voynich/p2a",
+    "B": "stories/voynich/p2b"
    },
-   "publish_at": "2026-12-20 14:00 Europe/Madrid",
+   "publish_at": "2026-12-21 21:30 Europe/Madrid",
    "options": {
-    "A": "Cavas en el centro",
-    "B": "Buscas en los pantanos"
+    "A": "Lo descifras tú mismo",
+    "B": "Lo dejas en una biblioteca"
    },
    "branch": "A",
-   "published": "2026-12-20 13:51",
+   "published": "2026-12-21 21:21",
    "instagram": {
-    "media_id": "18671096029013685",
-    "comment_a": "18075451070505718",
-    "comment_b": "18119162294146063"
+    "media_id": "18149275294614910",
+    "comment_a": "18035873630863225",
+    "comment_b": "17987352161912960"
    },
    "winner": "A",
    "votes": {
@@ -264,15 +231,15 @@
   },
   "final": {
    "folders": {
-    "A": "stories/tunguska/p3a",
-    "B": "stories/tunguska/p3b"
+    "A": "stories/voynich/p3a",
+    "B": "stories/voynich/p3b"
    },
-   "publish_at": "2026-12-20 21:30 Europe/Madrid",
+   "publish_at": "2026-12-22 14:00 Europe/Madrid",
    "branch": "A",
-   "published": "2026-12-20 21:21",
+   "published": "2026-12-22 13:51",
    "instagram": {
-    "media_id": "17988279674900712",
-    "comment_close": "18104018426464230"
+    "media_id": "18115267748250574",
+    "comment_close": "18079868828785121"
    }
   },
   "last_part_published": 3,

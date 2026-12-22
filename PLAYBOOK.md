@@ -126,3 +126,4 @@ decide la Parte N+1" + hashtags (#historias #misterio #terror #historiasdemiedo 
 - Comentarios A/B en Instagram con el formato: «🅰️ OPCIÓN A: … 🕯️ — dale ❤️ si eliges esta».
 - Tunguska (escenas tgpost, tgforest, tgsky; personaje trader). Cielos de día oscuros arriba para que se lean los subtítulos blancos.
 - Voynich (escenas vyvilla, vylibrary, vybook, vystudy, vytrain, vyvault; personajes dealer, analyst). Nuevo: "caption_box": true en una frase pone una banda oscura detrás del subtítulo (usar en fondos claros, p. ej. páginas de libro).
+- Piedras que caminan (escenas dvplaya, dvrock, dvoffice; personaje geologist).

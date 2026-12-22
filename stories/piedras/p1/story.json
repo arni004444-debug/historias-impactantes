@@ -1,0 +1,305 @@
+{
+ "story_id": "piedras",
+ "title": "Las piedras que caminan",
+ "subtitle": "VALLE DE LA MUERTE · 1948",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "part": 1,
+ "beats": [
+  {
+   "text": "Mil novecientos cuarenta y ocho. El Valle de la Muerte, en California.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "Muerte"
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "VALLE DE LA MUERTE · 1948",
+     "word": "California",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Uno de los lugares más calurosos y secos del planeta.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "secos"
+    }
+   ]
+  },
+  {
+   "text": "Eres geólogo. Y te han mandado a estudiar un lago seco, plano como una mesa.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [
+     {
+      "name": "geologist",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.55,
+      "view": "back"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "El suelo está agrietado. No hay plantas. No hay animales. No hay nadie.",
+   "vscene": {
+    "scene": "dvrock",
+    "actors": [],
+    "opts": {
+     "empty": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "suelo"
+    }
+   ]
+  },
+  {
+   "text": "El sol quema. Y el silencio es total.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "silencio"
+    }
+   ]
+  },
+  {
+   "text": "Pero en el suelo hay algo muy raro.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "raro"
+    }
+   ]
+  },
+  {
+   "text": "Piedras. Algunas tan grandes como una maleta.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true,
+     "zoom": 1.4,
+     "focus": [
+      0.5,
+      0.78
+     ]
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Y detrás de cada piedra, un surco largo en el barro seco.",
+   "vscene": {
+    "scene": "dvrock",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "surco",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.4,
+     "y": 0.52,
+     "r": 0.11,
+     "word": "surco"
+    }
+   ]
+  },
+  {
+   "text": "Como si la piedra se hubiera arrastrado sola, decenas de metros.",
+   "vscene": {
+    "scene": "dvrock",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Algunos surcos van en línea recta. Otros hacen curvas. Otros dan la vuelta.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true,
+     "aerial": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true
+  },
+  {
+   "text": "Miras alrededor. No hay huellas de personas. Ni de animales. Ni de máquinas.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [
+     {
+      "name": "geologist",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {
+     "rocks": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "truck_left",
+   "caption_y": 1720
+  },
+  {
+   "text": "Nadie ha visto nunca moverse a estas piedras. Pero se mueven.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "mueven"
+    }
+   ]
+  },
+  {
+   "text": "Tocas una. Pesa demasiado para que el viento la empuje.",
+   "vscene": {
+    "scene": "dvrock",
+    "actors": [],
+    "opts": {
+     "hand": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "Tocas"
+    }
+   ]
+  },
+  {
+   "text": "Esa noche, cuando se pone el sol, sientes que el valle te observa.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "rocks": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "noche"
+    }
+   ]
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true,
+     "night": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: acampas aquí, para ver cómo se mueven.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: marcas las piedras, y vuelves dentro de un año.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver la parte dos.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Acampas para verlas moverse",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Las marcas y vuelves en un año",
+  "image": "cards/b.png"
+ }
+}

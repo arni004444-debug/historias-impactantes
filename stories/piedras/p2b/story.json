@@ -1,0 +1,297 @@
+{
+ "story_id": "piedras",
+ "title": "Las piedras que caminan",
+ "subtitle": "VALLE DE LA MUERTE · 1948",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: marcar las piedras y volver dentro de un año.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true,
+     "stakes": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "marcar"
+    }
+   ]
+  },
+  {
+   "text": "Clavas una estaca junto a cada piedra. Y les pintas un número.",
+   "vscene": {
+    "scene": "dvrock",
+    "actors": [],
+    "opts": {
+     "stake": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "estaca"
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.32,
+     "y": 0.62,
+     "r": 0.1,
+     "word": "estaca"
+    }
+   ]
+  },
+  {
+   "text": "Un año después, vuelves al lago seco.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [
+     {
+      "name": "geologist",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.55,
+      "view": "back"
+     }
+    ],
+    "opts": {
+     "rocks": true,
+     "stakes": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "vuelves"
+    }
+   ]
+  },
+  {
+   "text": "Y casi no puedes creerlo. Varias piedras están lejos de sus estacas.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true,
+     "stakes": true,
+     "moved": true,
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.78
+     ]
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "lejos",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Una se ha movido más de veinte metros. Pero nadie la ha visto hacerlo.",
+   "vscene": {
+    "scene": "dvrock",
+    "actors": [],
+    "opts": {
+     "stake": true,
+     "far": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "nadie"
+    }
+   ]
+  },
+  {
+   "text": "Las estacas siguen en su sitio. Solo las piedras han cambiado de lugar.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true,
+     "stakes": true,
+     "moved": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Pasan los años. Llegan otros científicos. Y todos tienen una teoría.",
+   "vscene": {
+    "scene": "dvoffice",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "teoría"
+    }
+   ]
+  },
+  {
+   "text": "Unos dicen que es el viento. Otros, el magnetismo. Otros, que son bromas de alguien.",
+   "vscene": {
+    "scene": "dvoffice",
+    "actors": [
+     {
+      "name": "geologist",
+      "kind": "bust",
+      "expr": "neutral",
+      "look": -0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Y algunos dicen que son extraterrestres.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "rocks": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "extraterrestres",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Incluso hay estudiantes que las vigilan día y noche, durante semanas. Sin éxito.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "camp": true,
+     "rocks": true,
+     "night": true
+    }
+   },
+   "move": "truck_left",
+   "caption_box": true
+  },
+  {
+   "text": "Pero hay piedras de más de trescientos kilos, que se han movido cientos de metros.",
+   "vscene": {
+    "scene": "dvrock",
+    "actors": [],
+    "opts": {
+     "big": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "kilos"
+    }
+   ]
+  },
+  {
+   "text": "Y en más de cincuenta años, nadie consigue ver a ninguna en movimiento.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true,
+     "aerial": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "El lago seco se convierte en uno de los misterios más famosos de América.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: pones cámaras y aparatos de GPS en las piedras.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: esperas a que llegue el invierno, y la lluvia.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Cámaras y GPS",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Esperas al invierno",
+  "image": "cards/b.png"
+ }
+}

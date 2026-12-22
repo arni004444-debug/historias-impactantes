@@ -1,0 +1,275 @@
+{
+ "story_id": "piedras",
+ "title": "Las piedras que caminan",
+ "subtitle": "VALLE DE LA MUERTE · 1948",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: esperar al invierno y a la lluvia.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "storm": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thunder",
+     "word": "lluvia"
+    }
+   ]
+  },
+  {
+   "text": "Un invierno, por fin, llueve sobre el desierto. Algo que pasa muy pocas veces.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "storm": true,
+     "pond": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "llueve"
+    }
+   ]
+  },
+  {
+   "text": "Bajas al lago al amanecer. Hace un frío terrible.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [
+     {
+      "name": "geologist",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.55,
+      "view": "back"
+     }
+    ],
+    "opts": {
+     "ice": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "Bajas"
+    }
+   ],
+   "seed": 777
+  },
+  {
+   "text": "Y entonces oyes un crujido. Y ves que las piedras se están moviendo, delante de ti.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "ice": true,
+     "moving": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "crujido"
+    }
+   ]
+  },
+  {
+   "text": "La respuesta llegó en dos mil catorce. Y era más sencilla de lo que nadie imaginaba.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "pond": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "respuesta",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Algunos inviernos, la lluvia forma un charco poco profundo en el lago seco.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "pond": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "lluvia"
+    }
+   ]
+  },
+  {
+   "text": "Por la noche, el agua se congela. Se forma una capa de hielo muy fina.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "ice": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Por la mañana, el sol rompe el hielo en placas enormes.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "ice": true,
+     "cracked": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "glass",
+     "word": "rompe"
+    }
+   ]
+  },
+  {
+   "text": "Y una brisa suave empuja esas placas, que arrastran las piedras por el barro.",
+   "vscene": {
+    "scene": "dvrock",
+    "actors": [],
+    "opts": {
+     "ice": true,
+     "push": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "brisa"
+    }
+   ]
+  },
+  {
+   "text": "Se mueven muy despacio. Tan despacio, que nadie se había dado cuenta.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "ice": true,
+     "moving": true
+    }
+   },
+   "move": "truck_left",
+   "caption_box": true
+  },
+  {
+   "text": "Por fin, después de casi un siglo, alguien lo vio con sus propios ojos.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "ice": true,
+     "moving": true,
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.75
+     ]
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "ojos",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Cuando el agua se seca, solo quedan los surcos. Y el misterio.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Es una historia real. Y a veces, el mayor misterio se resuelve mirando con paciencia.",
+   "vscene": {
+    "scene": "dvplaya",
+    "actors": [],
+    "opts": {
+     "rocks": true,
+     "night": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "paciencia",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "RACETRACK PLAYA · CALIFORNIA",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

@@ -342,6 +342,8 @@ CHAR = {
                    stubble=False, skin=hexc("ecc0a0"), skin2=hexc("cc9878"), age=0.45),
     "analyst": dict(coat=hexc("6a5a44"), coat2=hexc("463a2a"), cap=hexc("4a4a4e"), hair=hexc("8a6a4a"), beard=None, stubble=False,
                     skin=hexc("f0c8a8"), skin2=hexc("d0a080"), age=0.5),
+    "geologist": dict(coat=hexc("b49a6a"), coat2=hexc("7a6440"), cap=hexc("8a7448"), hair=hexc("4a3220"), beard=None, stubble=True,
+                      skin=hexc("e0a880"), skin2=hexc("b88060"), age=0.35),
     "researcher": dict(coat=hexc("b8322a"), coat2=hexc("7e1f19"), cap=hexc("1d2433"), hair=hexc("5a3a22"), beard=None, stubble=True,
                        skin=hexc("ecc0a0"), skin2=hexc("cc9878"), age=0.25),
     "researcher2": dict(coat=hexc("2f5a8a"), coat2=hexc("1e3c5e"), cap=hexc("6b1f1a"), hair=hexc("c9a46a"), beard=hexc("b08a50"), stubble=False,
@@ -4843,6 +4845,363 @@ def sc_vyvault(ctx, t, o):
 
 SCENES_VY = {"vyvilla": sc_vyvilla, "vybook": sc_vybook, "vylibrary": sc_vylibrary, "vystudy": sc_vystudy, "vytrain": sc_vytrain, "vyvault": sc_vyvault}
 
+# ------------------------------------------------------------------ Racetrack Playa scenes
+_DV_ROCKS = [(0.22, 0.70, 1.0, 0.9), (0.55, 0.78, 1.3, -0.4), (0.78, 0.66, 0.8, 1.6), (0.40, 0.90, 1.6, 0.3), (0.88, 0.84, 1.2, -1.2)]
+
+
+def _dvrock(ctx, x, y, s, seed=0):
+    rnd = np.random.default_rng(seed)
+    pts = []
+    for k in range(9):
+        a = k * TAU / 9
+        r = 1 + rnd.normal(0, 0.12)
+        pts.append((x + math.cos(a) * 46 * s * r, y + math.sin(a) * 26 * s * r - 14 * s))
+    ellipse(ctx, x + 6 * s, y + 6 * s, 52 * s, 16 * s)
+    fill(ctx, (0.2, 0.15, 0.1, 0.35))
+    poly(ctx, pts)
+    fill(ctx, lin(x - 40 * s, y - 40 * s, x + 40 * s, y + 20 * s, [(0, hexc("6a5a4e")), (1, hexc("2e2620"))]))
+    poly(ctx, pts[5:8] + [(x, y - 16 * s)])
+    fill(ctx, (1, 1, 1, 0.12))
+
+
+def _trail(ctx, x, y, s, ang, L, curve, alpha=0.55):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(1, 0.45)
+    ctx.move_to(0, 0)
+    ex, ey = -math.cos(ang) * L, -math.sin(ang) * L
+    cx, cy = ex * 0.5 + curve * math.sin(ang) * L, ey * 0.5 - curve * math.cos(ang) * L
+    ctx.curve_to(cx * 0.6, cy * 0.6, cx, cy, ex, ey)
+    ctx.set_line_width(34 * s)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_source_rgba(0.45, 0.38, 0.3, alpha)
+    ctx.stroke_preserve()
+    ctx.set_line_width(14 * s)
+    ctx.set_source_rgba(0.32, 0.26, 0.2, alpha)
+    ctx.stroke()
+    ctx.restore()
+
+
+def sc_dvplaya(ctx, t, o):
+    night = o.get("night")
+    storm = o.get("storm")
+    hor = 0.45
+    if o.get("aerial"):
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, lin(0, 0, 0, H, [(0, hexc("d8c8a8")), (1, hexc("c4b090"))]))
+        rnd = np.random.default_rng(2)
+        for k in range(160):
+            x, y = rnd.random() * W, rnd.random() * H
+            ctx.move_to(x, y)
+            for j in range(5):
+                a = j * TAU / 5 + rnd.random() * 0.4
+                ctx.line_to(x + math.cos(a) * 70, y + math.sin(a) * 70)
+            ctx.close_path()
+            ctx.set_line_width(2)
+            ctx.set_source_rgba(0.55, 0.45, 0.35, 0.35)
+            ctx.stroke()
+        for k, (x, y, s, ang) in enumerate(((0.3, 0.3, 1.2, 0.6), (0.7, 0.45, 1.0, 2.2), (0.45, 0.7, 1.4, 4.0), (0.8, 0.82, 0.9, 0.2), (0.18, 0.62, 1.0, 1.4))):
+            px, py = W * x, H * y
+            ctx.save()
+            ctx.translate(px, py)
+            ctx.move_to(0, 0)
+            L = 500 * s
+            ctx.curve_to(-math.cos(ang) * L * 0.3 + 120, -math.sin(ang) * L * 0.3, -math.cos(ang) * L * 0.7 - 100, -math.sin(ang) * L * 0.7 + 60, -math.cos(ang) * L, -math.sin(ang) * L)
+            ctx.set_line_width(30 * s)
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.set_source_rgba(0.42, 0.35, 0.27, 0.6)
+            ctx.stroke()
+            ctx.restore()
+            ctx.arc(px, py, 30 * s, 0, TAU)
+            fill(ctx, hexc("3e342c"))
+        return
+    if night:
+        sky(ctx, hexc("05070f"), hexc("2a2a48"), H * hor)
+        rnd = np.random.default_rng(6)
+        for k in range(140):
+            ctx.arc(rnd.random() * W, rnd.random() * H * hor, 1 + rnd.random() * 2, 0, TAU)
+            ctx.set_source_rgba(1, 1, 1, 0.3 + 0.6 * abs(math.sin(t * 0.8 + k)))
+            ctx.fill()
+    elif storm:
+        sky(ctx, hexc("2a2e38"), hexc("6a6e78"), H * hor)
+        clouds(ctx, t, 220, 8, (0.18, 0.2, 0.24, 0.95), 12, 1.2, 111.0)
+    elif o.get("ice"):
+        sky(ctx, hexc("1e3a66"), hexc("f4c8a0"), H * hor)
+        glow(ctx, W * 0.75, H * hor, 300, hexc("ffe0b0"), 0.6)
+    else:
+        sky(ctx, hexc("1a4a88"), hexc("a8c8e0"), H * hor)
+        glow(ctx, W * 0.85, H * 0.08, 260, hexc("fff8e0"), 0.6)
+    # mountains ringing the playa
+    for k, (y0, amp, col) in enumerate(((hor, 0.12, "7a5a5a"), (hor + 0.01, 0.07, "9a7060"))):
+        rnd = np.random.default_rng(40 + k)
+        pts = [(-40, H * (hor + 0.02))]
+        for i in range(14):
+            pts.append((i * W / 13, H * (y0 - amp * (0.3 + rnd.random() * 0.7))))
+        pts.append((W + 40, H * (hor + 0.02)))
+        poly(ctx, pts)
+        c = hexc(col)
+        if night:
+            c = mix(c, hexc("0a0a18"), 0.7)
+        fill(ctx, c)
+    # playa surface with perspective cracks
+    gtop = hexc("d8c8a8") if not night else hexc("3a3846")
+    gbot = hexc("c0aa88") if not night else hexc("24222e")
+    ctx.rectangle(-20, H * hor + 10, W + 40, H)
+    fill(ctx, lin(0, H * hor, 0, H, [(0, gtop), (1, gbot)]))
+    rnd = np.random.default_rng(3)
+    for k in range(220):
+        y = H * hor + (rnd.random() ** 1.6) * H * (1 - hor)
+        sc_ = 0.15 + (y - H * hor) / (H * (1 - hor))
+        x = rnd.random() * W
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.scale(sc_, sc_ * 0.4)
+        ctx.move_to(0, 0)
+        for j in range(5):
+            a = j * TAU / 5 + rnd.random() * 0.5
+            ctx.line_to(math.cos(a) * 90, math.sin(a) * 90)
+        ctx.close_path()
+        ctx.restore()
+        ctx.set_line_width(1.2 + sc_ * 2)
+        ctx.set_source_rgba(0.45, 0.36, 0.26, 0.35 if not night else 0.2)
+        ctx.stroke()
+    if o.get("pond") or o.get("ice"):
+        ctx.rectangle(-20, H * (hor + 0.03), W + 40, H)
+        if o.get("ice"):
+            fill(ctx, lin(0, H * hor, 0, H, [(0, (0.95, 0.85, 0.8, 0.55)), (1, (0.85, 0.9, 0.98, 0.5))]))
+        else:
+            fill(ctx, lin(0, H * hor, 0, H, [(0, (0.55, 0.7, 0.88, 0.7)), (1, (0.2, 0.38, 0.62, 0.75))]))
+        for k in range(14):
+            y = H * (hor + 0.05 + k * 0.035)
+            ctx.rectangle(0, y + math.sin(t + k) * 2, W, 2)
+            fill(ctx, (1, 1, 1, 0.12))
+        if o.get("cracked"):
+            rnd = np.random.default_rng(13)
+            for k in range(30):
+                y = H * hor + (rnd.random() ** 1.3) * H * (1 - hor)
+                x = rnd.random() * W
+                L = 120 + rnd.random() * 300
+                ctx.move_to(x, y)
+                ctx.line_to(x + L, y + rnd.normal(0, 20))
+                ctx.set_line_width(3)
+                ctx.set_source_rgba(0.3, 0.35, 0.45, 0.7)
+                ctx.stroke()
+    if o.get("rocks") or o.get("moving") or o.get("ice") or o.get("stakes"):
+        drift = (t * 6) if o.get("moving") else 0
+        for k, (x, y, s, ang) in enumerate(_DV_ROCKS):
+            px, py = W * x, H * y
+            sc_ = s * (0.5 + (y - hor) / (1 - hor) * 0.8)
+            if o.get("stakes"):
+                sx, sy = px, py
+                ctx.rectangle(sx - 5 * sc_ - (60 * sc_ if o.get("moved") and k % 2 == 0 else 0), sy - 110 * sc_, 10 * sc_, 110 * sc_)
+                fill(ctx, hexc("8a6a3a"))
+                poly(ctx, [(sx + 5 * sc_ - (60 * sc_ if o.get("moved") and k % 2 == 0 else 0), sy - 110 * sc_), (sx + 50 * sc_ - (60 * sc_ if o.get("moved") and k % 2 == 0 else 0), sy - 95 * sc_), (sx + 5 * sc_ - (60 * sc_ if o.get("moved") and k % 2 == 0 else 0), sy - 80 * sc_)])
+                fill(ctx, hexc("ff7a2a"))
+                if o.get("moved") and k % 2 == 0:
+                    px += 160 * sc_
+            if not o.get("stakes") or o.get("moved"):
+                _trail(ctx, px + drift * math.cos(ang), py + drift * 0.45 * math.sin(ang), sc_, ang, 420 * sc_ + drift, 0.25 * (1 if k % 2 else -1), 0.55 if not o.get("pond") else 0.25)
+            _dvrock(ctx, px + drift * math.cos(ang), py + drift * 0.45 * math.sin(ang), sc_, k)
+    if o.get("camp"):
+        x, y = W * 0.25, H * 0.8
+        poly(ctx, [(x - 170, y), (x, y - 190), (x + 170, y)])
+        fill(ctx, lin(x - 170, 0, x + 170, 0, [(0, hexc("6a7a4a")), (1, hexc("3a4a2a"))]))
+        poly(ctx, [(x - 35, y), (x, y - 100), (x + 35, y)])
+        fill(ctx, hexc("1a1a12"))
+        if night:
+            fx_ = x + 260
+            fl = 0.85 + 0.15 * math.sin(t * 11)
+            glow(ctx, fx_, y - 20, 280 * fl, hexc("ffb050"), 0.55)
+            poly(ctx, [(fx_ - 40, y), (fx_, y - 90 * fl), (fx_ + 40, y)])
+            fill(ctx, (1, 0.7, 0.25, 0.95))
+    if o.get("camera"):
+        cx = W * 0.72
+        ctx.set_line_width(8)
+        ctx.set_source_rgba(0.1, 0.1, 0.12, 1)
+        for dx in (-60, 0, 60):
+            ctx.move_to(cx, H * 0.72)
+            ctx.line_to(cx + dx, H * 0.88)
+        ctx.stroke()
+        rrect(ctx, cx - 60, H * 0.69, 120, 70, 10)
+        fill(ctx, hexc("1d1f24"))
+        ctx.arc(cx - 70, H * 0.705, 26, 0, TAU)
+        fill(ctx, hexc("3a3f48"))
+        if (t % 2.0) < 0.15:
+            glow(ctx, cx - 70, H * 0.705, 80, hexc("ffffff"), 0.7)
+    if storm:
+        ctx.set_line_width(3)
+        for k in range(90):
+            x = (k * 137 + t * 400) % (W + 200) - 100
+            y = (k * 251 + t * 1500) % H
+            ctx.move_to(x, y)
+            ctx.line_to(x - 10, y + 50)
+            ctx.set_source_rgba(0.8, 0.85, 0.95, 0.3)
+            ctx.stroke()
+    if night:
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, (0.02, 0.02, 0.08, 0.15))
+
+
+def sc_dvrock(ctx, t, o):
+    """Ground level: one rock and the long trail it has carved."""
+    sky(ctx, hexc("1a4a88"), hexc("b8d0e0"), H * 0.3)
+    poly(ctx, [(-40, H * 0.31), (W * 0.2, H * 0.24), (W * 0.45, H * 0.28), (W * 0.7, H * 0.22), (W + 40, H * 0.3), (W + 40, H * 0.32), (-40, H * 0.32)])
+    fill(ctx, hexc("8a6a5e"))
+    ctx.rectangle(-20, H * 0.31, W + 40, H)
+    fill(ctx, lin(0, H * 0.3, 0, H, [(0, hexc("d4c4a4")), (1, hexc("b8a282"))]))
+    rnd = np.random.default_rng(21)
+    for k in range(90):
+        y = H * 0.32 + (rnd.random() ** 1.4) * H * 0.7
+        sc_ = 0.2 + (y - H * 0.32) / (H * 0.7) * 1.8
+        x = rnd.random() * W
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.scale(sc_, sc_ * 0.45)
+        ctx.move_to(0, 0)
+        for j in range(5):
+            a = j * TAU / 5 + rnd.random() * 0.5
+            ctx.line_to(math.cos(a) * 80, math.sin(a) * 80)
+        ctx.close_path()
+        ctx.restore()
+        ctx.set_line_width(1 + sc_ * 2)
+        ctx.set_source_rgba(0.45, 0.36, 0.26, 0.4)
+        ctx.stroke()
+    if o.get("empty"):
+        return
+    far = o.get("far")
+    rx, ry, rs = (W * 0.62, H * 0.5, 1.2) if far else (W * 0.55, H * 0.68, 3.2 if o.get("big") else 2.6)
+    if o.get("ice"):
+        off = (t * 10) % 60 if o.get("push") else 0
+        poly(ctx, [(-40, H * 0.55 + off * 0.2), (rx - 120 + off, H * 0.6), (rx - 60 + off, H * 0.82), (-40, H * 0.9)])
+        fill(ctx, (0.88, 0.94, 1, 0.55))
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(1, 1, 1, 0.8)
+        ctx.move_to(rx - 120 + off, H * 0.6)
+        ctx.line_to(rx - 60 + off, H * 0.82)
+        ctx.stroke()
+        rx += off
+    # trail running back towards the horizon
+    ctx.move_to(rx - 20 * rs, ry)
+    ctx.curve_to(rx - 100, ry - H * 0.08, rx - 240, ry - H * 0.18, W * 0.32, H * 0.33)
+    ctx.line_to(W * 0.33, H * 0.33)
+    ctx.curve_to(rx - 220, ry - H * 0.18, rx - 60, ry - H * 0.08, rx + 20 * rs, ry)
+    ctx.close_path()
+    fill(ctx, lin(0, H * 0.33, 0, ry, [(0, (0.45, 0.37, 0.28, 0.3)), (1, (0.38, 0.3, 0.22, 0.75))]))
+    for side in (-1, 1):
+        ctx.move_to(rx + side * 26 * rs, ry)
+        ctx.curve_to(rx - 100 + side * 20, ry - H * 0.08, rx - 230 + side * 8, ry - H * 0.18, W * 0.325 + side * 6, H * 0.33)
+        ctx.set_line_width(3 + rs)
+        ctx.set_source_rgba(0.62, 0.52, 0.4, 0.8)
+        ctx.stroke()
+    _dvrock(ctx, rx, ry, rs, 7)
+    if o.get("stake") or far:
+        sx, sy = (W * 0.25, H * 0.88) if far else (W * 0.3, H * 0.7)
+        s_ = 2.2 if far else 1.6
+        ctx.rectangle(sx - 7 * s_, sy - 150 * s_, 14 * s_, 150 * s_)
+        fill(ctx, lin(sx - 7 * s_, 0, sx + 7 * s_, 0, [(0, hexc("a8844a")), (1, hexc("6a5028"))]))
+        poly(ctx, [(sx + 7 * s_, sy - 150 * s_), (sx + 70 * s_, sy - 128 * s_), (sx + 7 * s_, sy - 106 * s_)])
+        fill(ctx, hexc("ff7a2a"))
+        if not far:
+            ctx.select_font_face("Caveat")
+            ctx.set_font_size(90)
+            ctx.move_to(rx - 40, ry - 40)
+            ctx.set_source_rgba(1, 1, 1, 0.9)
+            ctx.show_text("17")
+    if o.get("gps"):
+        rrect(ctx, rx - 40, ry - 120, 80, 50, 8)
+        fill(ctx, hexc("1a1c20"))
+        ctx.rectangle(rx + 20, ry - 200, 6, 80)
+        fill(ctx, hexc("2a2a2a"))
+        if (t % 1.2) < 0.25:
+            glow(ctx, rx + 23, ry - 205, 40, hexc("4aff6a"), 0.9)
+    if o.get("hand"):
+        ctx.save()
+        ctx.translate(rx + 220, ry - 160)
+        ctx.rotate(-0.4)
+        rrect(ctx, 0, -50, 340, 100, 40)
+        fill(ctx, hexc("b89a6a"))
+        rrect(ctx, -90, -55, 130, 110, 50)
+        fill(ctx, hexc("e8b894"))
+        for k in range(4):
+            rrect(ctx, -170, -50 + k * 27, 100, 24, 12)
+            fill(ctx, hexc("e0b08c"))
+        ctx.restore()
+
+
+def sc_dvoffice(ctx, t, o):
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("3a3a44")), (1, hexc("1a1a20"))]))
+    rrect(ctx, W * 0.05, H * 0.07, W * 0.9, H * 0.32, 8)
+    fill(ctx, hexc("7a5a3a"))
+    # pinned photos of rocks with trails + a map
+    rnd = np.random.default_rng(4)
+    for k in range(6):
+        x, y = W * (0.08 + (k % 3) * 0.2), H * (0.1 + (k // 3) * 0.14)
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(rnd.normal(0, 0.06))
+        ctx.rectangle(0, 0, 180, 130)
+        fill(ctx, hexc("f4f0e8"))
+        ctx.rectangle(10, 10, 160, 100)
+        fill(ctx, hexc("d4c4a4"))
+        ctx.move_to(130, 70)
+        ctx.curve_to(100, 50, 60, 80, 20, 40)
+        ctx.set_line_width(8)
+        ctx.set_source_rgba(0.4, 0.32, 0.24, 0.7)
+        ctx.stroke()
+        ctx.arc(135, 72, 12, 0, TAU)
+        fill(ctx, hexc("3e342c"))
+        ctx.restore()
+        ctx.arc(x + 90, y + 4, 7, 0, TAU)
+        fill(ctx, hexc("c8382a"))
+    mx, my = W * 0.68, H * 0.1
+    ctx.rectangle(mx, my, 260, 300)
+    fill(ctx, hexc("e8dcc0"))
+    ctx.set_line_width(3)
+    ctx.set_source_rgba(0.4, 0.3, 0.2, 0.7)
+    for k in range(6):
+        ctx.move_to(mx + 20, my + 40 + k * 45)
+        ctx.curve_to(mx + 90, my + 20 + k * 45, mx + 160, my + 70 + k * 45, mx + 240, my + 40 + k * 45)
+    ctx.stroke()
+    ellipse(ctx, mx + 130, my + 160, 70, 40)
+    fill(ctx, (0.85, 0.75, 0.55, 0.9))
+    # desk with laptop showing GPS tracks
+    ty = H * 0.68
+    ctx.rectangle(-20, ty, W + 40, 40)
+    fill(ctx, hexc("5a3a22"))
+    ctx.rectangle(-20, ty + 40, W + 40, H)
+    fill(ctx, hexc("2a1c12"))
+    lx = W * 0.58
+    poly(ctx, [(lx - 220, ty), (lx + 220, ty), (lx + 250, ty + 30), (lx - 250, ty + 30)])
+    fill(ctx, hexc("8a8e96"))
+    rrect(ctx, lx - 200, ty - 280, 400, 270, 12)
+    fill(ctx, hexc("2a2e34"))
+    rrect(ctx, lx - 185, ty - 265, 370, 240, 6)
+    fill(ctx, hexc("0e1a24"))
+    for k in range(4):
+        n = int((t * 4) % 40) + 10
+        pts = [(lx - 150 + j * 6, ty - 220 + k * 50 + math.sin(j * 0.3 + k) * 12) for j in range(n)]
+        ctx.move_to(*pts[0])
+        for p in pts[1:]:
+            ctx.line_to(*p)
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(0.3, 1, 0.5, 0.9)
+        ctx.stroke()
+        ctx.arc(*pts[-1], 6, 0, TAU)
+        fill(ctx, hexc("ff4a3a"))
+    # lamp
+    glow(ctx, W * 0.2, ty - 60, 360, hexc("ffd88a"), 0.4)
+    poly(ctx, [(W * 0.15, ty - 240), (W * 0.27, ty - 240), (W * 0.24, ty - 190), (W * 0.18, ty - 190)])
+    fill(ctx, hexc("2a4a3a"))
+    ctx.set_line_width(10)
+    ctx.set_source_rgba(0.2, 0.3, 0.25, 1)
+    ctx.move_to(W * 0.21, ty)
+    ctx.line_to(W * 0.21, ty - 200)
+    ctx.stroke()
+
+
+SCENES_DV = {"dvplaya": sc_dvplaya, "dvrock": sc_dvrock, "dvoffice": sc_dvoffice}
+
 
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
@@ -4854,6 +5213,7 @@ SCENES.update(SCENES_HV)
 SCENES.update(SCENES_AK)
 SCENES.update(SCENES_TG)
 SCENES.update(SCENES_VY)
+SCENES.update(SCENES_DV)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

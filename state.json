@@ -41,6 +41,12 @@
     "media_id": "18149275294614910",
     "comment_a": "18035873630863225",
     "comment_b": "17987352161912960"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "final": {
@@ -48,8 +54,16 @@
     "A": "stories/voynich/p3a",
     "B": "stories/voynich/p3b"
    },
-   "publish_at": "2026-12-22 14:00 Europe/Madrid"
-  }
+   "publish_at": "2026-12-22 14:00 Europe/Madrid",
+   "branch": "A",
+   "published": "2026-12-22 13:51",
+   "instagram": {
+    "media_id": "18115267748250574",
+    "comment_close": "18079868828785121"
+   }
+  },
+  "last_part_published": 3,
+  "finished": true
  },
  "finished_stories": [
   "mary-celeste",
@@ -57,7 +71,8 @@
   "oak-island",
   "hessdalen",
   "anticitera",
-  "tunguska"
+  "tunguska",
+  "voynich"
  ],
  "schedule": [
   "14:00 Europe/Madrid",
@@ -189,6 +204,12 @@
    "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
    "path": "stories/voynich/p2a/yt.mp4",
    "title": "El libro que nadie puede leer — Parte 2 | ¿Qué harías tú? 📜 #shorts"
+  },
+  {
+   "item": "voynich p3a FINAL",
+   "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
+   "path": "stories/voynich/p3a/yt.mp4",
+   "title": "El libro que nadie puede leer — FINAL | El misterio real del manuscrito Voynich 📜 #shorts"
   }
  ],
  "previous_story": {

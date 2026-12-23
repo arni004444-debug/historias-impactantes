@@ -1,0 +1,259 @@
+{
+ "story_id": "wow",
+ "title": "La señal del espacio",
+ "subtitle": "OHIO · 1977",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A: enviar una respuesta.",
+   "vscene": {
+    "scene": "wedish",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "send": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "En dos mil doce, un radiotelescopio gigante envía un mensaje hacia la zona de donde vino la señal.",
+   "vscene": {
+    "scene": "wedish",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "send": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "mensaje",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Lleva miles de mensajes escritos por personas de todo el mundo.",
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {
+     "send": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Pero si allí hay alguien, el mensaje tardará muchísimos años en llegar.",
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {
+     "send": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Y la respuesta, si la hay, tardaría lo mismo en volver.",
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {
+     "signal": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "volver"
+    }
+   ]
+  },
+  {
+   "text": "Ninguno de nosotros estará aquí para oírla.",
+   "vscene": {
+    "scene": "weear",
+    "actors": [],
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Hoy, casi cincuenta años después, la señal Wow sigue sin explicación.",
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {
+     "signal": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "explicación",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "LA SEÑAL WOW!",
+     "word": "Wow",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Se han propuesto cometas, nubes de gas, y destellos de estrellas lejanas.",
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {
+     "comet": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Algunos estudios recientes creen que fue una nube de hidrógeno, iluminada de golpe por algo muy potente.",
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {
+     "signal": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Pero nadie lo ha podido comprobar. Y la señal nunca se ha repetido.",
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "repetido"
+    }
+   ]
+  },
+  {
+   "text": "Ni en Ohio, ni en ningún otro telescopio del planeta.",
+   "vscene": {
+    "scene": "wedish",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "array": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "La hoja original, con el círculo rojo, todavía se conserva.",
+   "vscene": {
+    "scene": "weprintout",
+    "actors": [],
+    "opts": {
+     "wow": true,
+     "zoom": 1.4,
+     "focus": [
+      0.52,
+      0.42
+     ]
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.52,
+     "y": 0.42,
+     "r": 0.12,
+     "word": "círculo"
+    }
+   ]
+  },
+  {
+   "text": "Hoy se guarda en los archivos históricos de Ohio.",
+   "vscene": {
+    "scene": "weprintout",
+    "actors": [],
+    "opts": {
+     "wow": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Es una historia real. Y quizá, en algún lugar, alguien sigue esperando una respuesta.",
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {
+     "signal": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "respuesta",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "SEÑAL WOW! · 1977",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

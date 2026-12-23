@@ -1,0 +1,278 @@
+{
+ "story_id": "wow",
+ "title": "La señal del espacio",
+ "subtitle": "OHIO · 1977",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A: apuntar el telescopio otra vez a ese punto.",
+   "vscene": {
+    "scene": "weear",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "beam": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Noche tras noche, la Gran Oreja escucha la misma zona del cielo, cerca de la constelación de Sagitario.",
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {
+     "sagittarius": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Tú revisas cada hoja, línea por línea.",
+   "vscene": {
+    "scene": "weprintout",
+    "actors": [],
+    "opts": {
+     "kitchen": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "hoja"
+    }
+   ]
+  },
+  {
+   "text": "Cada mañana miras las hojas con el corazón acelerado. Y cada mañana, nada.",
+   "vscene": {
+    "scene": "weprintout",
+    "actors": [],
+    "opts": {
+     "kitchen": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "acelerado"
+    }
+   ]
+  },
+  {
+   "text": "Solo ruido. Unos y doses. Más de cincuenta veces lo intentáis.",
+   "vscene": {
+    "scene": "weprintout",
+    "actors": [],
+    "opts": {
+     "kitchen": true,
+     "zoom": 1.3,
+     "focus": [
+      0.52,
+      0.42
+     ]
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Empiezas a dudar. ¿Y si fue un error? ¿Un avión? ¿Un satélite?",
+   "vscene": {
+    "scene": "weear",
+    "actors": [
+     {
+      "name": "analyst",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {
+     "night": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "dolly_out",
+   "caption_y": 1720
+  },
+  {
+   "text": "Pero los aviones y los satélites no transmiten en esa frecuencia.",
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {
+     "signal": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "frecuencia"
+    }
+   ]
+  },
+  {
+   "text": "Los años pasan. Otros telescopios, mucho más grandes, apuntan al mismo lugar.",
+   "vscene": {
+    "scene": "wedish",
+    "actors": [],
+    "opts": {
+     "array": true,
+     "night": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Escuchan durante horas. Durante días. Durante años.",
+   "vscene": {
+    "scene": "wedish",
+    "actors": [],
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "años",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Hay científicos que dedican su vida entera a esperar que vuelva.",
+   "vscene": {
+    "scene": "wedish",
+    "actors": [],
+    "opts": {
+     "night": true,
+     "array": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Y nunca vuelven a oír nada parecido.",
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "nada"
+    }
+   ]
+  },
+  {
+   "text": "Ni un solo pitido. Ni una pista.",
+   "vscene": {
+    "scene": "weprintout",
+    "actors": [],
+    "opts": {
+     "kitchen": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "La señal llegó una sola vez. Y desapareció para siempre.",
+   "vscene": {
+    "scene": "weprintout",
+    "actors": [],
+    "opts": {
+     "wow": true,
+     "zoom": 1.4,
+     "focus": [
+      0.52,
+      0.42
+     ]
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Como si alguien hubiera llamado a la puerta una vez… y luego se hubiera ido.",
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {
+     "signal": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "knock",
+     "word": "llamado"
+    }
+   ]
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "wesky",
+    "actors": [],
+    "opts": {
+     "signal": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: envías una respuesta hacia ese punto del espacio.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: buscas una explicación aquí, en la Tierra.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Envías una respuesta",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Buscas una explicación en la Tierra",
+  "image": "cards/b.png"
+ }
+}

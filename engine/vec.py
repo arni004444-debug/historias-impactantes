@@ -5202,6 +5202,385 @@ def sc_dvoffice(ctx, t, o):
 
 SCENES_DV = {"dvplaya": sc_dvplaya, "dvrock": sc_dvrock, "dvoffice": sc_dvoffice}
 
+# ------------------------------------------------------------------ Wow! signal scenes
+def _stars(ctx, t, n=160, ymax=1.0, seed=7):
+    rnd = np.random.default_rng(seed)
+    for k in range(n):
+        ctx.arc(rnd.random() * W, rnd.random() * H * ymax, 0.8 + rnd.random() * 2.2, 0, TAU)
+        ctx.set_source_rgba(1, 1, 1, 0.3 + 0.6 * abs(math.sin(t * 0.7 + k)))
+        ctx.fill()
+
+
+def _milkyway(ctx, t):
+    ctx.save()
+    ctx.translate(W * 0.5, H * 0.35)
+    ctx.rotate(-0.6)
+    for k in range(6):
+        ellipse(ctx, 0, 0, W * (1.1 - k * 0.12), 120 - k * 14)
+        ctx.set_source_rgba(0.75, 0.7, 0.95, 0.05)
+        ctx.fill()
+    rnd = np.random.default_rng(9)
+    for k in range(260):
+        ctx.arc(rnd.normal(0, W * 0.4), rnd.normal(0, 60), 0.6 + rnd.random() * 1.2, 0, TAU)
+        ctx.set_source_rgba(1, 1, 1, 0.5 * rnd.random())
+        ctx.fill()
+    ctx.restore()
+
+
+def sc_weear(ctx, t, o):
+    night = o.get("night")
+    if night:
+        sky(ctx, hexc("03050e"), hexc("1c2440"), H * 0.5)
+        _stars(ctx, t, 140, 0.5)
+    else:
+        sky(ctx, hexc("2a5a90"), hexc("c0d4e4"), H * 0.5)
+    # farmland
+    ctx.rectangle(-20, H * 0.5, W + 40, H)
+    fill(ctx, lin(0, H * 0.5, 0, H, [(0, hexc("2a3a22") if night else hexc("5a7a3a")), (1, hexc("141c10") if night else hexc("3a5224"))]))
+    for k in range(6):
+        ctx.move_to(0, H * (0.52 + k * 0.03))
+        ctx.line_to(W, H * (0.52 + k * 0.03))
+        ctx.set_line_width(2)
+        ctx.set_source_rgba(0, 0, 0, 0.12)
+        ctx.stroke()
+    # ground plane in perspective (aluminium)
+    poly(ctx, [(W * 0.2, H * 0.6), (W * 0.8, H * 0.6), (W * 1.05, H * 0.9), (W * -0.05, H * 0.9)])
+    fill(ctx, lin(0, H * 0.6, 0, H * 0.9, [(0, hexc("5a6270") if night else hexc("b8c0c8")), (1, hexc("2a3038") if night else hexc("8a929a"))]))
+    for k in range(9):
+        y = H * (0.6 + 0.3 * (k / 8) ** 1.3)
+        ctx.move_to(W * 0.2 - (y - H * 0.6) * 0.83, y)
+        ctx.line_to(W * 0.8 + (y - H * 0.6) * 0.83, y)
+        ctx.set_line_width(2)
+        ctx.set_source_rgba(1, 1, 1, 0.12)
+        ctx.stroke()
+    # flat reflector at the back (tall wall)
+    poly(ctx, [(W * 0.22, H * 0.6), (W * 0.78, H * 0.6), (W * 0.76, H * 0.46), (W * 0.24, H * 0.46)])
+    fill(ctx, lin(0, H * 0.46, 0, H * 0.6, [(0, hexc("7a8490") if night else hexc("d8dee4")), (1, hexc("4a525c") if night else hexc("a8b0b8"))]))
+    ctx.set_line_width(2)
+    for k in range(14):
+        x = W * (0.24 + k * 0.04)
+        ctx.move_to(x, H * 0.46)
+        ctx.line_to(x, H * 0.6)
+        ctx.set_source_rgba(0, 0, 0, 0.2)
+        ctx.stroke()
+    # curved paraboloid wall at the front
+    ctx.move_to(W * -0.05, H * 0.9)
+    ctx.curve_to(W * 0.2, H * 0.7, W * 0.8, H * 0.7, W * 1.05, H * 0.9)
+    ctx.line_to(W * 1.05, H * 1.02)
+    ctx.line_to(W * -0.05, H * 1.02)
+    ctx.close_path()
+    fill(ctx, lin(0, H * 0.75, 0, H, [(0, hexc("8a94a0") if night else hexc("e0e6ea")), (1, hexc("3a4048") if night else hexc("9aa2aa"))]))
+    # feed horns building in the middle
+    rrect(ctx, W * 0.44, H * 0.66, W * 0.12, H * 0.05, 6)
+    fill(ctx, hexc("8a3a2a"))
+    if night:
+        ctx.rectangle(W * 0.46, H * 0.675, 30, 20)
+        fill(ctx, hexc("ffcf7a"))
+    if o.get("beam"):
+        poly(ctx, [(W * 0.5, H * 0.66), (W * 0.3, 0), (W * 0.7, 0)])
+        ctx.set_source_rgba(0.5, 0.8, 1, 0.08 + 0.04 * math.sin(t * 2))
+        ctx.fill()
+        for k in range(4):
+            r = ((t * 120 + k * 150) % 600)
+            ctx.arc(W * 0.5, H * 0.66, r + 50, math.pi * 1.35, math.pi * 1.65)
+            ctx.set_line_width(4)
+            ctx.set_source_rgba(0.6, 0.9, 1, 0.5 * (1 - r / 600))
+            ctx.stroke()
+
+
+def sc_wecomputer(ctx, t, o):
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("c8c0a8")), (1, hexc("8a826e"))]))
+    ctx.rectangle(0, H * 0.78, W, H * 0.22)
+    fill(ctx, hexc("4a4a3e"))
+    # mainframe cabinets with tape reels
+    for k in range(3):
+        x = W * (0.04 + k * 0.2)
+        rrect(ctx, x, H * 0.2, W * 0.18, H * 0.58, 6)
+        fill(ctx, lin(x, 0, x + W * 0.18, 0, [(0, hexc("5a7a8a")), (1, hexc("3a5664"))]))
+        for j in range(2):
+            cx, cy = x + W * 0.09, H * (0.32 + j * 0.15)
+            ctx.arc(cx, cy, 70, 0, TAU)
+            fill(ctx, hexc("1a1c20"))
+            ctx.save()
+            ctx.translate(cx, cy)
+            ctx.rotate(t * (1.5 if (j + k) % 2 else -1.2))
+            for s in range(3):
+                ctx.rotate(TAU / 3)
+                rrect(ctx, 14, -10, 50, 20, 6)
+                fill(ctx, hexc("4a4e56"))
+            ctx.restore()
+            ctx.arc(cx, cy, 14, 0, TAU)
+            fill(ctx, hexc("c8c8c8"))
+        for r in range(3):
+            for c in range(6):
+                lit = (int(t * 5) + r * 7 + c * 3 + k) % 4 == 0
+                ctx.arc(x + 30 + c * 28, H * 0.66 + r * 28, 8, 0, TAU)
+                fill(ctx, hexc("ff5a3a") if lit else hexc("5a2a20"))
+    # line printer with fanfold paper
+    px = W * 0.66
+    rrect(ctx, px, H * 0.5, W * 0.3, H * 0.22, 10)
+    fill(ctx, hexc("d8d4c4"))
+    ctx.rectangle(px + 20, H * 0.52, W * 0.3 - 40, 20)
+    fill(ctx, hexc("2a2a2a"))
+    off = (t * 40) % 60
+    for k in range(6):
+        y0 = H * 0.5 - k * 60 - off
+        poly(ctx, [(px + 30, y0), (px + W * 0.3 - 30, y0), (px + W * 0.3 - 30 - (k % 2) * 20, y0 - 60), (px + 30 + (k % 2) * 20, y0 - 60)])
+        fill(ctx, hexc("f2f0e6"))
+        ctx.rectangle(px + 30, y0 - 30, W * 0.3 - 60, 14)
+        fill(ctx, (0.6, 0.85, 0.6, 0.35))
+    # stack of printouts on the floor
+    for k in range(8):
+        rrect(ctx, px + 10, H * 0.86 - k * 10, W * 0.3, 12, 3)
+        fill(ctx, hexc("f2f0e6") if k % 2 else hexc("dcd8c8"))
+    ctx.rectangle(0, 0, W, H * 0.06)
+    fill(ctx, (1, 1, 0.9, 0.3))
+
+
+_WOW_COLS = None
+
+
+def sc_weprintout(ctx, t, o):
+    if o.get("kitchen"):
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, lin(0, 0, W, H, [(0, hexc("7a4e2a")), (1, hexc("4a2e18"))]))
+        for k in range(10):
+            ctx.rectangle(0, k * H / 10, W, 4)
+            fill(ctx, (0, 0, 0, 0.12))
+        glow(ctx, W * 0.9, H * 0.08, 500, hexc("ffd88a"), 0.35)
+        ctx.arc(W * 0.9, H * 0.88, 80, 0, TAU)
+        fill(ctx, hexc("e8e4da"))
+        ctx.arc(W * 0.9, H * 0.88, 60, 0, TAU)
+        fill(ctx, hexc("3a2214"))
+    else:
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, hexc("2a2a30"))
+    # fanfold paper with green bars
+    px, pw = W * 0.08, W * 0.84
+    ctx.rectangle(px, 0, pw, H)
+    fill(ctx, hexc("f4f2e8"))
+    for k in range(16):
+        ctx.rectangle(px, k * 140, pw, 70)
+        fill(ctx, (0.7, 0.88, 0.7, 0.35))
+    for side in (px + 20, px + pw - 20):
+        for k in range(40):
+            ctx.arc(side, 20 + k * 50, 9, 0, TAU)
+            fill(ctx, hexc("d8d4c8"))
+    # columns of characters
+    rnd = np.random.default_rng(1977)
+    ctx.select_font_face("Courier", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    ctx.set_font_size(40)
+    chars = "1111111112222234"
+    for c in range(13):
+        x = px + 70 + c * 68
+        for r in range(36):
+            y = 50 + r * 52
+            ch = chars[rnd.integers(0, len(chars))] if rnd.random() < 0.55 else " "
+            if c == 6 and 13 <= r <= 18:
+                ch = "6EQUJ5"[r - 13]
+            ctx.move_to(x, y)
+            ctx.set_source_rgba(0.15, 0.15, 0.18, 0.85)
+            ctx.show_text(ch)
+    if o.get("wow"):
+        cx, cy = px + 70 + 6 * 68 + 12, 50 + 15.5 * 52 - 12
+        ctx.new_path()
+        ctx.save()
+        ctx.translate(cx, cy)
+        ctx.scale(1, 3.1)
+        ctx.arc(0, 0, 52, 0, TAU)
+        ctx.restore()
+        ctx.set_line_width(7)
+        ctx.set_source_rgba(0.85, 0.1, 0.1, 0.9)
+        ctx.stroke()
+        ctx.select_font_face("Caveat")
+        ctx.set_font_size(130)
+        ctx.move_to(cx - 330, cy + 10)
+        ctx.show_text("Wow!")
+    if o.get("people"):
+        for k, (x, y) in enumerate(((0.05, 0.95), (0.95, 0.9))):
+            ellipse(ctx, W * x, H * y, 220, 160)
+            fill(ctx, (0.1, 0.08, 0.08, 0.85))
+    if not o.get("kitchen"):
+        ctx.rectangle(0, 0, W, H)
+        fill(ctx, rad(W * 0.5, H * 0.5, 300, 1100, [(0, (0, 0, 0, 0)), (1, (0, 0, 0, 0.5))]))
+
+
+def sc_wesky(ctx, t, o):
+    sky(ctx, hexc("02030a"), hexc("141a34"), H)
+    _milkyway(ctx, t)
+    _stars(ctx, t, 220, 0.85, 11)
+    sx, sy = W * 0.62, H * 0.22
+    if o.get("sagittarius"):
+        pts = [(0.5, 0.18), (0.58, 0.14), (0.66, 0.2), (0.62, 0.3), (0.52, 0.3), (0.46, 0.24), (0.7, 0.28), (0.74, 0.36)]
+        ctx.set_line_width(2)
+        ctx.set_source_rgba(0.6, 0.8, 1, 0.5)
+        for a, b in ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0), (2, 6), (6, 7)):
+            ctx.move_to(W * pts[a][0], H * pts[a][1])
+            ctx.line_to(W * pts[b][0], H * pts[b][1])
+        ctx.stroke()
+        for p in pts:
+            ctx.arc(W * p[0], H * p[1], 7, 0, TAU)
+            fill(ctx, (0.9, 0.95, 1, 1))
+        ctx.select_font_face("Poppins")
+        ctx.set_font_size(36)
+        ctx.move_to(W * 0.5, H * 0.42)
+        ctx.set_source_rgba(0.7, 0.85, 1, 0.7)
+        ctx.show_text("SAGITARIO")
+    if o.get("signal"):
+        glow(ctx, sx, sy, 160 + 30 * math.sin(t * 3), hexc("9fd8ff"), 0.6)
+        ctx.arc(sx, sy, 10, 0, TAU)
+        fill(ctx, (1, 1, 1, 1))
+        for k in range(6):
+            r = ((t * 260 + k * 180) % 1300)
+            ctx.arc(sx, sy, r, 0.3, math.pi - 0.3)
+            ctx.set_line_width(5)
+            ctx.set_source_rgba(0.6, 0.9, 1, 0.6 * (1 - r / 1300))
+            ctx.stroke()
+    if o.get("comet"):
+        cx, cy = W * 0.3, H * 0.3
+        ctx.move_to(cx, cy)
+        ctx.line_to(cx + 420, cy - 260)
+        ctx.set_line_width(60)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_source(lin(cx, cy, cx + 420, cy - 260, [(0, (0.8, 0.95, 1, 0.6)), (1, (0.8, 0.95, 1, 0))]))
+        ctx.stroke()
+        glow(ctx, cx, cy, 90, hexc("dff4ff"), 0.9)
+    if o.get("debris"):
+        rnd = np.random.default_rng(5)
+        for k in range(12):
+            x = (rnd.random() * W + t * 30 * (1 + k % 3)) % W
+            y = H * (0.1 + rnd.random() * 0.5)
+            ctx.save()
+            ctx.translate(x, y)
+            ctx.rotate(t + k)
+            ctx.rectangle(-14, -6, 28, 12)
+            fill(ctx, hexc("b8bcc4"))
+            ctx.rectangle(-40, -3, 22, 6)
+            fill(ctx, hexc("3a5aa0"))
+            ctx.restore()
+    # horizon with a small dish
+    ctx.move_to(-40, H)
+    ctx.curve_to(W * 0.3, H * 0.8, W * 0.7, H * 0.8, W + 40, H)
+    fill(ctx, hexc("06080c"))
+    dx, dy = W * 0.5, H * 0.83
+    ctx.save()
+    ctx.translate(dx, dy)
+    ctx.rotate(-0.3)
+    ctx.arc(0, 0, 70, math.pi, 0)
+    fill(ctx, hexc("2a2e36"))
+    ctx.restore()
+    if o.get("send"):
+        for k in range(6):
+            r = ((t * 260 + k * 180) % 1300)
+            ctx.arc(dx, dy - 40, r, math.pi + 0.5, TAU - 0.5)
+            ctx.set_line_width(5)
+            ctx.set_source_rgba(1, 0.8, 0.4, 0.6 * (1 - r / 1300))
+            ctx.stroke()
+
+
+def _bigdish(ctx, x, y, s, t, tilt=-0.5):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    ctx.set_line_width(14)
+    ctx.set_source_rgba(0.75, 0.78, 0.82, 1)
+    for dx in (-120, 120):
+        ctx.move_to(dx, 300)
+        ctx.line_to(0, 40)
+    ctx.stroke()
+    ctx.rectangle(-30, 0, 60, 300)
+    fill(ctx, hexc("b8bcc4"))
+    ctx.rotate(tilt + 0.03 * math.sin(t * 0.3))
+    ctx.save()
+    ctx.translate(0, -60)
+    ctx.scale(1, 0.55)
+    ctx.arc(0, 0, 260, 0, math.pi)
+    ctx.restore()
+    fill(ctx, lin(-260, 0, 260, 0, [(0, hexc("eef0f2")), (1, hexc("9aa0aa"))]))
+    ctx.set_line_width(6)
+    ctx.set_source_rgba(0.6, 0.62, 0.66, 1)
+    ctx.move_to(-200, -60)
+    ctx.line_to(0, -280)
+    ctx.line_to(200, -60)
+    ctx.stroke()
+    ctx.arc(0, -280, 16, 0, TAU)
+    fill(ctx, hexc("5a5e66"))
+    ctx.restore()
+
+
+def sc_wedish(ctx, t, o):
+    night = o.get("night")
+    sky(ctx, hexc("03050e") if night else hexc("2a5a90"), hexc("2a3456") if night else hexc("c8d8e4"), H * 0.62)
+    if night:
+        _milkyway(ctx, t)
+        _stars(ctx, t, 140, 0.6, 21)
+    ctx.rectangle(-20, H * 0.62, W + 40, H)
+    fill(ctx, lin(0, H * 0.62, 0, H, [(0, hexc("3a3426") if night else hexc("c8a878")), (1, hexc("1a160e") if night else hexc("8a6a48"))]))
+    if o.get("array"):
+        for k, (x, y, s) in enumerate(((0.2, 0.62, 0.35), (0.45, 0.6, 0.3), (0.72, 0.63, 0.38), (0.9, 0.6, 0.28))):
+            _bigdish(ctx, W * x, H * y, s, t + k, -0.6 + k * 0.05)
+    _bigdish(ctx, W * 0.5, H * 0.66, 1.0, t, -0.5)
+    if o.get("send"):
+        for k in range(6):
+            r = ((t * 300 + k * 160) % 1200)
+            ctx.arc(W * 0.45, H * 0.45, r, math.pi + 0.6, TAU - 0.2)
+            ctx.set_line_width(6)
+            ctx.set_source_rgba(1, 0.8, 0.4, 0.6 * (1 - r / 1200))
+            ctx.stroke()
+
+
+def sc_wenews(ctx, t, o):
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, W, H, [(0, hexc("5a3a22")), (1, hexc("2e1c10"))]))
+    ctx.save()
+    ctx.translate(W * 0.5, H * 0.55)
+    ctx.rotate(-0.05 + 0.01 * math.sin(t * 0.5))
+    rrect(ctx, -440, -620, 880, 1240, 4)
+    fill(ctx, hexc("efeadc"))
+    ctx.select_font_face("Playfair Display", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    ctx.set_font_size(64)
+    ctx.set_source_rgba(0.1, 0.1, 0.1, 1)
+    ctx.move_to(-400, -540)
+    ctx.show_text("THE DAILY STAR")
+    ctx.rectangle(-410, -515, 820, 6)
+    fill(ctx, (0.1, 0.1, 0.1, 1))
+    ctx.set_font_size(78)
+    ctx.move_to(-400, -420)
+    ctx.set_source_rgba(0.1, 0.1, 0.1, 1)
+    ctx.show_text("¿UN MENSAJE")
+    ctx.move_to(-400, -330)
+    ctx.show_text("DEL ESPACIO?")
+    # photo of the printout
+    ctx.rectangle(-400, -280, 420, 420)
+    fill(ctx, hexc("d8d4c4"))
+    ctx.select_font_face("Courier", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    ctx.set_font_size(36)
+    for k, ch in enumerate("6EQUJ5"):
+        ctx.move_to(-210, -220 + k * 58)
+        ctx.set_source_rgba(0.2, 0.2, 0.2, 1)
+        ctx.show_text(ch)
+    ctx.new_path()
+    ctx.save()
+    ctx.translate(-198, -70)
+    ctx.scale(1, 3)
+    ctx.arc(0, 0, 40, 0, TAU)
+    ctx.restore()
+    ctx.set_line_width(5)
+    ctx.set_source_rgba(0.6, 0.1, 0.1, 0.9)
+    ctx.stroke()
+    # body text lines
+    for k in range(18):
+        x0 = 50 if k < 9 else -400
+        y0 = -270 + (k % 9) * 44 if k < 9 else 180 + (k - 9) * 44
+        ctx.rectangle(x0, y0, 350 if k < 9 else 800, 14)
+        fill(ctx, (0.3, 0.3, 0.3, 0.5))
+    ctx.restore()
+    glow(ctx, W * 0.85, H * 0.1, 400, hexc("ffe0a0"), 0.25)
+
+
+SCENES_WW = {"weear": sc_weear, "wecomputer": sc_wecomputer, "weprintout": sc_weprintout, "wesky": sc_wesky, "wedish": sc_wedish, "wenews": sc_wenews}
+
 
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
@@ -5214,6 +5593,7 @@ SCENES.update(SCENES_AK)
 SCENES.update(SCENES_TG)
 SCENES.update(SCENES_VY)
 SCENES.update(SCENES_DV)
+SCENES.update(SCENES_WW)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

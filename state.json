@@ -41,6 +41,12 @@
     "media_id": "18066331676803256",
     "comment_a": "18124812680056465",
     "comment_b": "18110317427568312"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "final": {
@@ -48,8 +54,16 @@
     "A": "stories/piedras/p3a",
     "B": "stories/piedras/p3b"
    },
-   "publish_at": "2026-12-23 21:30 Europe/Madrid"
-  }
+   "publish_at": "2026-12-23 21:30 Europe/Madrid",
+   "branch": "A",
+   "published": "2026-12-23 21:21",
+   "instagram": {
+    "media_id": "18149303773514327",
+    "comment_close": "18109850429201708"
+   }
+  },
+  "last_part_published": 3,
+  "finished": true
  },
  "finished_stories": [
   "mary-celeste",
@@ -58,7 +72,8 @@
   "hessdalen",
   "anticitera",
   "tunguska",
-  "voynich"
+  "voynich",
+  "piedras"
  ],
  "schedule": [
   "14:00 Europe/Madrid",
@@ -202,6 +217,12 @@
    "url_sha": "a994f5ee6e6acce4229b821e9900b3672f256260",
    "path": "stories/piedras/p2a/yt.mp4",
    "title": "Las piedras que caminan — Parte 2 | ¿Qué harías tú? 🪨 #shorts"
+  },
+  {
+   "item": "piedras p3a FINAL",
+   "url_sha": "a994f5ee6e6acce4229b821e9900b3672f256260",
+   "path": "stories/piedras/p3a/yt.mp4",
+   "title": "Las piedras que caminan — FINAL | El misterio real de Racetrack Playa 🪨 #shorts"
   }
  ],
  "previous_story": {

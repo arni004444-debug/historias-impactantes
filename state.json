@@ -1,69 +1,36 @@
 {
  "current_story": {
-  "id": "piedras",
-  "title": "Las piedras que caminan",
-  "subtitle": "VALLE DE LA MUERTE · 1948",
+  "id": "wow",
+  "title": "La señal del espacio",
+  "subtitle": "OHIO · 1977",
   "parts_planned": 3,
-  "url_sha": "a994f5ee6e6acce4229b821e9900b3672f256260",
+  "url_sha": "ebc8366ac23afe399dd609dffe6152069d97b9f1",
   "part1": {
-   "folder": "stories/piedras/p1",
-   "publish_at": "2026-12-22 21:30 Europe/Madrid",
+   "folder": "stories/wow/p1",
+   "publish_at": "2026-12-24 14:00 Europe/Madrid",
    "options": {
-    "A": "Acampas para verlas moverse",
-    "B": "Las marcas y vuelves en un año"
-   },
-   "published": "2026-12-22 21:21",
-   "instagram": {
-    "media_id": "17972293521226609",
-    "comment_a": "18113259914255481",
-    "comment_b": "18122412482000706"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Apuntas el telescopio otra vez",
+    "B": "Se lo cuentas a todo el mundo"
    }
   },
   "part2": {
    "folders": {
-    "A": "stories/piedras/p2a",
-    "B": "stories/piedras/p2b"
+    "A": "stories/wow/p2a",
+    "B": "stories/wow/p2b"
    },
-   "publish_at": "2026-12-23 14:00 Europe/Madrid",
+   "publish_at": "2026-12-24 21:30 Europe/Madrid",
    "options": {
-    "A": "Cámaras y GPS",
-    "B": "Esperas al invierno"
-   },
-   "branch": "A",
-   "published": "2026-12-23 13:51",
-   "instagram": {
-    "media_id": "18066331676803256",
-    "comment_a": "18124812680056465",
-    "comment_b": "18110317427568312"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Envías una respuesta",
+    "B": "Buscas una explicación en la Tierra"
    }
   },
   "final": {
    "folders": {
-    "A": "stories/piedras/p3a",
-    "B": "stories/piedras/p3b"
+    "A": "stories/wow/p3a",
+    "B": "stories/wow/p3b"
    },
-   "publish_at": "2026-12-23 21:30 Europe/Madrid",
-   "branch": "A",
-   "published": "2026-12-23 21:21",
-   "instagram": {
-    "media_id": "18149303773514327",
-    "comment_close": "18109850429201708"
-   }
-  },
-  "last_part_published": 3,
-  "finished": true
+   "publish_at": "2026-12-25 14:00 Europe/Madrid"
+  }
  },
  "finished_stories": [
   "mary-celeste",
@@ -226,23 +193,23 @@
   }
  ],
  "previous_story": {
-  "id": "voynich",
-  "title": "El libro que nadie puede leer",
-  "subtitle": "ITALIA · 1912",
+  "id": "piedras",
+  "title": "Las piedras que caminan",
+  "subtitle": "VALLE DE LA MUERTE · 1948",
   "parts_planned": 3,
-  "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
+  "url_sha": "a994f5ee6e6acce4229b821e9900b3672f256260",
   "part1": {
-   "folder": "stories/voynich/p1",
-   "publish_at": "2026-12-21 14:00 Europe/Madrid",
+   "folder": "stories/piedras/p1",
+   "publish_at": "2026-12-22 21:30 Europe/Madrid",
    "options": {
-    "A": "Compras el libro",
-    "B": "Copias unas páginas"
+    "A": "Acampas para verlas moverse",
+    "B": "Las marcas y vuelves en un año"
    },
-   "published": "2026-12-21 13:51",
+   "published": "2026-12-22 21:21",
    "instagram": {
-    "media_id": "17984558231923004",
-    "comment_a": "18111273506573271",
-    "comment_b": "18123933026080943"
+    "media_id": "17972293521226609",
+    "comment_a": "18113259914255481",
+    "comment_b": "18122412482000706"
    },
    "winner": "A",
    "votes": {
@@ -253,20 +220,20 @@
   },
   "part2": {
    "folders": {
-    "A": "stories/voynich/p2a",
-    "B": "stories/voynich/p2b"
+    "A": "stories/piedras/p2a",
+    "B": "stories/piedras/p2b"
    },
-   "publish_at": "2026-12-21 21:30 Europe/Madrid",
+   "publish_at": "2026-12-23 14:00 Europe/Madrid",
    "options": {
-    "A": "Lo descifras tú mismo",
-    "B": "Lo dejas en una biblioteca"
+    "A": "Cámaras y GPS",
+    "B": "Esperas al invierno"
    },
    "branch": "A",
-   "published": "2026-12-21 21:21",
+   "published": "2026-12-23 13:51",
    "instagram": {
-    "media_id": "18149275294614910",
-    "comment_a": "18035873630863225",
-    "comment_b": "17987352161912960"
+    "media_id": "18066331676803256",
+    "comment_a": "18124812680056465",
+    "comment_b": "18110317427568312"
    },
    "winner": "A",
    "votes": {
@@ -277,15 +244,15 @@
   },
   "final": {
    "folders": {
-    "A": "stories/voynich/p3a",
-    "B": "stories/voynich/p3b"
+    "A": "stories/piedras/p3a",
+    "B": "stories/piedras/p3b"
    },
-   "publish_at": "2026-12-22 14:00 Europe/Madrid",
+   "publish_at": "2026-12-23 21:30 Europe/Madrid",
    "branch": "A",
-   "published": "2026-12-22 13:51",
+   "published": "2026-12-23 21:21",
    "instagram": {
-    "media_id": "18115267748250574",
-    "comment_close": "18079868828785121"
+    "media_id": "18149303773514327",
+    "comment_close": "18109850429201708"
    }
   },
   "last_part_published": 3,

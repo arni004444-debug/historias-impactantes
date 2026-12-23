@@ -17,6 +17,12 @@
     "media_id": "17972293521226609",
     "comment_a": "18113259914255481",
     "comment_b": "18122412482000706"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "part2": {
@@ -28,6 +34,13 @@
    "options": {
     "A": "Cámaras y GPS",
     "B": "Esperas al invierno"
+   },
+   "branch": "A",
+   "published": "2026-12-23 13:51",
+   "instagram": {
+    "media_id": "18066331676803256",
+    "comment_a": "18124812680056465",
+    "comment_b": "18110317427568312"
    }
   },
   "final": {
@@ -183,6 +196,12 @@
    "url_sha": "a994f5ee6e6acce4229b821e9900b3672f256260",
    "path": "stories/piedras/p1/yt.mp4",
    "title": "Las piedras que caminan — Parte 1 | ¿Qué harías tú? 🪨 #shorts"
+  },
+  {
+   "item": "piedras p2a",
+   "url_sha": "a994f5ee6e6acce4229b821e9900b3672f256260",
+   "path": "stories/piedras/p2a/yt.mp4",
+   "title": "Las piedras que caminan — Parte 2 | ¿Qué harías tú? 🪨 #shorts"
   }
  ],
  "previous_story": {

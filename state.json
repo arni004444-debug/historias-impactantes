@@ -17,6 +17,12 @@
     "media_id": "18119842670337248",
     "comment_a": "18140944591672084",
     "comment_b": "18112047404196475"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "part2": {
@@ -28,6 +34,13 @@
    "options": {
     "A": "Envías una respuesta",
     "B": "Buscas una explicación en la Tierra"
+   },
+   "branch": "A",
+   "published": "2026-12-24 21:21",
+   "instagram": {
+    "media_id": "18030446837930288",
+    "comment_a": "18132868897863313",
+    "comment_b": "18008381190001726"
    }
   },
   "final": {
@@ -196,6 +209,12 @@
    "url_sha": "ebc8366ac23afe399dd609dffe6152069d97b9f1",
    "path": "stories/wow/p1/yt.mp4",
    "title": "La señal del espacio — Parte 1 | ¿Qué harías tú? 📡 #shorts"
+  },
+  {
+   "item": "wow p2a",
+   "url_sha": "ebc8366ac23afe399dd609dffe6152069d97b9f1",
+   "path": "stories/wow/p2a/yt.mp4",
+   "title": "La señal del espacio — Parte 2 | ¿Qué harías tú? 📡 #shorts"
   }
  ],
  "previous_story": {

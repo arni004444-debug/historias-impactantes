@@ -5581,6 +5581,285 @@ def sc_wenews(ctx, t, o):
 
 SCENES_WW = {"weear": sc_weear, "wecomputer": sc_wecomputer, "weprintout": sc_weprintout, "wesky": sc_wesky, "wedish": sc_wedish, "wenews": sc_wenews}
 
+# ------------------------------------------------------------------ Rapa Nui scenes
+def _moai(ctx, x, y, h, t=0.0, rot=0.0, col=None, pukao=False, lying=False, face=1.0):
+    """Moai standing on (x, y) [base], height h. Elongated head, heavy brow, long nose, thin lips, long ears."""
+    col = col or (hexc("8a7a68"), hexc("4e4236"))
+    ctx.save()
+    ctx.translate(x, y)
+    if lying:
+        ctx.rotate(-math.pi / 2 + 0.05)
+    ctx.rotate(rot)
+    w = h * 0.36
+    # torso + head silhouette
+    ctx.move_to(-w * 0.55, 0)
+    ctx.line_to(-w * 0.6, -h * 0.35)
+    ctx.curve_to(-w * 0.62, -h * 0.55, -w * 0.5, -h * 0.62, -w * 0.5, -h * 0.72)
+    ctx.line_to(-w * 0.52, -h * 0.98)
+    ctx.curve_to(-w * 0.3, -h * 1.02, w * 0.3, -h * 1.02, w * 0.52, -h * 0.98)
+    ctx.line_to(w * 0.5, -h * 0.72)
+    ctx.curve_to(w * 0.5, -h * 0.62, w * 0.62, -h * 0.55, w * 0.6, -h * 0.35)
+    ctx.line_to(w * 0.55, 0)
+    ctx.close_path()
+    fill(ctx, lin(-w * 0.6, 0, w * 0.6, 0, [(0, col[0]), (0.6, col[0]), (1, col[1])]))
+    if face > 0:
+        sh = (0.15, 0.1, 0.07, 0.55 * face)
+        # brow ridge shadow
+        ctx.rectangle(-w * 0.44, -h * 0.86, w * 0.88, h * 0.05)
+        fill(ctx, sh)
+        # long nose
+        poly(ctx, [(-w * 0.05, -h * 0.84), (w * 0.05, -h * 0.84), (w * 0.14, -h * 0.68), (-w * 0.14, -h * 0.68)])
+        fill(ctx, (*col[1][:3], 0.85 * face))
+        # lips
+        ctx.rectangle(-w * 0.2, -h * 0.64, w * 0.4, h * 0.018)
+        fill(ctx, sh)
+        ctx.rectangle(-w * 0.16, -h * 0.615, w * 0.32, h * 0.012)
+        fill(ctx, sh)
+        # chin
+        ctx.rectangle(-w * 0.3, -h * 0.58, w * 0.6, h * 0.02)
+        fill(ctx, (0.15, 0.1, 0.07, 0.25 * face))
+        # long ears
+        for s_ in (-1, 1):
+            rrect(ctx, s_ * w * 0.52 - (w * 0.08 if s_ > 0 else 0), -h * 0.88, w * 0.08, h * 0.22, w * 0.03)
+            fill(ctx, (*col[1][:3], 0.9))
+        # arms carved on the torso
+        ctx.set_line_width(max(2, h * 0.008))
+        ctx.set_source_rgba(0.15, 0.1, 0.07, 0.4 * face)
+        for s_ in (-1, 1):
+            ctx.move_to(s_ * w * 0.5, -h * 0.5)
+            ctx.curve_to(s_ * w * 0.48, -h * 0.3, s_ * w * 0.3, -h * 0.18, s_ * w * 0.05, -h * 0.16)
+        ctx.stroke()
+    if pukao:
+        ellipse(ctx, 0, -h * 1.03, w * 0.42, h * 0.07)
+        fill(ctx, hexc("9a4a32"))
+        ctx.rectangle(-w * 0.4, -h * 1.1, w * 0.8, h * 0.07)
+        fill(ctx, hexc("8a3e2a"))
+    ctx.restore()
+
+
+def _islander(ctx, x, y, s, t, k=0, pull=0.0):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    lean = -0.25 * pull + 0.05 * math.sin(t * 3 + k)
+    ctx.rotate(lean)
+    ellipse(ctx, 0, -170, 22, 26)
+    fill(ctx, hexc("2a1e16"))
+    rrect(ctx, -26, -145, 52, 90, 18)
+    fill(ctx, hexc("2a1e16"))
+    rrect(ctx, -26, -70, 52, 26, 8)
+    fill(ctx, hexc("c8b088"))
+    for dx in (-14, 8):
+        ctx.rectangle(dx, -48, 12, 48)
+        fill(ctx, hexc("2a1e16"))
+    ctx.restore()
+
+
+def _rn_land(ctx, t, o, hor=0.5):
+    if o.get("sunset"):
+        sky(ctx, hexc("3a2a5a"), hexc("ff9a5a"), H * hor)
+        glow(ctx, W * 0.2, H * hor, 360, hexc("ffd08a"), 0.7)
+    else:
+        sky(ctx, hexc("1e5a96"), hexc("b8d8ea"), H * hor)
+        clouds(ctx, t, 230, 5, (1, 1, 1, 0.6), 10, 1.0, 121.0)
+    sea(ctx, t, H * hor, [hexc("2a6a9a"), hexc("1a4a72"), hexc("0e2e4a")], amp=8, bands=4, speed=0.6)
+    # grassy slope in front of the sea
+    ctx.move_to(-40, H * (hor + 0.06))
+    ctx.curve_to(W * 0.3, H * (hor + 0.03), W * 0.7, H * (hor + 0.05), W + 40, H * (hor + 0.04))
+    ctx.line_to(W + 40, H + 20)
+    ctx.line_to(-40, H + 20)
+    ctx.close_path()
+    g = (hexc("7a8a4a"), hexc("4a5a2a")) if not o.get("sunset") else (hexc("7a6a3a"), hexc("3a3020"))
+    fill(ctx, lin(0, H * hor, 0, H, [(0, g[0]), (1, g[1])]))
+    rnd = np.random.default_rng(31)
+    for k in range(120):
+        x = rnd.random() * W
+        y = H * (hor + 0.07) + rnd.random() ** 1.4 * H * (0.93 - hor)
+        ctx.move_to(x, y)
+        ctx.line_to(x + 4 + math.sin(t * 1.5 + k) * 4, y - 14 - rnd.random() * 10)
+        ctx.set_line_width(2)
+        ctx.set_source_rgba(0.85, 0.85, 0.5, 0.35)
+        ctx.stroke()
+    for k in range(8):
+        ellipse(ctx, rnd.random() * W, H * (0.66 + rnd.random() * 0.3), 30 + rnd.random() * 40, 12)
+        fill(ctx, hexc("3a3430"))
+
+
+def sc_rnisland(ctx, t, o):
+    far = o.get("far")
+    if o.get("sunset"):
+        sky(ctx, hexc("3a2a5a"), hexc("ff9a5a"), H * 0.55)
+    else:
+        sky(ctx, hexc("1e5a96"), hexc("c8e0ee"), H * 0.55)
+        clouds(ctx, t, 230, 6, (1, 1, 1, 0.6), 10, 1.0, 122.0)
+    hor = H * 0.55
+    # the island: grassy hills and volcanic cones
+    sc_ = 0.35 if far else 1.0
+    cx = W * 0.55
+    pts = [(cx - W * 0.6 * sc_, hor + 4), (cx - W * 0.45 * sc_, hor - 140 * sc_), (cx - W * 0.3 * sc_, hor - 80 * sc_), (cx - W * 0.1 * sc_, hor - 230 * sc_),
+           (cx + W * 0.05 * sc_, hor - 120 * sc_), (cx + W * 0.25 * sc_, hor - 170 * sc_), (cx + W * 0.45 * sc_, hor - 60 * sc_), (cx + W * 0.6 * sc_, hor + 4)]
+    ctx.move_to(*pts[0])
+    for a, b in zip(pts[1::2], pts[2::2]):
+        ctx.curve_to(a[0], a[1], a[0], a[1], b[0], b[1])
+    ctx.line_to(*pts[-1])
+    ctx.close_path()
+    fill(ctx, lin(0, hor - 230 * sc_, 0, hor, [(0, hexc("8a9a5a")), (1, hexc("5a6a3a"))]))
+    if not far:
+        for k in range(7):
+            x = cx - W * 0.3 + k * W * 0.08
+            _moai(ctx, x, hor - 6, 60, t, face=0.6)
+        ctx.rectangle(cx - W * 0.33, hor - 8, W * 0.55, 10)
+        fill(ctx, hexc("4a4038"))
+    sea(ctx, t, hor, [hexc("2a6a9a"), hexc("1a4a72"), hexc("0e2e4a")], amp=14, bands=7, speed=1.0)
+    # surf on black rocks
+    if not far:
+        for k in range(10):
+            x = W * (0.05 + k * 0.1)
+            ellipse(ctx, x, hor + 14, 40, 10)
+            fill(ctx, hexc("1a1a1a"))
+            ellipse(ctx, x, hor + 6, 50 * (0.6 + 0.4 * abs(math.sin(t * 1.2 + k))), 8)
+            fill(ctx, (1, 1, 1, 0.6))
+    brig(ctx, W * (0.2 if far else 0.12), H * 0.7, 0.55 if far else 0.4, t, name=False, torn=False)
+    if o.get("boat"):
+        bx, by = W * 0.55, H * 0.78 + math.sin(t * 1.3) * 8
+        ctx.move_to(bx - 120, by)
+        ctx.curve_to(bx - 80, by + 40, bx + 80, by + 40, bx + 120, by)
+        ctx.close_path()
+        fill(ctx, hexc("5a3a1e"))
+        for k in range(4):
+            _islander(ctx, bx - 60 + k * 40, by, 0.35, t, k)
+        ctx.set_line_width(5)
+        ctx.set_source_rgba(0.35, 0.22, 0.1, 1)
+        a = math.sin(t * 2) * 0.4
+        ctx.move_to(bx - 100, by)
+        ctx.line_to(bx - 170, by + 40 + 20 * a)
+        ctx.stroke()
+
+
+def sc_rnmoai(ctx, t, o):
+    hor = 0.48
+    _rn_land(ctx, t, o, hor)
+    base = H * 0.82
+    if o.get("close"):
+        _moai(ctx, W * 0.5, H * 1.05, H * 0.85, t, pukao=True)
+    elif o.get("walk") or o.get("replica"):
+        rock = 0.12 * math.sin(t * 2.4) if o.get("walk") else 0.0
+        mx, my = W * 0.5, H * 0.86
+        col = (hexc("b8aa98"), hexc("7a6c5c")) if o.get("replica") else None
+        _moai(ctx, mx, my, H * 0.42, t, rot=rock, col=col)
+        if o.get("ghost"):
+            glow(ctx, mx, my - H * 0.25, 500, hexc("fff0c8"), 0.18)
+        if o.get("people") or o.get("walk"):
+            ctx.set_line_width(5)
+            ctx.set_source_rgba(0.55, 0.42, 0.25, 1)
+            top = (mx + math.sin(rock) * -H * 0.3, my - H * 0.3)
+            for tx, ty in ((W * 0.12, H * 0.9), (W * 0.88, H * 0.9), (W * 0.5, H * 0.98)):
+                ctx.move_to(*top)
+                ctx.line_to(tx, ty - 60)
+            ctx.stroke()
+            if o.get("people"):
+                for k, (px, py) in enumerate(((0.06, 0.92), (0.12, 0.93), (0.18, 0.91), (0.82, 0.92), (0.88, 0.93), (0.94, 0.91))):
+                    pull = (math.sin(t * 2.4) if k < 3 else -math.sin(t * 2.4))
+                    _islander(ctx, W * px, H * py, 0.9, t, k, max(0, pull))
+        if o.get("replica"):
+            for k in range(14):
+                _islander(ctx, W * (0.05 + k * 0.07), H * 0.97, 0.7, t, k)
+    elif o.get("logs"):
+        my = H * 0.8
+        for k in range(7):
+            x = W * (0.12 + k * 0.12) + (t * 30) % (W * 0.12)
+            ellipse(ctx, x, my + 30, 24, 24)
+            fill(ctx, hexc("6a4a2a"))
+            ctx.arc(x, my + 30, 10, 0, TAU)
+            fill(ctx, hexc("8a6a3a"))
+        rrect(ctx, W * 0.15, my - 10, W * 0.7, 30, 6)
+        fill(ctx, hexc("7a5a32"))
+        _moai(ctx, W * 0.82, my - 10, W * 0.62, t, lying=True, face=0.7)
+        ctx.set_line_width(5)
+        ctx.set_source_rgba(0.55, 0.42, 0.25, 1)
+        ctx.move_to(W * 0.15, my)
+        ctx.line_to(-20, my - 40)
+        ctx.stroke()
+        if o.get("people"):
+            for k in range(5):
+                _islander(ctx, W * (0.02 + k * 0.03), my - 10 + k * 4, 0.7, t, k, 1.0)
+    else:
+        # ahu platform with a row of moai facing inland (towards us)
+        ctx.rectangle(W * 0.08, base - 30, W * 0.84, 40)
+        fill(ctx, lin(0, base - 30, 0, base + 10, [(0, hexc("6a5e52")), (1, hexc("3a322a"))]))
+        for k in range(4):
+            _moai(ctx, W * (0.17 + k * 0.22), base - 30, H * (0.24 + 0.02 * (k % 2)), t, pukao=(k == 1))
+        if o.get("fallen"):
+            _moai(ctx, W * 0.3, H * 0.95, W * 0.4, t, lying=True, face=0.0)
+        if o.get("people"):
+            for k in range(6):
+                _islander(ctx, W * (0.3 + k * 0.08), H * 0.96, 0.8, t, k)
+    if o.get("fallen") and (o.get("close") or o.get("road")):
+        pass
+    if o.get("road"):
+        poly(ctx, [(W * 0.45, H * hor + 60), (W * 0.55, H * hor + 60), (W * 0.9, H), (W * 0.1, H)])
+        fill(ctx, (0.6, 0.5, 0.35, 0.35))
+        for k, (x, y, s) in enumerate(((0.62, 0.62, 0.18), (0.3, 0.75, 0.28))):
+            _moai(ctx, W * x, H * y, W * s, t, lying=True, face=0.0)
+
+
+def sc_rnquarry(ctx, t, o):
+    sky(ctx, hexc("1e5a96"), hexc("c8e0ee"), H * 0.35)
+    clouds(ctx, t, 200, 5, (1, 1, 1, 0.6), 10, 1.0, 123.0)
+    # volcano wall rising
+    ctx.move_to(-40, H * 0.4)
+    ctx.curve_to(W * 0.3, H * 0.22, W * 0.7, H * 0.2, W + 40, H * 0.36)
+    ctx.line_to(W + 40, H + 20)
+    ctx.line_to(-40, H + 20)
+    ctx.close_path()
+    fill(ctx, lin(0, H * 0.2, 0, H, [(0, hexc("8a7a5a")), (0.5, hexc("6a6a3a")), (1, hexc("3a3a20"))]))
+    # rock face with carved outlines
+    for k in range(6):
+        x = W * (0.1 + k * 0.15)
+        y = H * (0.36 + (k % 2) * 0.04)
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(-0.5 + k * 0.1)
+        rrect(ctx, -40, -150, 80, 170, 30)
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(0.25, 0.2, 0.15, 0.5)
+        ctx.stroke()
+        ctx.restore()
+    # heads emerging from the slope, buried to the shoulders, at angles
+    rnd = np.random.default_rng(8)
+    for k in range(9):
+        x = W * (0.05 + k * 0.11) + rnd.normal(0, 10)
+        y = H * (0.6 + rnd.random() * 0.25)
+        h = H * (0.18 + rnd.random() * 0.12)
+        _moai(ctx, x, y, h, t, rot=rnd.normal(0, 0.15))
+        ellipse(ctx, x, y + 6, h * 0.25, 18)
+        fill(ctx, hexc("4a4a26"))
+    if o.get("giant"):
+        _moai(ctx, W * 1.05, H * 0.6, W * 1.0, t, lying=True, face=0.5, col=(hexc("9a8a72"), hexc("5e5040")))
+    if o.get("tools"):
+        for k in range(7):
+            x, y = W * (0.25 + rnd.random() * 0.35), H * (0.76 + rnd.random() * 0.1)
+            ctx.save()
+            ctx.translate(x, y)
+            ctx.rotate(rnd.random() * 3)
+            ellipse(ctx, 0, 0, 34, 16)
+            fill(ctx, hexc("2a2a2e"))
+            ellipse(ctx, -8, -4, 12, 5)
+            fill(ctx, (1, 1, 1, 0.15))
+            ctx.restore()
+    grass = np.random.default_rng(3)
+    for k in range(90):
+        x = grass.random() * W
+        y = H * (0.5 + grass.random() * 0.5)
+        ctx.move_to(x, y)
+        ctx.line_to(x + 4 + math.sin(t * 1.5 + k) * 4, y - 16)
+        ctx.set_line_width(2)
+        ctx.set_source_rgba(0.85, 0.85, 0.5, 0.35)
+        ctx.stroke()
+
+
+SCENES_RN = {"rnisland": sc_rnisland, "rnmoai": sc_rnmoai, "rnquarry": sc_rnquarry}
+
 
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
@@ -5594,6 +5873,7 @@ SCENES.update(SCENES_TG)
 SCENES.update(SCENES_VY)
 SCENES.update(SCENES_DV)
 SCENES.update(SCENES_WW)
+SCENES.update(SCENES_RN)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

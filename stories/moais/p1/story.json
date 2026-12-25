@@ -1,0 +1,336 @@
+{
+ "story_id": "moais",
+ "title": "Los gigantes de piedra",
+ "subtitle": "ISLA DE PASCUA · 1722",
+ "ambience": [
+  "ocean"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "part": 1,
+ "beats": [
+  {
+   "text": "Domingo de Pascua de mil setecientos veintidós. En medio del océano Pacífico.",
+   "vscene": {
+    "scene": "rnisland",
+    "actors": [],
+    "opts": {
+     "far": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "Pacífico"
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "ISLA DE PASCUA · 1722",
+     "word": "Pacífico",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Llevas semanas en un barco de Holanda, sin ver nada más que agua.",
+   "vscene": {
+    "scene": "rnisland",
+    "actors": [
+     {
+      "name": "sailor1",
+      "kind": "bust",
+      "expr": "neutral",
+      "look": 0.3
+     }
+    ],
+    "opts": {
+     "far": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "truck_right",
+   "caption_y": 1720,
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "barco"
+    }
+   ],
+   "seed": 909
+  },
+  {
+   "text": "Y de repente, alguien grita desde lo alto del mástil. Tierra.",
+   "vscene": {
+    "scene": "rnisland",
+    "actors": [],
+    "opts": {
+     "far": true,
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.45
+     ]
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "impact",
+     "word": "Tierra"
+    }
+   ]
+  },
+  {
+   "text": "Es una isla pequeña, sin árboles. Solo hierba y volcanes apagados.",
+   "vscene": {
+    "scene": "rnisland",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "isla"
+    }
+   ]
+  },
+  {
+   "text": "El viento sopla sin parar. Y el mar rompe con fuerza contra las rocas negras.",
+   "vscene": {
+    "scene": "rnisland",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_left",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "rompe"
+    }
+   ]
+  },
+  {
+   "text": "Pero en la costa hay algo que te deja sin aliento.",
+   "vscene": {
+    "scene": "rnisland",
+    "actors": [],
+    "opts": {
+     "zoom": 1.6,
+     "focus": [
+      0.6,
+      0.52
+     ]
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "aliento"
+    }
+   ]
+  },
+  {
+   "text": "Cabezas gigantes de piedra. Decenas de ellas, mirando hacia el interior de la isla.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "gigantes",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Tienen la frente enorme, la nariz larga y los labios apretados. Como si guardaran un secreto.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "close": true,
+     "zoom": 1.4,
+     "focus": [
+      0.5,
+      0.4
+     ]
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Algunas miden más que una casa de tres pisos.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [
+     {
+      "name": "sailor1",
+      "x": 0.25,
+      "y": 1.0,
+      "h": 0.25,
+      "view": "back"
+     }
+    ],
+    "opts": {
+     "close": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Y pesan tanto como un camión cargado.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "close": true,
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.4
+     ]
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "pesan"
+    }
+   ]
+  },
+  {
+   "text": "Miras alrededor. No hay árboles grandes para hacer rodillos. No hay ruedas. No hay animales de carga.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "fallen": true
+    }
+   },
+   "move": "truck_left",
+   "caption_box": true
+  },
+  {
+   "text": "Entonces, ¿cómo llevaron hasta aquí estas estatuas enormes?",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [
+     {
+      "name": "sailor1",
+      "kind": "bust",
+      "expr": "worried",
+      "look": -0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "El capitán ordena bajar a tierra. Solo tenéis un día.",
+   "vscene": {
+    "scene": "rnisland",
+    "actors": [
+     {
+      "name": "captain",
+      "kind": "bust",
+      "expr": "neutral",
+      "look": 0.3
+     }
+    ],
+    "opts": {
+     "boat": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "dolly_out",
+   "caption_y": 1720,
+   "sfx": [
+    {
+     "type": "splash",
+     "word": "bajar"
+    }
+   ]
+  },
+  {
+   "text": "Y tienes que descubrir el secreto de los gigantes.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "sunset": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "gigantes"
+    }
+   ]
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "sunset": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: preguntas a la gente que vive en la isla.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: buscas el lugar de donde salió la piedra.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver la parte dos.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Preguntas a la gente de la isla",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Buscas de dónde salió la piedra",
+  "image": "cards/b.png"
+ }
+}

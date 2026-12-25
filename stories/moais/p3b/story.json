@@ -1,0 +1,289 @@
+{
+ "story_id": "moais",
+ "title": "Los gigantes de piedra",
+ "subtitle": "ISLA DE PASCUA · 1722",
+ "ambience": [
+  "ocean"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: moverlos de pie, con cuerdas.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "walk": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Atas cuerdas a una estatua de pie. Y tus compañeros tiran.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "walk": true,
+     "people": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "creak",
+     "word": "tiran"
+    }
+   ]
+  },
+  {
+   "text": "Al principio no se mueve. Pero al tirar de un lado y de otro, la estatua se balancea.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "walk": true,
+     "people": true,
+     "zoom": 1.2,
+     "focus": [
+      0.5,
+      0.55
+     ]
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "balancea"
+    }
+   ]
+  },
+  {
+   "text": "Y con cada balanceo, avanza un poco. Como si diera un paso.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "walk": true,
+     "people": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "paso"
+    }
+   ]
+  },
+  {
+   "text": "Te quedas mirándola, con la boca abierta. Está caminando.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [
+     {
+      "name": "sailor1",
+      "kind": "bust",
+      "expr": "scared",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "dolly_out",
+   "caption_y": 1720
+  },
+  {
+   "text": "En dos mil doce, unos científicos hicieron un experimento.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "replica": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "experimento",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "RAPA NUI · 2012",
+     "word": "experimento",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Construyeron una copia exacta de un moái, de casi cinco toneladas.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "replica": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Le ataron tres cuerdas. Una detrás, y una a cada lado.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "walk": true,
+     "people": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Y tirando por turnos de un lado y de otro, la estatua empezó a balancearse… y a avanzar.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "walk": true,
+     "people": true,
+     "zoom": 1.2,
+     "focus": [
+      0.5,
+      0.55
+     ]
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "balancearse"
+    }
+   ]
+  },
+  {
+   "text": "Solo dieciocho personas movieron la estatua de pie, como si caminara.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "walk": true,
+     "people": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "caminara"
+    }
+   ]
+  },
+  {
+   "text": "En menos de una hora, la estatua recorrió unos cien metros.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "walk": true,
+     "people": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Igual que contaba la leyenda. Los moáis caminaron.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "walk": true,
+     "ghost": true,
+     "sunset": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "caminaron",
+     "offset": -0.4
+    }
+   ]
+  },
+  {
+   "text": "Todavía hay expertos que lo discuten. Pero cada vez más creen que así fue.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "fallen": true,
+     "road": true
+    }
+   },
+   "move": "truck_left",
+   "caption_box": true
+  },
+  {
+   "text": "Es una historia real. Y los gigantes de piedra siguen allí, mirando la isla.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "sunset": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "isla",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "ISLA DE PASCUA",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

@@ -128,3 +128,4 @@ decide la Parte N+1" + hashtags (#historias #misterio #terror #historiasdemiedo 
 - Voynich (escenas vyvilla, vylibrary, vybook, vystudy, vytrain, vyvault; personajes dealer, analyst). Nuevo: "caption_box": true en una frase pone una banda oscura detrás del subtítulo (usar en fondos claros, p. ej. páginas de libro).
 - Piedras que caminan (escenas dvplaya, dvrock, dvoffice; personaje geologist).
 - Señal Wow! (escenas weear, wecomputer, weprintout, wesky, wedish, wenews; personaje analyst). Si el proceso se reinicia durante un render, comprobar cada mp4 con `ffmpeg -v error -i f.mp4 -f null -` y volver a renderizar los que fallen.
+- Moáis (escenas rnisland, rnmoai, rnquarry; personajes sailor1 y captain).

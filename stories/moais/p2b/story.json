@@ -1,0 +1,289 @@
+{
+ "story_id": "moais",
+ "title": "Los gigantes de piedra",
+ "subtitle": "ISLA DE PASCUA · 1722",
+ "ambience": [
+  "ocean"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: buscar de dónde salió la piedra.",
+   "vscene": {
+    "scene": "rnquarry",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "buscar"
+    }
+   ]
+  },
+  {
+   "text": "Subes por la ladera de un volcán. Y al llegar arriba, te quedas paralizado.",
+   "vscene": {
+    "scene": "rnquarry",
+    "actors": [
+     {
+      "name": "sailor1",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.45,
+      "view": "back"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "volcán"
+    }
+   ]
+  },
+  {
+   "text": "La montaña está llena de moáis. Cientos. Algunos terminados, otros a medio tallar en la roca.",
+   "vscene": {
+    "scene": "rnquarry",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "Cientos",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Ves herramientas de piedra tiradas en el suelo. Como si los escultores se hubieran ido de repente.",
+   "vscene": {
+    "scene": "rnquarry",
+    "actors": [],
+    "opts": {
+     "tools": true,
+     "zoom": 1.4,
+     "focus": [
+      0.4,
+      0.8
+     ]
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Hay uno tumbado, sin terminar, de más de veinte metros. El más grande de todos.",
+   "vscene": {
+    "scene": "rnquarry",
+    "actors": [],
+    "opts": {
+     "giant": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "veinte"
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.55,
+     "y": 0.62,
+     "r": 0.18,
+     "word": "tumbado"
+    }
+   ]
+  },
+  {
+   "text": "Si lo hubieran terminado, nadie habría podido moverlo.",
+   "vscene": {
+    "scene": "rnquarry",
+    "actors": [
+     {
+      "name": "sailor1",
+      "kind": "bust",
+      "expr": "scared",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "dolly_out",
+   "caption_y": 1720,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "moverlo"
+    }
+   ]
+  },
+  {
+   "text": "Pasan los siglos. Los científicos cuentan casi novecientas estatuas en la isla.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "novecientas",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Hoy se llaman moái. Y algunos pesan más de ochenta toneladas.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "close": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "seed": 909
+  },
+  {
+   "text": "A lo largo de los caminos antiguos, hay moáis caídos. Como si se hubieran quedado a medio viaje.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "fallen": true,
+     "road": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "caídos"
+    }
+   ]
+  },
+  {
+   "text": "Hay quien dice que los trajeron con trineos de madera. Otros, que fueron extraterrestres.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [
+     {
+      "name": "sailor1",
+      "kind": "bust",
+      "expr": "neutral",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "dolly_in",
+   "caption_y": 1720
+  },
+  {
+   "text": "Pero nadie lo ha demostrado.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "sunset": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "demostrado"
+    }
+   ]
+  },
+  {
+   "text": "Y la gente de la isla nunca ha cambiado su versión.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "people": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Así que decides comprobarlo tú mismo.",
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "close": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "¿Qué haces?",
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "rnmoai",
+    "actors": [],
+    "opts": {
+     "close": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: intentas moverlos tumbados, sobre troncos.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: intentas moverlos de pie, con cuerdas.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Tumbados, sobre troncos",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "De pie, con cuerdas",
+  "image": "cards/b.png"
+ }
+}

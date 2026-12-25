@@ -1,69 +1,36 @@
 {
  "current_story": {
-  "id": "wow",
-  "title": "La señal del espacio",
-  "subtitle": "OHIO · 1977",
+  "id": "moais",
+  "title": "Los gigantes de piedra",
+  "subtitle": "ISLA DE PASCUA · 1722",
   "parts_planned": 3,
-  "url_sha": "ebc8366ac23afe399dd609dffe6152069d97b9f1",
+  "url_sha": "d7f230cd209cfe8c23196074f192419cab1c4ccf",
   "part1": {
-   "folder": "stories/wow/p1",
-   "publish_at": "2026-12-24 14:00 Europe/Madrid",
+   "folder": "stories/moais/p1",
+   "publish_at": "2026-12-25 21:30 Europe/Madrid",
    "options": {
-    "A": "Apuntas el telescopio otra vez",
-    "B": "Se lo cuentas a todo el mundo"
-   },
-   "published": "2026-12-24 13:51",
-   "instagram": {
-    "media_id": "18119842670337248",
-    "comment_a": "18140944591672084",
-    "comment_b": "18112047404196475"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Preguntas a la gente de la isla",
+    "B": "Buscas de dónde salió la piedra"
    }
   },
   "part2": {
    "folders": {
-    "A": "stories/wow/p2a",
-    "B": "stories/wow/p2b"
+    "A": "stories/moais/p2a",
+    "B": "stories/moais/p2b"
    },
-   "publish_at": "2026-12-24 21:30 Europe/Madrid",
+   "publish_at": "2026-12-26 14:00 Europe/Madrid",
    "options": {
-    "A": "Envías una respuesta",
-    "B": "Buscas una explicación en la Tierra"
-   },
-   "branch": "A",
-   "published": "2026-12-24 21:21",
-   "instagram": {
-    "media_id": "18030446837930288",
-    "comment_a": "18132868897863313",
-    "comment_b": "18008381190001726"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Tumbados, sobre troncos",
+    "B": "De pie, con cuerdas"
    }
   },
   "final": {
    "folders": {
-    "A": "stories/wow/p3a",
-    "B": "stories/wow/p3b"
+    "A": "stories/moais/p3a",
+    "B": "stories/moais/p3b"
    },
-   "publish_at": "2026-12-25 14:00 Europe/Madrid",
-   "branch": "A",
-   "published": "2026-12-25 13:51",
-   "instagram": {
-    "media_id": "18110332577374368",
-    "comment_close": "18183556345451840"
-   }
-  },
-  "last_part_published": 3,
-  "finished": true
+   "publish_at": "2026-12-26 21:30 Europe/Madrid"
+  }
  },
  "finished_stories": [
   "mary-celeste",
@@ -233,23 +200,23 @@
   }
  ],
  "previous_story": {
-  "id": "piedras",
-  "title": "Las piedras que caminan",
-  "subtitle": "VALLE DE LA MUERTE · 1948",
+  "id": "wow",
+  "title": "La señal del espacio",
+  "subtitle": "OHIO · 1977",
   "parts_planned": 3,
-  "url_sha": "a994f5ee6e6acce4229b821e9900b3672f256260",
+  "url_sha": "ebc8366ac23afe399dd609dffe6152069d97b9f1",
   "part1": {
-   "folder": "stories/piedras/p1",
-   "publish_at": "2026-12-22 21:30 Europe/Madrid",
+   "folder": "stories/wow/p1",
+   "publish_at": "2026-12-24 14:00 Europe/Madrid",
    "options": {
-    "A": "Acampas para verlas moverse",
-    "B": "Las marcas y vuelves en un año"
+    "A": "Apuntas el telescopio otra vez",
+    "B": "Se lo cuentas a todo el mundo"
    },
-   "published": "2026-12-22 21:21",
+   "published": "2026-12-24 13:51",
    "instagram": {
-    "media_id": "17972293521226609",
-    "comment_a": "18113259914255481",
-    "comment_b": "18122412482000706"
+    "media_id": "18119842670337248",
+    "comment_a": "18140944591672084",
+    "comment_b": "18112047404196475"
    },
    "winner": "A",
    "votes": {
@@ -260,20 +227,20 @@
   },
   "part2": {
    "folders": {
-    "A": "stories/piedras/p2a",
-    "B": "stories/piedras/p2b"
+    "A": "stories/wow/p2a",
+    "B": "stories/wow/p2b"
    },
-   "publish_at": "2026-12-23 14:00 Europe/Madrid",
+   "publish_at": "2026-12-24 21:30 Europe/Madrid",
    "options": {
-    "A": "Cámaras y GPS",
-    "B": "Esperas al invierno"
+    "A": "Envías una respuesta",
+    "B": "Buscas una explicación en la Tierra"
    },
    "branch": "A",
-   "published": "2026-12-23 13:51",
+   "published": "2026-12-24 21:21",
    "instagram": {
-    "media_id": "18066331676803256",
-    "comment_a": "18124812680056465",
-    "comment_b": "18110317427568312"
+    "media_id": "18030446837930288",
+    "comment_a": "18132868897863313",
+    "comment_b": "18008381190001726"
    },
    "winner": "A",
    "votes": {
@@ -284,15 +251,15 @@
   },
   "final": {
    "folders": {
-    "A": "stories/piedras/p3a",
-    "B": "stories/piedras/p3b"
+    "A": "stories/wow/p3a",
+    "B": "stories/wow/p3b"
    },
-   "publish_at": "2026-12-23 21:30 Europe/Madrid",
+   "publish_at": "2026-12-25 14:00 Europe/Madrid",
    "branch": "A",
-   "published": "2026-12-23 21:21",
+   "published": "2026-12-25 13:51",
    "instagram": {
-    "media_id": "18149303773514327",
-    "comment_close": "18109850429201708"
+    "media_id": "18110332577374368",
+    "comment_close": "18183556345451840"
    }
   },
   "last_part_published": 3,

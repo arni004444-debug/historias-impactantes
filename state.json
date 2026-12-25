@@ -41,6 +41,12 @@
     "media_id": "18030446837930288",
     "comment_a": "18132868897863313",
     "comment_b": "18008381190001726"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "final": {
@@ -48,8 +54,16 @@
     "A": "stories/wow/p3a",
     "B": "stories/wow/p3b"
    },
-   "publish_at": "2026-12-25 14:00 Europe/Madrid"
-  }
+   "publish_at": "2026-12-25 14:00 Europe/Madrid",
+   "branch": "A",
+   "published": "2026-12-25 13:51",
+   "instagram": {
+    "media_id": "18110332577374368",
+    "comment_close": "18183556345451840"
+   }
+  },
+  "last_part_published": 3,
+  "finished": true
  },
  "finished_stories": [
   "mary-celeste",
@@ -59,7 +73,8 @@
   "anticitera",
   "tunguska",
   "voynich",
-  "piedras"
+  "piedras",
+  "wow"
  ],
  "schedule": [
   "14:00 Europe/Madrid",
@@ -209,6 +224,12 @@
    "url_sha": "ebc8366ac23afe399dd609dffe6152069d97b9f1",
    "path": "stories/wow/p2a/yt.mp4",
    "title": "La señal del espacio — Parte 2 | ¿Qué harías tú? 📡 #shorts"
+  },
+  {
+   "item": "wow p3a FINAL",
+   "url_sha": "ebc8366ac23afe399dd609dffe6152069d97b9f1",
+   "path": "stories/wow/p3a/yt.mp4",
+   "title": "La señal del espacio — FINAL | El misterio real de la señal Wow! 📡 #shorts"
   }
  ],
  "previous_story": {

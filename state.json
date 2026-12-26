@@ -17,6 +17,12 @@
     "media_id": "18612993856068180",
     "comment_a": "18138120001899552",
     "comment_b": "18162479776525491"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "part2": {
@@ -28,6 +34,13 @@
    "options": {
     "A": "Tumbados, sobre troncos",
     "B": "De pie, con cuerdas"
+   },
+   "branch": "A",
+   "published": "2026-12-26 13:51",
+   "instagram": {
+    "media_id": "18121951655590205",
+    "comment_a": "18144493957778999",
+    "comment_b": "18116691401622262"
    }
   },
   "final": {
@@ -203,6 +216,12 @@
    "url_sha": "d7f230cd209cfe8c23196074f192419cab1c4ccf",
    "path": "stories/moais/p1/yt.mp4",
    "title": "Los gigantes de piedra — Parte 1 | ¿Qué harías tú? 🗿 #shorts"
+  },
+  {
+   "item": "moais p2a",
+   "url_sha": "d7f230cd209cfe8c23196074f192419cab1c4ccf",
+   "path": "stories/moais/p2a/yt.mp4",
+   "title": "Los gigantes de piedra — Parte 2 | ¿Qué harías tú? 🗿 #shorts"
   }
  ],
  "previous_story": {

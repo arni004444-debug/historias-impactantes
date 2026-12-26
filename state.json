@@ -41,6 +41,12 @@
     "media_id": "18121951655590205",
     "comment_a": "18144493957778999",
     "comment_b": "18116691401622262"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "final": {
@@ -48,8 +54,16 @@
     "A": "stories/moais/p3a",
     "B": "stories/moais/p3b"
    },
-   "publish_at": "2026-12-26 21:30 Europe/Madrid"
-  }
+   "publish_at": "2026-12-26 21:30 Europe/Madrid",
+   "branch": "A",
+   "published": "2026-12-26 21:21",
+   "instagram": {
+    "media_id": "18146965279615166",
+    "comment_close": "18038730395857819"
+   }
+  },
+  "last_part_published": 3,
+  "finished": true
  },
  "finished_stories": [
   "mary-celeste",
@@ -60,7 +74,8 @@
   "tunguska",
   "voynich",
   "piedras",
-  "wow"
+  "wow",
+  "moais"
  ],
  "schedule": [
   "14:00 Europe/Madrid",
@@ -222,6 +237,12 @@
    "url_sha": "d7f230cd209cfe8c23196074f192419cab1c4ccf",
    "path": "stories/moais/p2a/yt.mp4",
    "title": "Los gigantes de piedra — Parte 2 | ¿Qué harías tú? 🗿 #shorts"
+  },
+  {
+   "item": "moais p3a FINAL",
+   "url_sha": "d7f230cd209cfe8c23196074f192419cab1c4ccf",
+   "path": "stories/moais/p3a/yt.mp4",
+   "title": "Los gigantes de piedra — FINAL | El misterio real de los moáis 🗿 #shorts"
   }
  ],
  "previous_story": {

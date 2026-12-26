@@ -121,12 +121,6 @@
  "story_finished": true,
  "youtube_queue": [
   {
-   "item": "anticitera p2a",
-   "url_sha": "3a586c37dc7f8c3c5f0aee1d03262874c7e48b5e",
-   "path": "stories/anticitera/p2a/yt.mp4",
-   "title": "La máquina del naufragio — Parte 2 | ¿Qué harías tú? ⚙️ #shorts"
-  },
-  {
    "item": "anticitera p3a FINAL",
    "url_sha": "3a586c37dc7f8c3c5f0aee1d03262874c7e48b5e",
    "path": "stories/anticitera/p3a/yt.mp4",
@@ -332,6 +326,11 @@
    "item": "anticitera p1",
    "video_id": "WH2utc6R92w",
    "date": "2026-12-25"
+  },
+  {
+   "item": "anticitera p2a",
+   "video_id": "ls6bEwndY3Q",
+   "date": "2026-12-26"
   }
  ]
 }

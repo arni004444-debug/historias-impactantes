@@ -1,0 +1,252 @@
+{
+ "story_id": "gobekli",
+ "title": "El templo más antiguo",
+ "subtitle": "TURQUÍA · 1994",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: investigar por qué lo enterraron.",
+   "vscene": {
+    "scene": "gtcircle",
+    "actors": [],
+    "opts": {
+     "buried": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "enterraron"
+    }
+   ]
+  },
+  {
+   "text": "Durante años se creyó que lo habían tapado a propósito, para esconderlo.",
+   "vscene": {
+    "scene": "gtcircle",
+    "actors": [],
+    "opts": {
+     "buried": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Como quien cierra una puerta y tira la llave.",
+   "vscene": {
+    "scene": "gtpillar",
+    "actors": [],
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "door",
+     "word": "puerta"
+    }
+   ]
+  },
+  {
+   "text": "Pero estudios recientes creen que parte de la tierra cayó sola, en deslizamientos desde la colina.",
+   "vscene": {
+    "scene": "gtfield",
+    "actors": [],
+    "opts": {
+     "landslide": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "deslizamientos"
+    }
+   ]
+  },
+  {
+   "text": "Hoy los expertos siguen discutiendo. Quizá fue un poco de las dos cosas.",
+   "vscene": {
+    "scene": "gtlab",
+    "actors": [
+     {
+      "name": "geologist",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "dolly_out",
+   "caption_y": 1720
+  },
+  {
+   "text": "Hoy, este lugar se llama Göbekli Tepe. La colina del ombligo.",
+   "vscene": {
+    "scene": "gtfield",
+    "actors": [],
+    "opts": {
+     "shelter": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "Tepe",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "GÖBEKLI TEPE",
+     "word": "Göbekli",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Es el templo más antiguo que se conoce en todo el planeta.",
+   "vscene": {
+    "scene": "gtcircle",
+    "actors": [],
+    "opts": {
+     "people": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true
+  },
+  {
+   "text": "Y ha cambiado lo que creíamos sobre nuestros antepasados.",
+   "vscene": {
+    "scene": "gttimeline",
+    "actors": [],
+    "opts": {
+     "mark": 3
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Antes se pensaba que primero llegó la agricultura, y luego los templos.",
+   "vscene": {
+    "scene": "gttimeline",
+    "actors": [],
+    "opts": {
+     "mark": 3
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Pero aquí pasó al revés. Y muy cerca de esta colina se cultivó uno de los primeros trigos del mundo.",
+   "vscene": {
+    "scene": "gtfield",
+    "actors": [],
+    "opts": {
+     "wheat": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "trigo"
+    }
+   ]
+  },
+  {
+   "text": "Todavía queda más del noventa por ciento por excavar.",
+   "vscene": {
+    "scene": "gtcircle",
+    "actors": [],
+    "opts": {
+     "buried": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Y nadie sabe qué secretos siguen bajo tierra.",
+   "vscene": {
+    "scene": "gtpillar",
+    "actors": [],
+    "opts": {
+     "arms": true,
+     "night": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "secretos"
+    }
+   ]
+  },
+  {
+   "text": "Es una historia real. Y empezó con un campesino, y una piedra en su campo.",
+   "vscene": {
+    "scene": "gtfield",
+    "actors": [],
+    "opts": {
+     "sunset": true,
+     "wheat": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "campo",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "GÖBEKLI TEPE · TURQUÍA",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "story_id": "gobekli",
+ "title": "El templo más antiguo",
+ "subtitle": "TURQUÍA · 1994",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A: investigar quién lo construyó.",
+   "vscene": {
+    "scene": "gtfire",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "crackle",
+     "word": "construyó"
+    }
+   ]
+  },
+  {
+   "text": "No eran reyes, ni sacerdotes de una gran ciudad. Eran cazadores y recolectores.",
+   "vscene": {
+    "scene": "gtfire",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Gente que vivía de lo que cazaba, sin campos, sin ganado y sin metales.",
+   "vscene": {
+    "scene": "gtfire",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "crackle",
+     "word": "cazaba"
+    }
+   ]
+  },
+  {
+   "text": "Y aun así, tallaron pilares de diez toneladas con herramientas de piedra.",
+   "vscene": {
+    "scene": "gtpillar",
+    "actors": [],
+    "opts": {
+     "brush": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "tallaron"
+    }
+   ]
+  },
+  {
+   "text": "Se reunían aquí cientos de personas, venidas de muy lejos, para trabajar y celebrar juntas.",
+   "vscene": {
+    "scene": "gtfire",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "juntas"
+    }
+   ]
+  },
+  {
+   "text": "Hoy, este lugar se llama Göbekli Tepe. La colina del ombligo.",
+   "vscene": {
+    "scene": "gtfield",
+    "actors": [],
+    "opts": {
+     "shelter": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "Tepe",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "GÖBEKLI TEPE",
+     "word": "Göbekli",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Es el templo más antiguo que se conoce en todo el planeta.",
+   "vscene": {
+    "scene": "gtcircle",
+    "actors": [],
+    "opts": {
+     "people": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true
+  },
+  {
+   "text": "Y ha cambiado lo que creíamos sobre nuestros antepasados.",
+   "vscene": {
+    "scene": "gttimeline",
+    "actors": [],
+    "opts": {
+     "mark": 3
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Antes se pensaba que primero llegó la agricultura, y luego los templos.",
+   "vscene": {
+    "scene": "gttimeline",
+    "actors": [],
+    "opts": {
+     "mark": 3
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Pero aquí pasó al revés. Y muy cerca de esta colina se cultivó uno de los primeros trigos del mundo.",
+   "vscene": {
+    "scene": "gtfield",
+    "actors": [],
+    "opts": {
+     "wheat": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "trigo"
+    }
+   ]
+  },
+  {
+   "text": "Todavía queda más del noventa por ciento por excavar.",
+   "vscene": {
+    "scene": "gtcircle",
+    "actors": [],
+    "opts": {
+     "buried": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Y nadie sabe qué secretos siguen bajo tierra.",
+   "vscene": {
+    "scene": "gtpillar",
+    "actors": [],
+    "opts": {
+     "arms": true,
+     "night": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "secretos"
+    }
+   ]
+  },
+  {
+   "text": "Es una historia real. Y empezó con un campesino, y una piedra en su campo.",
+   "vscene": {
+    "scene": "gtfield",
+    "actors": [],
+    "opts": {
+     "sunset": true,
+     "wheat": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "campo",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "GÖBEKLI TEPE · TURQUÍA",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

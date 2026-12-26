@@ -129,3 +129,8 @@ decide la Parte N+1" + hashtags (#historias #misterio #terror #historiasdemiedo 
 - Piedras que caminan (escenas dvplaya, dvrock, dvoffice; personaje geologist).
 - Señal Wow! (escenas weear, wecomputer, weprintout, wesky, wedish, wenews; personaje analyst). Si el proceso se reinicia durante un render, comprobar cada mp4 con `ffmpeg -v error -i f.mp4 -f null -` y volver a renderizar los que fallen.
 - Moáis (escenas rnisland, rnmoai, rnquarry; personajes sailor1 y captain).
+
+## Göbekli Tepe (gobekli) — dic 2026
+- Escenas GT en vec.py: gtfield (plough, stone, flints, dig/deep/bones, quarry, radar, wheat, shelter, landslide, sunset), gtpillar (brush, arms, night), gtcircle (people, buried, floor), gtlab (scan), gttimeline (mark 0/2/3), gtfire.
+- Helper `_tpillar()` pilar en T con relieves (zorro, jabalí, serpientes, escorpión) o brazos/manos (arms=True). Escalas de relieves relativas al ancho del pilar.
+- "¿Qué haces?" corto a veces alucina coletilla → usar "Y ahora, ¿qué haces?" con seed.

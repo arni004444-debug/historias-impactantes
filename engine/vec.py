@@ -5861,6 +5861,859 @@ def sc_rnquarry(ctx, t, o):
 SCENES_RN = {"rnisland": sc_rnisland, "rnmoai": sc_rnmoai, "rnquarry": sc_rnquarry}
 
 
+
+# ------------------------------------------------------------------ Göbekli Tepe (Turquía)
+GT_STONE = (hexc("d8c8a8"), hexc("a8957a"), hexc("6e5e4a"))
+
+
+def _gt_sky(ctx, t, o, hor):
+    if o.get("night"):
+        sky(ctx, hexc("0a1028"), hexc("2a2a4a"), H * hor)
+        _stars(ctx, t, n=140, ymax=hor * 0.9)
+    elif o.get("sunset"):
+        sky(ctx, hexc("3a2448"), hexc("f0905a"), H * hor)
+        glow(ctx, W * 0.75, H * hor - 40, 380, hexc("ffd08a"), 0.7)
+    else:
+        sky(ctx, hexc("2a5e96"), hexc("e8d8b8"), H * hor)
+        clouds(ctx, t, 260, 4, (1, 1, 1, 0.55), 8, 0.9, 141.0)
+
+
+def _gt_hills(ctx, t, hor, night=False):
+    c1, c2 = (hexc("8a7a62"), hexc("6e5e48")) if not night else (hexc("2a2836"), hexc("1e1c28"))
+    ctx.move_to(-40, H * hor)
+    for k in range(9):
+        x = -40 + k * (W + 80) / 8
+        ctx.line_to(x, H * hor - 40 - 50 * (0.5 + 0.5 * math.sin(k * 1.7)))
+    ctx.line_to(W + 40, H * hor + 10)
+    ctx.close_path()
+    fill(ctx, lin(0, H * hor - 100, 0, H * hor, [(0, c1), (1, c2)]))
+
+
+def _gt_ground(ctx, t, top, o):
+    night = o.get("night")
+    a, b = (hexc("c49a62"), hexc("7a5a36")) if not night else (hexc("3a3040"), hexc("1a1620"))
+    if o.get("sunset"):
+        a, b = hexc("b8824e"), hexc("5a3a22")
+    ctx.move_to(-40, top + 30)
+    ctx.curve_to(W * 0.3, top - 30, W * 0.7, top - 20, W + 40, top + 24)
+    ctx.line_to(W + 40, H + 20)
+    ctx.line_to(-40, H + 20)
+    ctx.close_path()
+    fill(ctx, lin(0, top, 0, H, [(0, a), (1, b)]))
+
+
+def _tpillar(ctx, x, base, h, t=0.0, carve=1.0, arms=False, light=1.0, animals=True):
+    """T-shaped limestone pillar standing on (x, base): narrow shaft + wide head block, with relief carvings."""
+    w = h * 0.22
+    hw, hh = h * 0.52, h * 0.2
+    c0, c1, c2 = GT_STONE
+    c0, c1, c2 = mix(c2, c0, light), mix(c2, c1, light), c2
+    # shaft (seen from its broad side)
+    poly(ctx, [(x - w / 2, base), (x - w / 2 * 0.94, base - h + hh), (x + w / 2 * 0.94, base - h + hh), (x + w / 2, base)])
+    fill(ctx, lin(x - w / 2, 0, x + w / 2, 0, [(0, c1), (0.35, c0), (1, c2)]))
+    # head block, sticking out to one side like a T seen from the front
+    ctx.move_to(x - hw * 0.42, base - h + hh)
+    ctx.line_to(x - hw * 0.45, base - h + hh * 0.15)
+    ctx.curve_to(x - hw * 0.44, base - h - hh * 0.02, x - hw * 0.4, base - h, x - hw * 0.3, base - h)
+    ctx.line_to(x + hw * 0.52, base - h + hh * 0.05)
+    ctx.curve_to(x + hw * 0.6, base - h + hh * 0.1, x + hw * 0.6, base - h + hh * 0.4, x + hw * 0.55, base - h + hh)
+    ctx.close_path()
+    fill(ctx, lin(x - hw / 2, 0, x + hw * 0.6, 0, [(0, c1), (0.4, c0), (1, c2)]))
+    # chips / texture
+    rnd = np.random.default_rng(int(x) % 97 + 3)
+    for k in range(14):
+        ellipse(ctx, x + rnd.normal(0, w * 0.25), base - rnd.random() * (h - hh), 3 + rnd.random() * 6, 2 + rnd.random() * 3)
+        fill(ctx, (*c2[:3], 0.25))
+    if carve <= 0:
+        return
+    rel = (*mix(c2, (0, 0, 0, 1), 0.35)[:3], 0.75 * carve)
+    hil = (1, 0.97, 0.88, 0.35 * carve * light)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    lw = max(2.0, h * 0.012)
+    if arms:
+        # carved arms running down the sides, hands meeting over the belly, belt and fox-skin loincloth
+        for s_ in (-1, 1):
+            ctx.move_to(x + s_ * w * 0.38, base - h + hh * 1.3)
+            ctx.curve_to(x + s_ * w * 0.4, base - h * 0.55, x + s_ * w * 0.36, base - h * 0.42, x + s_ * w * 0.12, base - h * 0.36)
+            ctx.set_line_width(lw * 2.2)
+            ctx.set_source_rgba(*rel)
+            ctx.stroke()
+            for f in range(5):
+                ctx.move_to(x + s_ * (w * 0.12 - f * 4), base - h * 0.37 + f * 3)
+                ctx.line_to(x + s_ * (w * 0.02 + f * 2), base - h * 0.37 + f * 4)
+            ctx.set_line_width(lw * 0.7)
+            ctx.stroke()
+        ctx.rectangle(x - w * 0.42, base - h * 0.31, w * 0.84, h * 0.03)
+        fill(ctx, rel)
+        poly(ctx, [(x - w * 0.1, base - h * 0.28), (x + w * 0.1, base - h * 0.28), (x + w * 0.05, base - h * 0.14), (x - w * 0.05, base - h * 0.14)])
+        fill(ctx, (*rel[:3], rel[3] * 0.8))
+        # V-shaped pendant / collar
+        ctx.move_to(x - w * 0.22, base - h + hh * 1.2)
+        ctx.line_to(x, base - h + hh * 1.9)
+        ctx.line_to(x + w * 0.22, base - h + hh * 1.2)
+        ctx.set_line_width(lw)
+        ctx.set_source_rgba(*rel)
+        ctx.stroke()
+    if animals and not arms:
+        # fox leaping down the shaft (head lower), boar on the head block, snakes, scorpion near the base
+        fx, fy = x, base - h * 0.62
+        s = w * 0.0062
+        ctx.save()
+        ctx.translate(fx, fy)
+        ctx.scale(s, s)
+        ctx.rotate(0.35 + 0.03 * math.sin(t * 2))
+        # fox body
+        ctx.move_to(-40, -8)
+        ctx.curve_to(-20, -22, 20, -22, 34, -10)
+        ctx.line_to(48, -18)
+        ctx.line_to(46, -4)
+        ctx.line_to(58, 2)
+        ctx.line_to(40, 6)
+        ctx.curve_to(20, 12, -20, 12, -40, 6)
+        ctx.close_path()
+        ctx.set_source_rgba(*rel)
+        ctx.fill_preserve()
+        ctx.set_source_rgba(*hil)
+        ctx.set_line_width(1.5)
+        ctx.stroke()
+        # bared teeth
+        for k in range(3):
+            poly(ctx, [(46 + k * 4, 3), (48 + k * 4, 9), (50 + k * 4, 3)])
+            fill(ctx, hil)
+        for lx in (-30, -14, 16, 28):
+            ctx.move_to(lx, 8)
+            ctx.line_to(lx + (6 if lx > 0 else -6), 30)
+        ctx.move_to(-40, -2)
+        ctx.curve_to(-60, -8, -66, -20, -62, -34)
+        ctx.set_line_width(5)
+        ctx.set_source_rgba(*rel)
+        ctx.stroke()
+        ctx.restore()
+        if True:
+            # snakes slithering down (wavy lines with a little wiggle)
+            for k in range(3):
+                sx = x - w * 0.28 + k * w * 0.1
+                ctx.move_to(sx, base - h * 0.42)
+                y = base - h * 0.42
+                while y < base - h * 0.15:
+                    y += 6
+                    ctx.line_to(sx + 7 * math.sin(y * 0.09 + t * 2.5 + k), y)
+                ctx.set_line_width(lw * 1.1)
+                ctx.set_source_rgba(*rel)
+                ctx.stroke()
+                ellipse(ctx, sx + 7 * math.sin(y * 0.09 + t * 2.5 + k), y + 4, lw * 1.6, lw * 2.2)
+                fill(ctx, rel)
+        # boar on the head block
+        bx, by = x + hw * 0.1, base - h + hh * 0.55
+        bs = hw * 0.55 / 70
+        ctx.save()
+        ctx.translate(bx, by)
+        ctx.scale(bs, bs)
+        ctx.move_to(-30, 0)
+        ctx.curve_to(-30, -18, 20, -20, 30, -6)
+        ctx.line_to(40, -2)
+        ctx.line_to(36, 6)
+        ctx.curve_to(10, 12, -20, 12, -30, 0)
+        ctx.close_path()
+        ctx.set_source_rgba(*rel)
+        ctx.fill()
+        for k in range(6):
+            ctx.move_to(-22 + k * 7, -14)
+            ctx.line_to(-24 + k * 7, -22)
+        ctx.set_line_width(2)
+        ctx.stroke()
+        poly(ctx, [(34, 2), (42, -6), (38, 4)])
+        fill(ctx, hil)
+        for lx in (-20, -8, 14, 24):
+            ctx.rectangle(lx, 8, 3, 12)
+            fill(ctx, rel)
+        ctx.restore()
+        # scorpion low on the shaft, tail curling
+        scx, scy = x + w * 0.18, base - h * 0.12
+        ss = w * 0.2 / 40
+        ctx.save()
+        ctx.translate(scx, scy)
+        ctx.scale(ss, ss)
+        ellipse(ctx, 0, 0, 10, 16)
+        fill(ctx, rel)
+        ctx.move_to(0, -14)
+        ctx.curve_to(-4, -30, 10 + 2 * math.sin(t * 3), -42, 14, -30)
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(*rel)
+        ctx.stroke()
+        for s_ in (-1, 1):
+            for k in range(3):
+                ctx.move_to(s_ * 8, -6 + k * 6)
+                ctx.line_to(s_ * 20, -10 + k * 8)
+            ctx.move_to(s_ * 6, 14)
+            ctx.line_to(s_ * 16, 26)
+            ctx.set_line_width(2.5)
+            ctx.stroke()
+            ellipse(ctx, s_ * 18, 30, 5, 4)
+            fill(ctx, rel)
+        ctx.restore()
+
+
+def _tractor(ctx, x, y, s, t):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    bob = 2 * math.sin(t * 9)
+    # plough behind (to the left), cutting the furrow
+    ctx.set_line_width(6)
+    ctx.set_source_rgba(0.25, 0.22, 0.2, 1)
+    ctx.move_to(-110, -30)
+    ctx.line_to(-200, -10)
+    ctx.stroke()
+    for k in range(3):
+        poly(ctx, [(-150 - k * 22, -14), (-140 - k * 22, -14), (-150 - k * 22, 6)])
+        fill(ctx, hexc("3a3634"))
+    # body
+    rrect(ctx, -110, -110 + bob, 170, 70, 10)
+    fill(ctx, hexc("c43a2a"))
+    rrect(ctx, 20, -80 + bob, 110, 44, 8)
+    fill(ctx, hexc("b0321f"))
+    # cabin
+    ctx.rectangle(-95, -200 + bob, 100, 92)
+    ctx.set_line_width(7)
+    ctx.set_source_rgba(0.2, 0.2, 0.22, 1)
+    ctx.stroke()
+    ctx.rectangle(-95, -200 + bob, 100, 92)
+    fill(ctx, (0.75, 0.88, 0.95, 0.35))
+    # farmer inside (adult with cap), arms on the wheel
+    ellipse(ctx, -45, -160 + bob, 16, 18)
+    fill(ctx, hexc("c8946a"))
+    ctx.rectangle(-62, -186 + bob, 34, 10)
+    fill(ctx, hexc("3a4a5a"))
+    rrect(ctx, -64, -142 + bob, 38, 34, 8)
+    fill(ctx, hexc("4a5a6a"))
+    # exhaust + smoke puffs
+    ctx.rectangle(90, -130 + bob, 8, 50)
+    fill(ctx, hexc("2a2a2a"))
+    for k in range(5):
+        ph = (t * 1.2 + k * 0.2) % 1.0
+        glow(ctx, 94 - ph * 60, -140 - ph * 140, 14 + ph * 30, (0.45, 0.42, 0.4), 0.45 * (1 - ph))
+    # wheels (spokes rotate)
+    for wx, r in ((-60, 58), (90, 34)):
+        ctx.arc(wx, -30, r, 0, TAU)
+        fill(ctx, hexc("1e1e20"))
+        ctx.arc(wx, -30, r * 0.5, 0, TAU)
+        fill(ctx, hexc("d8b040"))
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(0.1, 0.1, 0.1, 1)
+        for k in range(6):
+            a = t * 4 + k * TAU / 6
+            ctx.move_to(wx, -30)
+            ctx.line_to(wx + math.cos(a) * r * 0.5, -30 + math.sin(a) * r * 0.5)
+        ctx.stroke()
+        for k in range(10):
+            a = t * 4 + k * TAU / 10
+            ctx.arc(wx + math.cos(a) * r * 0.92, -30 + math.sin(a) * r * 0.92, r * 0.08, 0, TAU)
+            fill(ctx, hexc("2e2e30"))
+    # dust kicked up behind
+    for k in range(6):
+        ph = (t * 1.5 + k / 6) % 1.0
+        glow(ctx, -170 - ph * 120, -10 - ph * 50, 20 + ph * 40, (0.8, 0.66, 0.45), 0.4 * (1 - ph))
+    ctx.restore()
+
+
+def _digger(ctx, x, y, s, t, k=0, dig=True):
+    """Archaeologist seen from the side, kneeling or digging with a trowel/shovel. Adult, hat."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    sw = math.sin(t * 3.2 + k * 1.3)
+    ctx.rotate(0.25 + 0.08 * sw if dig else 0.03 * sw)
+    rrect(ctx, -24, -120, 48, 80, 16)
+    fill(ctx, hexc("b49a6a"))
+    ellipse(ctx, 0, -140, 20, 22)
+    fill(ctx, hexc("c8946a"))
+    ellipse(ctx, 0, -156, 34, 8)
+    fill(ctx, hexc("e8dcc0"))
+    ellipse(ctx, 0, -162, 18, 12)
+    fill(ctx, hexc("e8dcc0"))
+    for dx in (-16, 4):
+        ctx.rectangle(dx, -44, 14, 44)
+        fill(ctx, hexc("5a5040"))
+    ctx.set_line_width(9)
+    ctx.set_source_rgba(0.72, 0.6, 0.42, 1)
+    ctx.move_to(14, -100)
+    ctx.line_to(46 + 10 * sw, -50 + 8 * sw)
+    ctx.stroke()
+    ctx.set_line_width(5)
+    ctx.set_source_rgba(0.35, 0.25, 0.15, 1)
+    ctx.move_to(46 + 10 * sw, -50 + 8 * sw)
+    ctx.line_to(66 + 14 * sw, -8 + 8 * sw)
+    ctx.stroke()
+    ctx.restore()
+    if dig:
+        for j in range(4):
+            ph = (t * 1.6 + j / 4 + k * 0.3) % 1.0
+            px = x + s * (70 + ph * 120)
+            py = y - s * (20 + 140 * ph * (1 - ph) * 2)
+            ctx.arc(px, py, s * (5 + j), 0, TAU)
+            fill(ctx, (0.55, 0.4, 0.25, 0.9 * (1 - ph)))
+
+
+def _gt_trench(ctx, t, x0, y0, w, h, o):
+    """Excavation trench cut into the ground with stratified walls and a string grid."""
+    poly(ctx, [(x0, y0), (x0 + w, y0), (x0 + w - 40, y0 + h), (x0 + 40, y0 + h)])
+    fill(ctx, lin(0, y0, 0, y0 + h, [(0, hexc("8a6a42")), (0.5, hexc("6a4e30")), (1, hexc("4a3622"))]))
+    for k in range(5):
+        yy = y0 + h * (k + 1) / 6
+        ctx.move_to(x0 + 10, yy)
+        for j in range(12):
+            ctx.line_to(x0 + 10 + j * (w - 20) / 11, yy + 6 * math.sin(j * 1.3 + k))
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(0.95, 0.85, 0.65, 0.18)
+        ctx.stroke()
+    ctx.set_line_width(2)
+    ctx.set_source_rgba(1, 1, 1, 0.5)
+    for k in range(5):
+        ctx.move_to(x0 + k * w / 4, y0 - 4)
+        ctx.line_to(x0 + k * w / 4 + 4 * math.sin(t + k), y0 - 30)
+    ctx.move_to(x0, y0 - 24)
+    ctx.line_to(x0 + w, y0 - 24 + 3 * math.sin(t * 1.3))
+    ctx.stroke()
+    for k in range(5):
+        ctx.move_to(x0 + k * w / 4, y0 - 30)
+        ctx.line_to(x0 + k * w / 4 + 2, y0 - 10)
+        ctx.set_line_width(6)
+        ctx.set_source_rgba(0.45, 0.32, 0.2, 1)
+        ctx.stroke()
+
+
+def sc_gtfield(ctx, t, o):
+    hor = 0.44
+    _gt_sky(ctx, t, o, hor)
+    _gt_hills(ctx, t, hor, o.get("night"))
+    top = H * (hor + 0.03)
+    _gt_ground(ctx, t, top, o)
+    # the hill itself: a low rounded mound in the middle distance
+    ctx.move_to(W * 0.05, top + 40)
+    ctx.curve_to(W * 0.25, top - 120, W * 0.75, top - 130, W * 0.98, top + 40)
+    ctx.close_path()
+    fill(ctx, lin(0, top - 130, 0, top + 40, [(0, hexc("d4aa70")), (1, hexc("a07a4a"))]))
+    # a lone mulberry tree on the summit (the famous wishing tree)
+    tx, ty = W * 0.62, top - 95
+    ctx.set_line_width(10)
+    ctx.set_source_rgba(0.3, 0.22, 0.15, 1)
+    ctx.move_to(tx, ty + 6)
+    ctx.line_to(tx + 3, ty - 50)
+    ctx.stroke()
+    for k in range(6):
+        ellipse(ctx, tx + 34 * math.cos(k) + 3 * math.sin(t + k), ty - 70 + 18 * math.sin(k * 2), 34, 24)
+        fill(ctx, hexc("4a6a32") if not o.get("night") else hexc("1a2a1c"))
+    # furrows of the ploughed field
+    rnd = np.random.default_rng(5)
+    for k in range(16):
+        y = top + 70 + (k ** 1.35) * 22
+        ctx.move_to(-20, y)
+        ctx.curve_to(W * 0.3, y - 14, W * 0.7, y + 10, W + 20, y - 4)
+        ctx.set_line_width(2 + k * 0.5)
+        ctx.set_source_rgba(0.35, 0.22, 0.12, 0.35)
+        ctx.stroke()
+    if o.get("wheat"):
+        for k in range(220):
+            x = rnd.random() * W
+            y = top + 60 + rnd.random() ** 0.8 * (H - top - 60)
+            sc = 0.5 + (y - top) / H
+            sway = math.sin(t * 1.8 + x * 0.01) * 10 * sc
+            ctx.move_to(x, y)
+            ctx.line_to(x + sway, y - 70 * sc)
+            ctx.set_line_width(2 * sc)
+            ctx.set_source_rgba(0.85, 0.7, 0.35, 0.9)
+            ctx.stroke()
+            ellipse(ctx, x + sway, y - 76 * sc, 5 * sc, 13 * sc)
+            fill(ctx, hexc("e8c060"))
+    if o.get("flints") or o.get("plough"):
+        for k in range(90 if o.get("flints") else 30):
+            x = rnd.random() * W
+            y = top + 80 + rnd.random() ** 0.9 * (H - top - 80)
+            sz = 4 + (y - top) / H * 18
+            ctx.save()
+            ctx.translate(x, y)
+            ctx.rotate(rnd.random() * 3)
+            poly(ctx, [(-sz, 0), (0, -sz * 0.6), (sz * 1.2, -sz * 0.1), (sz * 0.2, sz * 0.5)])
+            fill(ctx, hexc("5a5a66"))
+            ctx.restore()
+            if o.get("flints") and (math.sin(t * 2.5 + k * 2.3) > 0.93):
+                glow(ctx, x, y - 4, sz * 2.5, (1, 1, 0.9), 0.8)
+    if o.get("shelter"):
+        # modern membrane roof over the excavation
+        for px in (0.18, 0.42, 0.62, 0.86):
+            ctx.set_line_width(8)
+            ctx.set_source_rgba(0.3, 0.3, 0.32, 1)
+            ctx.move_to(W * px, top - 30)
+            ctx.line_to(W * px, top - 200)
+            ctx.stroke()
+        ctx.move_to(W * 0.12, top - 190)
+        ctx.curve_to(W * 0.3, top - 260, W * 0.5, top - 170, W * 0.7, top - 250)
+        ctx.curve_to(W * 0.8, top - 280, W * 0.9, top - 210, W * 0.92, top - 200)
+        ctx.line_to(W * 0.92, top - 180)
+        ctx.curve_to(W * 0.7, top - 220, W * 0.4, top - 150, W * 0.12, top - 170)
+        ctx.close_path()
+        fill(ctx, (0.96, 0.95, 0.92, 0.92))
+        for k in range(5):
+            _tpillar(ctx, W * (0.24 + k * 0.12), top - 40, 70 + 10 * (k % 2), t, carve=0)
+    if o.get("dig") or o.get("bones"):
+        deep = o.get("deep")
+        x0, y0, tw, th = W * 0.12, H * 0.62, W * 0.76, H * (0.3 if deep else 0.2)
+        _gt_trench(ctx, t, x0, y0, tw, th, o)
+        ph = h_ = th * (1.4 if deep else 0.9)
+        _tpillar(ctx, W * 0.5, y0 + th, h_, t, carve=0.8 if deep else 0.4)
+        if o.get("bones"):
+            rb = np.random.default_rng(12)
+            for k in range(16):
+                bx, by = x0 + 60 + rb.random() * (tw - 120), y0 + th * (0.5 + rb.random() * 0.45)
+                ctx.save()
+                ctx.translate(bx, by)
+                ctx.rotate(rb.random() * 3)
+                rrect(ctx, -26, -4, 52, 8, 4)
+                fill(ctx, hexc("efe4cc"))
+                for s_ in (-1, 1):
+                    ctx.arc(s_ * 26, -4, 6, 0, TAU)
+                    ctx.arc(s_ * 26, 4, 6, 0, TAU)
+                    fill(ctx, hexc("efe4cc"))
+                ctx.restore()
+        _digger(ctx, x0 + 90, y0 + th * 0.9, 1.0, t, 0)
+        _digger(ctx, x0 + tw - 210, y0 + th * 0.92, 0.95, t, 2)
+        # sieve worker at the edge, shaking
+        sx = W * 0.86 + 6 * math.sin(t * 14)
+        ellipse(ctx, sx, y0 - 50, 70, 16)
+        fill(ctx, hexc("6a5a3a"))
+        for k in range(6):
+            ph2 = (t * 2 + k / 6) % 1.0
+            ctx.arc(sx - 40 + k * 16, y0 - 40 + ph2 * 60, 3, 0, TAU)
+            fill(ctx, (0.6, 0.45, 0.28, 1 - ph2))
+    if o.get("quarry"):
+        # limestone bedrock with an unfinished pillar lying in it, still attached to the rock
+        poly(ctx, [(-20, H * 0.58), (W * 0.4, H * 0.55), (W + 20, H * 0.6), (W + 20, H + 20), (-20, H + 20)])
+        fill(ctx, lin(0, H * 0.55, 0, H, [(0, hexc("e4d8bc")), (1, hexc("a8987a"))]))
+        rq = np.random.default_rng(21)
+        for k in range(30):
+            x, y = rq.random() * W, H * (0.6 + rq.random() * 0.38)
+            ctx.move_to(x, y)
+            ctx.line_to(x + 40 + rq.random() * 80, y + rq.normal(0, 10))
+            ctx.set_line_width(3)
+            ctx.set_source_rgba(0.45, 0.38, 0.3, 0.35)
+            ctx.stroke()
+        ctx.save()
+        ctx.translate(W * 0.5, H * 0.78)
+        ctx.rotate(-0.08)
+        L, wd = W * 0.82, 110
+        poly(ctx, [(-L / 2, -wd / 2), (L / 2 - 160, -wd / 2), (L / 2 - 160, -wd), (L / 2, -wd), (L / 2, wd * 0.55), (-L / 2, wd / 2)])
+        fill(ctx, lin(0, -wd, 0, wd, [(0, hexc("f0e6cc")), (1, hexc("c8b896"))]))
+        poly(ctx, [(-L / 2, -wd / 2), (L / 2 - 160, -wd / 2), (L / 2 - 160, -wd), (L / 2, -wd), (L / 2, wd * 0.55), (-L / 2, wd / 2)])
+        ctx.set_line_width(16)
+        ctx.set_source_rgba(0.35, 0.28, 0.2, 0.75)
+        ctx.stroke()
+        # measuring tape pulled along it
+        ctx.set_line_width(6)
+        ctx.set_source_rgba(1, 0.85, 0.2, 1)
+        e = (-L / 2) + (L * (0.5 + 0.5 * math.sin(t * 0.8)))
+        ctx.move_to(-L / 2, -wd / 2 - 40)
+        ctx.line_to(e, -wd / 2 - 40)
+        ctx.stroke()
+        _text(ctx, "7 m", -40, -wd - 70, 60, (1, 1, 1, 0.95), font="DejaVu Sans", bold=True)
+        ctx.restore()
+        _digger(ctx, W * 0.15, H * 0.9, 1.0, t, 1)
+    if o.get("stone"):
+        sx, sy = W * 0.5, H * 0.8
+        poly(ctx, [(sx - 170, sy + 20), (sx - 150, sy - 70), (sx + 190, sy - 80), (sx + 200, sy + 20)])
+        fill(ctx, lin(sx - 170, 0, sx + 200, 0, [(0, GT_STONE[1]), (0.5, GT_STONE[0]), (1, GT_STONE[2])]))
+        ctx.set_line_width(5)
+        ctx.set_source_rgba(0.35, 0.28, 0.2, 0.6)
+        ctx.move_to(sx - 100, sy - 40)
+        ctx.curve_to(sx - 40, sy - 70, sx + 40, sy - 20, sx + 120, sy - 50)
+        ctx.stroke()
+        ellipse(ctx, sx, sy + 24, 230, 22)
+        fill(ctx, hexc("6a4a2a"))
+        # fresh scrape mark of the plough blade
+        sc = 0.5 + 0.5 * math.sin(t * 6)
+        glow(ctx, sx + 120, sy - 70, 60, (1, 0.95, 0.8), 0.35 * sc)
+    if o.get("plough"):
+        px = W * (1.1 - ((t * 0.09) % 1.4)) if not o.get("stone") else W * 0.86
+        _tractor(ctx, px, H * 0.74, 1.15, t if not o.get("stone") else 0.0)
+    if o.get("radar"):
+        rx = W * (0.3 + 0.04 * math.sin(t * 0.6))
+        ry = H * 0.86
+        rrect(ctx, rx - 70, ry - 40, 140, 40, 8)
+        fill(ctx, hexc("e0a020"))
+        for wx in (rx - 50, rx + 50):
+            ctx.arc(wx, ry, 18, 0, TAU)
+            fill(ctx, hexc("222222"))
+        ctx.set_line_width(6)
+        ctx.set_source_rgba(0.2, 0.2, 0.2, 1)
+        ctx.move_to(rx + 60, ry - 30)
+        ctx.line_to(rx + 170, ry - 180)
+        ctx.stroke()
+        _digger(ctx, rx + 210, ry + 20, 1.0, t, 0, dig=False)
+        for k in range(4):
+            ph = (t * 0.8 + k / 4) % 1.0
+            ellipse(ctx, rx, ry + 60 + ph * 60, 60 + ph * 260, 14 + ph * 50)
+            ctx.set_line_width(3)
+            ctx.set_source_rgba(0.4, 0.9, 1.0, 0.6 * (1 - ph))
+            ctx.stroke()
+    if o.get("landslide"):
+        for k in range(60):
+            ph = (t * 0.35 + k / 60) % 1.0
+            x = W * (0.2 + (k * 37 % 60) / 100) + ph * W * 0.1
+            y = top - 100 + ph * (H * 0.45)
+            ctx.arc(x, y, 6 + (k % 5) * 3, 0, TAU)
+            fill(ctx, (0.6, 0.45, 0.28, 0.9))
+        poly(ctx, [(W * 0.25, top - 80), (W * 0.75, top - 90), (W * 0.9, H * 0.72), (W * 0.1, H * 0.72)])
+        fill(ctx, (0.55, 0.4, 0.25, 0.35 + 0.1 * math.sin(t)))
+        for k in range(4):
+            _tpillar(ctx, W * (0.2 + k * 0.2), H * 0.82, 170, t, carve=0.3)
+        ctx.rectangle(0, H * 0.74, W, H * 0.3)
+        fill(ctx, lin(0, H * 0.72, 0, H, [(0, (0.6, 0.44, 0.27, 0.0)), (0.2, hexc("8a6a42")), (1, hexc("5a4028"))]))
+
+
+def sc_gtpillar(ctx, t, o):
+    night = o.get("night")
+    # excavation pit walls behind, darker earth so subtitles read
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("2a1e16") if not night else hexc("0a0a14")), (1, hexc("5a4028") if not night else hexc("1a1420"))]))
+    for k in range(7):
+        y = H * (0.08 + k * 0.12)
+        ctx.move_to(-20, y)
+        for j in range(14):
+            ctx.line_to(-20 + j * (W + 40) / 13, y + 10 * math.sin(j * 1.1 + k * 2))
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(0.9, 0.75, 0.5, 0.08)
+        ctx.stroke()
+    # wall of stacked stones behind the pillar
+    rnd = np.random.default_rng(9)
+    for r in range(9):
+        for c in range(9):
+            x = c * 130 - (r % 2) * 60 + rnd.normal(0, 6)
+            y = H * 0.4 + r * 58
+            rrect(ctx, x, y, 120, 50, 14)
+            fill(ctx, (*mix(hexc("6a5440"), hexc("4a3a2c"), rnd.random())[:3], 1))
+    light = 1.0
+    if night:
+        light = 0.75 + 0.1 * math.sin(t * 9) + 0.05 * math.sin(t * 23)
+        glow(ctx, W * 0.15, H * 0.75, 700, hexc("ff9a3a"), 0.45 * light)
+    _tpillar(ctx, W * 0.46, H * 1.02, H * 0.86, t, carve=1.0, arms=o.get("arms", False), light=light)
+    # earth heaped at the foot
+    ctx.move_to(-20, H * 0.95)
+    ctx.curve_to(W * 0.3, H * 0.9, W * 0.7, H * 0.93, W + 20, H * 0.9)
+    ctx.line_to(W + 20, H + 20)
+    ctx.line_to(-20, H + 20)
+    ctx.close_path()
+    fill(ctx, hexc("4a3420"))
+    if o.get("brush"):
+        bx = W * 0.46 + 90 * math.sin(t * 3.2)
+        by = H * 0.5 + 40 * math.cos(t * 1.6)
+        ctx.save()
+        ctx.translate(bx, by)
+        ctx.rotate(-0.6 + 0.25 * math.sin(t * 3.2))
+        rrect(ctx, -10, -150, 20, 120, 6)
+        fill(ctx, hexc("8a5a2a"))
+        poly(ctx, [(-18, -30), (18, -30), (24, 30), (-24, 30)])
+        fill(ctx, hexc("2a2420"))
+        ctx.restore()
+        # forearm in a sleeve reaching in from the lower right, hand holding the brush
+        hx, hy = bx + 50, by - 100
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_line_width(120)
+        ctx.set_source_rgba(*hexc("b49a6a"))
+        ctx.move_to(hx + 40, hy + 30)
+        ctx.line_to(W + 120, H * 0.85)
+        ctx.stroke()
+        ellipse(ctx, hx, hy, 44, 34)
+        fill(ctx, hexc("c8946a"))
+        for k in range(14):
+            ph = (t * 1.4 + k / 14) % 1.0
+            glow(ctx, bx - 30 + (k % 5) * 18 - ph * 120, by + 30 + ph * 140, 12 + ph * 30, (0.85, 0.75, 0.6), 0.45 * (1 - ph))
+    # floating dust motes in the light
+    for k in range(30):
+        x = (k * 131 + t * 14 * (1 + k % 3)) % W
+        y = (k * 211 + math.sin(t * 0.7 + k) * 40) % (H * 0.9)
+        ctx.arc(x, y, 2 + k % 3, 0, TAU)
+        fill(ctx, (1, 0.9, 0.7, 0.25))
+
+
+def _gt_ring(ctx, t, cx, cy, rx, ry, n, ph, buried=0.0, centre=True, light=1.0):
+    """An oval enclosure of T-pillars joined by a stone wall, with two big pillars in the middle (drawn back to front)."""
+    items = []
+    for k in range(n):
+        a = k / n * TAU + 0.3
+        x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
+        items.append((y, x, ph * (0.85 + 0.2 * ((k * 7) % 3) / 3)))
+    if centre:
+        items.append((cy - 6, cx - rx * 0.16, ph * 1.7))
+        items.append((cy + 6, cx + rx * 0.16, ph * 1.75))
+    # wall ring behind
+    ellipse(ctx, cx, cy, rx * 1.08, ry * 1.12)
+    ctx.set_line_width(ry * 0.22)
+    ctx.set_source_rgba(0.42, 0.34, 0.26, 1)
+    ctx.stroke()
+    ellipse(ctx, cx, cy, rx * 1.0, ry * 1.0)
+    fill(ctx, (0.62, 0.52, 0.4, 1))
+    for y, x, h in sorted(items):
+        hh = h * (1 - buried)
+        if hh > 4:
+            _tpillar(ctx, x, y, h, t, carve=0.4 * (1 - buried), animals=False, light=light)
+    if buried > 0:
+        ellipse(ctx, cx, cy + ry * 0.1, rx * 1.15, ry * 1.25)
+        fill(ctx, (0.66, 0.5, 0.32, buried * 0.9))
+
+
+def sc_gtcircle(ctx, t, o):
+    hor = 0.22
+    _gt_sky(ctx, t, o, hor)
+    _gt_hills(ctx, t, hor)
+    ctx.rectangle(0, H * hor, W, H)
+    fill(ctx, lin(0, H * hor, 0, H, [(0, hexc("c09a66")), (1, hexc("7a5a36"))]))
+    buried = 0.55 if o.get("buried") else 0.0
+    if o.get("buried"):
+        # faint outlines of many more buried rings across the hill (as seen in a survey)
+        for k in range(9):
+            cx = W * (0.15 + (k % 3) * 0.35)
+            cy = H * (0.3 + (k // 3) * 0.08)
+            ellipse(ctx, cx, cy, 120, 28)
+            ctx.set_line_width(4)
+            ctx.set_source_rgba(0.35, 0.25, 0.15, 0.35 + 0.25 * math.sin(t * 1.5 + k))
+            ctx.stroke()
+    _gt_ring(ctx, t, W * 0.5, H * 0.6, W * 0.42, H * 0.14, 12, H * 0.2, buried)
+    if o.get("floor"):
+        ellipse(ctx, W * 0.5, H * 0.6, W * 0.3, H * 0.08)
+        fill(ctx, (1, 0.95, 0.85, 0.25 + 0.1 * math.sin(t * 2)))
+    if o.get("people"):
+        for k in range(4):
+            x = W * (0.25 + k * 0.17) + 40 * math.sin(t * 0.4 + k)
+            _digger(ctx, x, H * (0.78 + 0.03 * (k % 2)), 0.9, t, k, dig=(k % 2 == 0))
+    # foreground lip of the excavation
+    ctx.move_to(-20, H * 0.86)
+    ctx.curve_to(W * 0.3, H * 0.82, W * 0.7, H * 0.84, W + 20, H * 0.82)
+    ctx.line_to(W + 20, H + 20)
+    ctx.line_to(-20, H + 20)
+    ctx.close_path()
+    fill(ctx, lin(0, H * 0.82, 0, H, [(0, hexc("7a5a36")), (1, hexc("3a2a18"))]))
+    for k in range(40):
+        x = (k * 97) % W
+        ctx.move_to(x, H * 0.9 + (k % 5) * 20)
+        ctx.line_to(x + 4 + math.sin(t * 1.5 + k) * 4, H * 0.88 + (k % 5) * 20 - 18)
+        ctx.set_line_width(2)
+        ctx.set_source_rgba(0.85, 0.8, 0.5, 0.35)
+        ctx.stroke()
+
+
+def sc_gtlab(ctx, t, o):
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("22303a")), (1, hexc("10181e"))]))
+    # shelves with sample bags and jars
+    for r in range(3):
+        y = H * (0.1 + r * 0.1)
+        ctx.rectangle(W * 0.05, y + 70, W * 0.9, 12)
+        fill(ctx, hexc("5a4a3a"))
+        for k in range(8):
+            x = W * 0.08 + k * 120
+            rrect(ctx, x, y, 80, 70, 10)
+            fill(ctx, (0.9, 0.88, 0.8, 0.85) if (k + r) % 2 else (0.6, 0.75, 0.8, 0.6))
+    ty = H * 0.66
+    ctx.rectangle(-20, ty, W + 40, 40)
+    fill(ctx, hexc("d8d8d8"))
+    ctx.rectangle(-20, ty + 40, W + 40, H)
+    fill(ctx, hexc("2a3036"))
+    # computer screen
+    lx = W * 0.55
+    rrect(ctx, lx - 260, ty - 420, 520, 360, 14)
+    fill(ctx, hexc("2a2e34"))
+    rrect(ctx, lx - 240, ty - 400, 480, 320, 6)
+    fill(ctx, hexc("08141c"))
+    if o.get("scan"):
+        # geophysics map: noisy texture with rings appearing one after another
+        rnd = np.random.default_rng(2)
+        for k in range(160):
+            ctx.rectangle(lx - 240 + rnd.random() * 470, ty - 400 + rnd.random() * 310, 10, 10)
+            fill(ctx, (0.2, 0.5, 0.6, 0.3 * rnd.random()))
+        nshow = int(t * 1.6) % 9 + 1
+        for k in range(nshow):
+            cx, cy = lx - 170 + (k % 3) * 160, ty - 340 + (k // 3) * 95
+            ellipse(ctx, cx, cy, 60, 34)
+            ctx.set_line_width(5)
+            ctx.set_source_rgba(1, 0.85, 0.3, 0.9)
+            ctx.stroke()
+    else:
+        # carbon-dating result counting up
+        val = min(11600, int(t * 2600))
+        _text(ctx, "DATACIÓN C-14", lx - 210, ty - 340, 44, (0.4, 1, 0.6, 1), font="DejaVu Sans", bold=True)
+        _text(ctx, f"{val:,}".replace(",", ".") + " años", lx - 210, ty - 220, 74, (1, 1, 1, 1), font="DejaVu Sans", bold=True)
+        n = int((t * 12) % 30) + 5
+        ctx.move_to(lx - 220, ty - 120)
+        for j in range(n):
+            ctx.line_to(lx - 220 + j * 15, ty - 120 - 40 * math.exp(-((j - 18) / 5) ** 2) - 3 * math.sin(j * 1.7))
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(0.4, 1, 0.6, 0.9)
+        ctx.stroke()
+    # microscope
+    mx = W * 0.15
+    ctx.rectangle(mx - 60, ty - 20, 120, 20)
+    fill(ctx, hexc("3a3a3e"))
+    ctx.set_line_width(22)
+    ctx.set_source_rgba(0.25, 0.25, 0.28, 1)
+    ctx.move_to(mx + 30, ty - 20)
+    ctx.curve_to(mx + 60, ty - 120, mx + 30, ty - 200, mx - 10, ty - 230)
+    ctx.stroke()
+    rrect(ctx, mx - 40, ty - 300, 36, 120, 10)
+    fill(ctx, hexc("e8e8ea"))
+    # bone fragment in a tray, rotating slightly under a lamp
+    glow(ctx, W * 0.15, ty - 60, 220, hexc("fff0c8"), 0.25)
+    ctx.save()
+    ctx.translate(W * 0.88, ty - 30)
+    ctx.rotate(0.1 * math.sin(t))
+    rrect(ctx, -80, -16, 160, 32, 10)
+    fill(ctx, hexc("9aa0a8"))
+    rrect(ctx, -50, -10, 100, 14, 6)
+    fill(ctx, hexc("efe4cc"))
+    ctx.restore()
+
+
+def sc_gttimeline(ctx, t, o):
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("1a1420")), (1, hexc("0a0a10"))]))
+    _stars(ctx, t, n=60, ymax=0.4)
+    mark = o.get("mark", 0)
+    y = H * 0.5
+    x0, x1 = W * 0.08, W * 0.92
+    ctx.set_line_width(8)
+    ctx.set_source_rgba(0.9, 0.8, 0.6, 0.9)
+    ctx.move_to(x0, y)
+    ctx.line_to(x1, y)
+    ctx.stroke()
+    poly(ctx, [(x1, y - 18), (x1 + 34, y), (x1, y + 18)])
+    fill(ctx, (0.9, 0.8, 0.6, 0.9))
+    yr = lambda bc: x0 + (9600 - bc) / (9600 + 2026) * (x1 - x0)  # noqa: E731
+    pul = 0.5 + 0.5 * math.sin(t * 4)
+    gx = yr(9600)
+    glow(ctx, gx, y, 90 + 20 * pul, hexc("ffb040"), 0.6)
+    ctx.arc(gx, y, 22, 0, TAU)
+    fill(ctx, hexc("ffd070"))
+    _tpillar(ctx, gx + 10, y - 50, 150, t, carve=0, animals=False)
+    _text(ctx, "GÖBEKLI TEPE", gx - 30, y + 90, 44, (1, 0.85, 0.5, 1), font="DejaVu Sans", bold=True)
+    _text(ctx, "9600 a.C.", gx - 30, y + 140, 40, (1, 1, 1, 0.9), font="DejaVu Sans")
+    if mark >= 2:
+        for bc, name, kind in ((3000, "STONEHENGE", "sh"), (2600, "PIRÁMIDES", "py")):
+            x = yr(bc)
+            ctx.arc(x, y, 16, 0, TAU)
+            fill(ctx, hexc("c8d8ff"))
+            up = name == "PIRÁMIDES"
+            ly = y - 220 if up else y + 90
+            if kind == "py":
+                poly(ctx, [(x - 70, y - 40), (x, y - 140), (x + 70, y - 40)])
+                fill(ctx, hexc("d8b878"))
+                poly(ctx, [(x, y - 140), (x + 70, y - 40), (x + 20, y - 40)])
+                fill(ctx, hexc("a88a58"))
+            else:
+                for dx in (-50, -20, 10, 40):
+                    ctx.rectangle(x + dx - 10, y + 170 + 90, 20, 70)
+                    fill(ctx, hexc("9a9aa2"))
+                ctx.rectangle(x - 62, y + 250, 124, 16)
+                fill(ctx, hexc("8a8a92"))
+            _text(ctx, name, x - 120, ly if up else y + 220, 38, (0.8, 0.88, 1, 1), font="DejaVu Sans", bold=True)
+            _text(ctx, f"{bc} a.C.", x - 90, (ly + 44) if up else y + 360, 34, (1, 1, 1, 0.85), font="DejaVu Sans")
+        # gap bracket
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(1, 0.7, 0.3, 0.8)
+        ctx.move_to(gx, y - 300)
+        ctx.line_to(yr(2600), y - 300)
+        ctx.stroke()
+        _text(ctx, "+7.000 años", gx + 120, y - 320, 52, (1, 0.75, 0.35, 1), font="DejaVu Sans", bold=True)
+    if mark >= 3:
+        for k, name in enumerate(("SIN ESCRITURA", "SIN RUEDA", "SIN AGRICULTURA")):
+            a = min(1.0, max(0.0, t * 1.5 - k * 0.6))
+            yy = y + 520 + k * 80
+            _text(ctx, name, gx - 30, yy, 54, (1, 0.62, 0.5, a), font="DejaVu Sans", bold=True)
+    x = yr(2026)
+    ctx.arc(x, y, 14, 0, TAU)
+    fill(ctx, (1, 1, 1, 1))
+    _text(ctx, "HOY", x - 60, y + 70, 40, (1, 1, 1, 0.9), font="DejaVu Sans", bold=True)
+    # a moving marker travelling along the line
+    mx = x0 + ((t * 0.25) % 1.0) * (x1 - x0)
+    glow(ctx, mx, y, 40, (1, 1, 1), 0.4)
+
+
+def sc_gtfire(ctx, t, o):
+    sky(ctx, hexc("060814"), hexc("1a1426"), H * 0.5)
+    _stars(ctx, t, n=150, ymax=0.45)
+    ctx.rectangle(0, H * 0.5, W, H)
+    fill(ctx, lin(0, H * 0.5, 0, H, [(0, hexc("2a1e18")), (1, hexc("120c08"))]))
+    fl = 0.8 + 0.15 * math.sin(t * 11) + 0.08 * math.sin(t * 27)
+    fx, fy = W * 0.5, H * 0.78
+    glow(ctx, fx, fy - 60, 900, hexc("ff8a2a"), 0.35 * fl)
+    # pillars of the enclosure lit by the fire
+    for k, (x, hgt) in enumerate(((0.12, 0.3), (0.32, 0.36), (0.68, 0.37), (0.88, 0.31))):
+        _tpillar(ctx, W * x, H * 0.7, H * hgt, t, carve=0.6, animals=(k in (1, 2)), light=0.55 * fl)
+    # people around the fire (adults in hides), seated and standing, swaying
+    for k, (x, s, stand) in enumerate(((0.22, 0.95, True), (0.36, 0.85, False), (0.64, 0.85, False), (0.78, 0.95, True), (0.5, 1.05, False))):
+        px, py = W * x, H * (0.86 if k == 4 else 0.82)
+        ctx.save()
+        ctx.translate(px, py)
+        ctx.scale(s, s)
+        ctx.rotate(0.04 * math.sin(t * 1.3 + k))
+        hgt = 230 if stand else 150
+        rrect(ctx, -38, -hgt, 76, hgt, 26)
+        fill(ctx, hexc("1a100a"))
+        ellipse(ctx, 0, -hgt - 26, 26, 30)
+        fill(ctx, hexc("1a100a"))
+        ctx.move_to(-38, -hgt + 20)
+        ctx.line_to(38, -hgt + 30)
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(1, 0.55, 0.2, 0.5 * fl)
+        ctx.stroke()
+        if k == 1:
+            # one figure raises an arm, as if telling a story
+            ctx.set_line_width(16)
+            ctx.set_source_rgba(0.1, 0.06, 0.04, 1)
+            ctx.move_to(20, -hgt + 30)
+            ctx.line_to(70, -hgt - 40 - 20 * math.sin(t * 2))
+            ctx.stroke()
+        ctx.restore()
+    # the fire
+    for k in range(6):
+        ctx.save()
+        ctx.translate(fx - 70 + k * 28, fy)
+        ctx.rotate(-0.6 + k * 0.24)
+        rrect(ctx, -60, -8, 120, 16, 8)
+        fill(ctx, hexc("3a2214"))
+        ctx.restore()
+    for k in range(7):
+        ph = t * 3 + k
+        hh = 110 + 40 * math.sin(ph * 1.7)
+        x = fx - 60 + k * 20
+        ctx.move_to(x - 26, fy)
+        ctx.curve_to(x - 30, fy - hh * 0.5, x + 10 * math.sin(ph), fy - hh * 0.8, x + 4 * math.sin(ph * 1.3), fy - hh)
+        ctx.curve_to(x + 20, fy - hh * 0.6, x + 26, fy - hh * 0.3, x + 26, fy)
+        ctx.close_path()
+        fill(ctx, (1, 0.45 + 0.1 * (k % 3), 0.1, 0.8))
+    ellipse(ctx, fx, fy - 30, 50, 40)
+    fill(ctx, (1, 0.9, 0.5, 0.8))
+    # sparks rising
+    for k in range(26):
+        ph = (t * 0.6 + k / 26) % 1.0
+        x = fx + 80 * math.sin(k * 2.7 + ph * 3)
+        y = fy - 60 - ph * 700
+        ctx.arc(x, y, 3, 0, TAU)
+        fill(ctx, (1, 0.75, 0.3, 1 - ph))
+    # roasting meat on a stick
+    ctx.set_line_width(6)
+    ctx.set_source_rgba(0.3, 0.2, 0.1, 1)
+    ctx.move_to(fx - 200, fy - 40)
+    ctx.line_to(fx + 200, fy - 70)
+    ctx.stroke()
+    ellipse(ctx, fx + 10, fy - 58, 50, 22)
+    fill(ctx, hexc("6a2a14"))
+
+
+SCENES_GT = {"gtfield": sc_gtfield, "gtpillar": sc_gtpillar, "gtcircle": sc_gtcircle, "gtlab": sc_gtlab,
+             "gttimeline": sc_gttimeline, "gtfire": sc_gtfire}
+
+
+
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
 SCENES.update(SCENES_P2)
@@ -5874,6 +6727,7 @@ SCENES.update(SCENES_VY)
 SCENES.update(SCENES_DV)
 SCENES.update(SCENES_WW)
 SCENES.update(SCENES_RN)
+SCENES.update(SCENES_GT)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

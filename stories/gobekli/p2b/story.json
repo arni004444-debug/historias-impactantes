@@ -1,0 +1,272 @@
+{
+ "story_id": "gobekli",
+ "title": "El templo más antiguo",
+ "subtitle": "TURQUÍA · 1994",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B: buscar más pilares por la colina.",
+   "vscene": {
+    "scene": "gtfield",
+    "actors": [
+     {
+      "name": "geologist",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.5,
+      "view": "back"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "buscar"
+    }
+   ]
+  },
+  {
+   "text": "Usas un aparato que mira bajo tierra sin tener que cavar.",
+   "vscene": {
+    "scene": "gtfield",
+    "actors": [],
+    "opts": {
+     "radar": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Y en la pantalla aparecen formas redondas. Muchas. Por toda la colina.",
+   "vscene": {
+    "scene": "gtlab",
+    "actors": [],
+    "opts": {
+     "scan": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "redondas",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "No es un pilar aislado. Son al menos veinte círculos, enterrados.",
+   "vscene": {
+    "scene": "gtcircle",
+    "actors": [],
+    "opts": {
+     "buried": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "enterrados"
+    }
+   ]
+  },
+  {
+   "text": "Y solo habéis excavado una parte muy pequeña.",
+   "vscene": {
+    "scene": "gtcircle",
+    "actors": [],
+    "opts": {
+     "people": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Te das cuenta de que estás delante del mayor descubrimiento de tu vida.",
+   "vscene": {
+    "scene": "gtfield",
+    "actors": [
+     {
+      "name": "geologist",
+      "kind": "bust",
+      "expr": "scared",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Durante años, tu equipo sigue excavando. Y la colina no deja de sorprenderos.",
+   "vscene": {
+    "scene": "gtcircle",
+    "actors": [],
+    "opts": {
+     "people": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "excavando"
+    }
+   ]
+  },
+  {
+   "text": "Aparecen varios círculos de pilares. Algunos miden cinco metros y pesan diez toneladas.",
+   "vscene": {
+    "scene": "gtcircle",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "toneladas"
+    }
+   ]
+  },
+  {
+   "text": "Y en los pilares del centro, hay algo que te pone los pelos de punta.",
+   "vscene": {
+    "scene": "gtpillar",
+    "actors": [],
+    "opts": {
+     "arms": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "punta"
+    }
+   ]
+  },
+  {
+   "text": "Tienen brazos tallados. Y manos que se juntan sobre el vientre. Como si fueran gigantes de piedra.",
+   "vscene": {
+    "scene": "gtpillar",
+    "actors": [],
+    "opts": {
+     "arms": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "gigantes",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.66,
+     "r": 0.12,
+     "word": "manos"
+    }
+   ]
+  },
+  {
+   "text": "Pero lo más extraño es que alguien, hace miles de años, lo enterró todo bajo tierra.",
+   "vscene": {
+    "scene": "gtcircle",
+    "actors": [],
+    "opts": {
+     "buried": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "enterró"
+    }
+   ]
+  },
+  {
+   "text": "En una cantera cercana todavía hay un pilar a medio hacer, de siete metros, unido aún a la roca.",
+   "vscene": {
+    "scene": "gtfield",
+    "actors": [],
+    "opts": {
+     "quarry": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "cantera"
+    }
+   ]
+  },
+  {
+   "text": "Y ahora, ¿qué haces?",
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "gtcircle",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "seed": 4242
+  },
+  {
+   "text": "La A: investigas quién lo construyó.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: investigas por qué lo enterraron.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Quién lo construyó",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Por qué lo enterraron",
+  "image": "cards/b.png"
+ }
+}

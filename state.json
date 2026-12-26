@@ -1,69 +1,38 @@
 {
  "current_story": {
-  "id": "moais",
-  "title": "Los gigantes de piedra",
-  "subtitle": "ISLA DE PASCUA · 1722",
+  "id": "gobekli",
+  "title": "El templo más antiguo",
+  "subtitle": "TURQUÍA · 1994",
   "parts_planned": 3,
-  "url_sha": "d7f230cd209cfe8c23196074f192419cab1c4ccf",
+  "url_sha": "f0a527eb446de88b7151ff50c2d85d791ee345e3",
   "part1": {
-   "folder": "stories/moais/p1",
-   "publish_at": "2026-12-25 21:30 Europe/Madrid",
+   "folder": "stories/gobekli/p1",
+   "publish_at": "2026-12-27 14:00 Europe/Madrid",
    "options": {
-    "A": "Preguntas a la gente de la isla",
-    "B": "Buscas de dónde salió la piedra"
-   },
-   "published": "2026-12-25 21:21",
-   "instagram": {
-    "media_id": "18612993856068180",
-    "comment_a": "18138120001899552",
-    "comment_b": "18162479776525491"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Sigues cavando hacia abajo",
+    "B": "Buscas más pilares"
    }
   },
   "part2": {
    "folders": {
-    "A": "stories/moais/p2a",
-    "B": "stories/moais/p2b"
+    "A": "stories/gobekli/p2a",
+    "B": "stories/gobekli/p2b"
    },
-   "publish_at": "2026-12-26 14:00 Europe/Madrid",
+   "publish_at": "2026-12-27 21:30 Europe/Madrid",
    "options": {
-    "A": "Tumbados, sobre troncos",
-    "B": "De pie, con cuerdas"
-   },
-   "branch": "A",
-   "published": "2026-12-26 13:51",
-   "instagram": {
-    "media_id": "18121951655590205",
-    "comment_a": "18144493957778999",
-    "comment_b": "18116691401622262"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Quién lo construyó",
+    "B": "Por qué lo enterraron"
    }
   },
   "final": {
    "folders": {
-    "A": "stories/moais/p3a",
-    "B": "stories/moais/p3b"
+    "A": "stories/gobekli/p3a",
+    "B": "stories/gobekli/p3b"
    },
-   "publish_at": "2026-12-26 21:30 Europe/Madrid",
-   "branch": "A",
-   "published": "2026-12-26 21:21",
-   "instagram": {
-    "media_id": "18146965279615166",
-    "comment_close": "18038730395857819"
-   }
+   "publish_at": "2026-12-28 14:00 Europe/Madrid"
   },
-  "last_part_published": 3,
-  "finished": true
+  "last_part_published": 0,
+  "finished": false
  },
  "finished_stories": [
   "mary-celeste",
@@ -246,23 +215,23 @@
   }
  ],
  "previous_story": {
-  "id": "wow",
-  "title": "La señal del espacio",
-  "subtitle": "OHIO · 1977",
+  "id": "moais",
+  "title": "Los gigantes de piedra",
+  "subtitle": "ISLA DE PASCUA · 1722",
   "parts_planned": 3,
-  "url_sha": "ebc8366ac23afe399dd609dffe6152069d97b9f1",
+  "url_sha": "d7f230cd209cfe8c23196074f192419cab1c4ccf",
   "part1": {
-   "folder": "stories/wow/p1",
-   "publish_at": "2026-12-24 14:00 Europe/Madrid",
+   "folder": "stories/moais/p1",
+   "publish_at": "2026-12-25 21:30 Europe/Madrid",
    "options": {
-    "A": "Apuntas el telescopio otra vez",
-    "B": "Se lo cuentas a todo el mundo"
+    "A": "Preguntas a la gente de la isla",
+    "B": "Buscas de dónde salió la piedra"
    },
-   "published": "2026-12-24 13:51",
+   "published": "2026-12-25 21:21",
    "instagram": {
-    "media_id": "18119842670337248",
-    "comment_a": "18140944591672084",
-    "comment_b": "18112047404196475"
+    "media_id": "18612993856068180",
+    "comment_a": "18138120001899552",
+    "comment_b": "18162479776525491"
    },
    "winner": "A",
    "votes": {
@@ -273,20 +242,20 @@
   },
   "part2": {
    "folders": {
-    "A": "stories/wow/p2a",
-    "B": "stories/wow/p2b"
+    "A": "stories/moais/p2a",
+    "B": "stories/moais/p2b"
    },
-   "publish_at": "2026-12-24 21:30 Europe/Madrid",
+   "publish_at": "2026-12-26 14:00 Europe/Madrid",
    "options": {
-    "A": "Envías una respuesta",
-    "B": "Buscas una explicación en la Tierra"
+    "A": "Tumbados, sobre troncos",
+    "B": "De pie, con cuerdas"
    },
    "branch": "A",
-   "published": "2026-12-24 21:21",
+   "published": "2026-12-26 13:51",
    "instagram": {
-    "media_id": "18030446837930288",
-    "comment_a": "18132868897863313",
-    "comment_b": "18008381190001726"
+    "media_id": "18121951655590205",
+    "comment_a": "18144493957778999",
+    "comment_b": "18116691401622262"
    },
    "winner": "A",
    "votes": {
@@ -297,15 +266,15 @@
   },
   "final": {
    "folders": {
-    "A": "stories/wow/p3a",
-    "B": "stories/wow/p3b"
+    "A": "stories/moais/p3a",
+    "B": "stories/moais/p3b"
    },
-   "publish_at": "2026-12-25 14:00 Europe/Madrid",
+   "publish_at": "2026-12-26 21:30 Europe/Madrid",
    "branch": "A",
-   "published": "2026-12-25 13:51",
+   "published": "2026-12-26 21:21",
    "instagram": {
-    "media_id": "18110332577374368",
-    "comment_close": "18183556345451840"
+    "media_id": "18146965279615166",
+    "comment_close": "18038730395857819"
    }
   },
   "last_part_published": 3,

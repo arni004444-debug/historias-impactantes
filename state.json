@@ -17,6 +17,12 @@
     "media_id": "17948251995390015",
     "comment_a": "18188264206440399",
     "comment_b": "18181417945458366"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "part2": {
@@ -28,6 +34,13 @@
    "options": {
     "A": "Quién lo construyó",
     "B": "Por qué lo enterraron"
+   },
+   "branch": "A",
+   "published": "2026-12-27 21:21",
+   "instagram": {
+    "media_id": "18131208521291195",
+    "comment_a": "17982643722189067",
+    "comment_b": "18087204386347810"
    }
   },
   "final": {
@@ -37,7 +50,7 @@
    },
    "publish_at": "2026-12-28 14:00 Europe/Madrid"
   },
-  "last_part_published": 1,
+  "last_part_published": 2,
   "finished": false
  },
  "finished_stories": [
@@ -218,6 +231,12 @@
    "url_sha": "f0a527eb446de88b7151ff50c2d85d791ee345e3",
    "path": "stories/gobekli/p1/yt.mp4",
    "title": "El templo más antiguo — Parte 1 | ¿Qué harías tú? 🏛️ #shorts"
+  },
+  {
+   "item": "gobekli p2a",
+   "url_sha": "f0a527eb446de88b7151ff50c2d85d791ee345e3",
+   "path": "stories/gobekli/p2a/yt.mp4",
+   "title": "El templo más antiguo — Parte 2 | ¿Qué harías tú? 🏛️ #shorts"
   }
  ],
  "previous_story": {

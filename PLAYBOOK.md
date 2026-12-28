@@ -134,3 +134,7 @@ decide la Parte N+1" + hashtags (#historias #misterio #terror #historiasdemiedo 
 - Escenas GT en vec.py: gtfield (plough, stone, flints, dig/deep/bones, quarry, radar, wheat, shelter, landslide, sunset), gtpillar (brush, arms, night), gtcircle (people, buried, floor), gtlab (scan), gttimeline (mark 0/2/3), gtfire.
 - Helper `_tpillar()` pilar en T con relieves (zorro, jabalí, serpientes, escorpión) o brazos/manos (arms=True). Escalas de relieves relativas al ancho del pilar.
 - "¿Qué haces?" corto a veces alucina coletilla → usar "Y ahora, ¿qué haces?" con seed.
+
+## Nazca (nazca) — dic 2026
+- Escenas NZ: nzdesert (line, sunset, stakes, pots, broom, walk), nzair (fig=hummingbird/monkey/spider, all, reveal, ai, nlines, ntrap, shadow), nzplane (usar dolly_in, no truck), nzmap (grow). Personaje nuevo "historian" (años 40).
+- No correr qa.py mientras narra otra parte: el kernel mata procesos por memoria.

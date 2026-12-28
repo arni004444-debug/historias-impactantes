@@ -1,0 +1,246 @@
+{
+ "story_id": "nazca",
+ "title": "Las líneas del desierto",
+ "subtitle": "PERÚ · 1941",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A, estudiar las líneas desde el suelo.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [
+     {
+      "name": "historian",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.5,
+      "view": "back"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "suelo"
+    }
+   ]
+  },
+  {
+   "text": "Clavas estacas, tiendes cuerdas y caminas kilómetros bajo el sol.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "stakes": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "estacas"
+    }
+   ]
+  },
+  {
+   "text": "Y descubres que cada dibujo está hecho con una sola línea, que nunca se cruza consigo misma.",
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {
+     "fig": "spider",
+     "reveal": 0.12,
+     "shadow": false
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "sola",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Puedes entrar por un lado y recorrer todo el dibujo, como si fuera un sendero.",
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {
+     "fig": "hummingbird",
+     "reveal": 0.12,
+     "shadow": false
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Junto a algunas líneas encuentras trozos de vasijas de colores, rotas a propósito. Como si fueran ofrendas.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "pots": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "vasijas"
+    }
+   ]
+  },
+  {
+   "text": "Pronto llega a ayudarte una matemática alemana. Se llama María Reiche.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "broom": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "matemática"
+    }
+   ]
+  },
+  {
+   "text": "Y se enamora tanto del desierto, que se queda a vivir allí durante cincuenta años.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "broom": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Barre las líneas con una escoba para que no se borren, y lo mide todo a mano.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "broom": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "escoba"
+    }
+   ]
+  },
+  {
+   "text": "Las líneas tienen unos dos mil años. Las hizo un pueblo antiguo, los nazcas.",
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {
+     "fig": "monkey"
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true
+  },
+  {
+   "text": "Y han sobrevivido porque aquí no llueve, y el viento apenas mueve las piedras.",
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {
+     "all": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "viento"
+    }
+   ]
+  },
+  {
+   "text": "Pero seguís sin saber lo más importante.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [
+     {
+      "name": "historian",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "dolly_in",
+   "caption_y": 1720
+  },
+  {
+   "text": "Y ahora, ¿qué haces?",
+   "seed": 78,
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {
+     "all": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: compruebas si son un calendario del cielo.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: averiguas cómo pudieron hacerlas.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "¿Un calendario del cielo?",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "¿Cómo las hicieron?",
+  "image": "cards/b.png"
+ }
+}

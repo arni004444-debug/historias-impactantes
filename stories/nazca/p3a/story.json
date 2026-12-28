@@ -1,0 +1,214 @@
+{
+ "story_id": "nazca",
+ "title": "Las líneas del desierto",
+ "subtitle": "PERÚ · 1941",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A, comprobar si son un calendario del cielo.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "sunset": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Durante años, medís hacia dónde apunta cada línea, y lo comparáis con el sol y las estrellas.",
+   "vscene": {
+    "scene": "nzmap",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "medís"
+    }
+   ]
+  },
+  {
+   "text": "Algunas coinciden con fechas importantes, como el día en que viste ponerse el sol.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "sunset": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Pero con tantas líneas, es normal que unas pocas coincidan por casualidad. La mayoría no apunta a nada del cielo.",
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {
+     "nlines": 14,
+     "ntrap": 4
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Hoy muchos expertos creen otra cosa. Que eran caminos sagrados.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "walk": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Los nazcas los recorrían en procesión, para pedir a sus dioses lo que más les faltaba. El agua.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "walk": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "procesión"
+    }
+   ]
+  },
+  {
+   "text": "Por eso muchas líneas miran hacia los ríos y las montañas. Y por eso hay vasijas rotas junto a ellas.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "pots": true
+    }
+   },
+   "move": "truck_left",
+   "caption_box": true
+  },
+  {
+   "text": "María Reiche dedicó su vida a protegerlas. Y gracias a ella, hoy son Patrimonio de la Humanidad.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "broom": true,
+     "sunset": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "Patrimonio",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "LÍNEAS DE NAZCA",
+     "word": "Reiche",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Y el misterio sigue creciendo. En dos mil veinticuatro, un equipo usó inteligencia artificial para revisar fotos aéreas.",
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {
+     "ai": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "inteligencia",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "En pocos meses encontró más de trescientas figuras nuevas, que nadie había visto en dos mil años.",
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {
+     "ai": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "trescientas"
+    }
+   ]
+  },
+  {
+   "text": "Es una historia real. Y empezó con un hombre mirando el atardecer, al final de una línea en el desierto.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "sunset": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "desierto",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "NAZCA · PERÚ",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

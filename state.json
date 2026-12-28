@@ -41,6 +41,12 @@
     "media_id": "18131208521291195",
     "comment_a": "17982643722189067",
     "comment_b": "18087204386347810"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "final": {
@@ -48,10 +54,16 @@
     "A": "stories/gobekli/p3a",
     "B": "stories/gobekli/p3b"
    },
-   "publish_at": "2026-12-28 14:00 Europe/Madrid"
+   "publish_at": "2026-12-28 14:00 Europe/Madrid",
+   "branch": "A",
+   "published": "2026-12-28 13:51",
+   "instagram": {
+    "media_id": "18134508541846521",
+    "comment_close": "18454804927131659"
+   }
   },
-  "last_part_published": 2,
-  "finished": false
+  "last_part_published": 3,
+  "finished": true
  },
  "finished_stories": [
   "mary-celeste",
@@ -63,7 +75,8 @@
   "voynich",
   "piedras",
   "wow",
-  "moais"
+  "moais",
+  "gobekli"
  ],
  "schedule": [
   "14:00 Europe/Madrid",
@@ -231,6 +244,12 @@
    "url_sha": "f0a527eb446de88b7151ff50c2d85d791ee345e3",
    "path": "stories/gobekli/p2a/yt.mp4",
    "title": "El templo más antiguo — Parte 2 | ¿Qué harías tú? 🏛️ #shorts"
+  },
+  {
+   "item": "gobekli p3a FINAL",
+   "url_sha": "f0a527eb446de88b7151ff50c2d85d791ee345e3",
+   "path": "stories/gobekli/p3a/yt.mp4",
+   "title": "El templo más antiguo — FINAL | La historia real de Göbekli Tepe 🏛️ #shorts"
   }
  ],
  "previous_story": {

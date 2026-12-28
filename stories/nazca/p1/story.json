@@ -1,0 +1,319 @@
+{
+ "story_id": "nazca",
+ "title": "Las líneas del desierto",
+ "subtitle": "PERÚ · 1941",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "part": 1,
+ "beats": [
+  {
+   "text": "Mil novecientos cuarenta y uno. El desierto de Nazca, en Perú.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "line": false
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "Nazca"
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "NAZCA · 1941",
+     "word": "Nazca",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Es uno de los lugares más secos del planeta. Aquí casi nunca llueve.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "line": false
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "secos"
+    }
+   ]
+  },
+  {
+   "text": "Tú eres historiador. Has venido a estudiar los antiguos canales de riego de la zona.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [
+     {
+      "name": "historian",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.5,
+      "view": "back"
+     }
+    ],
+    "opts": {
+     "line": false
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Pero en el suelo encuentras algo raro. Una línea clara, perfectamente recta, que se pierde en el horizonte.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [
+     {
+      "name": "historian",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.5,
+      "view": "back"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "recta",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Alguien apartó las piedras oscuras del suelo, y dejó al descubierto la tierra clara de debajo.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "pots": false
+    }
+   },
+   "move": "crane_down",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "piedras"
+    }
+   ]
+  },
+  {
+   "text": "Al principio crees que es un camino. O un canal seco.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [
+     {
+      "name": "historian",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "truck_left",
+   "caption_y": 1720
+  },
+  {
+   "text": "Hasta que llega el veintidós de junio. El día más corto del año en Perú.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "sunset": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "junio"
+    }
+   ]
+  },
+  {
+   "text": "Al atardecer, miras a lo largo de la línea. Y el sol se pone exactamente al final de ella.",
+   "vscene": {
+    "scene": "nzdesert",
+    "actors": [],
+    "opts": {
+     "sunset": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "exactamente",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Decides alquilar una avioneta, y verlo todo desde el cielo.",
+   "vscene": {
+    "scene": "nzplane",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "avioneta"
+    }
+   ]
+  },
+  {
+   "text": "Y desde allí arriba, te quedas sin aliento.",
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "aliento"
+    }
+   ]
+  },
+  {
+   "text": "No hay una línea. Hay cientos. Se cruzan por todo el desierto, durante kilómetros.",
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {
+     "nlines": 14,
+     "ntrap": 4
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "cientos",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Y entre ellas, aparecen dibujos gigantes. Un colibrí. Un mono con la cola en espiral. Una araña.",
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {
+     "all": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "colibrí"
+    }
+   ]
+  },
+  {
+   "text": "Algunos son tan grandes como un campo de fútbol. Desde el suelo, es imposible verlos.",
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {
+     "fig": "hummingbird"
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "¿Quién los hizo? ¿Y para quién, si solo se ven desde el cielo?",
+   "vscene": {
+    "scene": "nzair",
+    "actors": [
+     {
+      "name": "historian",
+      "kind": "bust",
+      "expr": "scared",
+      "look": -0.3
+     }
+    ],
+    "opts": {
+     "all": true
+    },
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Y ahora, ¿qué haces?",
+   "seed": 77,
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "nzair",
+    "actors": [],
+    "opts": {
+     "all": true
+    }
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: estudias las líneas desde el suelo, una a una.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: sigues volando para dibujar el mapa entero.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver la parte dos.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Las estudias desde el suelo",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Dibujas el mapa entero",
+  "image": "cards/b.png"
+ }
+}

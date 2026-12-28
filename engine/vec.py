@@ -348,6 +348,8 @@ CHAR = {
                        skin=hexc("ecc0a0"), skin2=hexc("cc9878"), age=0.25),
     "researcher2": dict(coat=hexc("2f5a8a"), coat2=hexc("1e3c5e"), cap=hexc("6b1f1a"), hair=hexc("c9a46a"), beard=hexc("b08a50"), stubble=False,
                         skin=hexc("f0c8a8"), skin2=hexc("d0a080"), age=0.35),
+    "historian": dict(coat=hexc("6e5a40"), coat2=hexc("4a3a28"), cap=hexc("3a3026"), hair=hexc("4a3a2a"), beard=None, moustache=hexc("4a3a2a"),
+                      stubble=False, skin=hexc("ecc0a0"), skin2=hexc("cc9878"), age=0.45),
     "captain": dict(coat=hexc("1b2850"), coat2=hexc("121a36"), cap=hexc("f2f2ee"), capband=hexc("161c2c"), hair=hexc("e6e6e6"),
                     beard=hexc("ececea"), stubble=False, skin=hexc("e6b38e"), skin2=hexc("c48a68"), age=0.7, gold=True),
 }
@@ -6714,6 +6716,431 @@ SCENES_GT = {"gtfield": sc_gtfield, "gtpillar": sc_gtpillar, "gtcircle": sc_gtci
 
 
 
+
+# ------------------------------------------------------------------ Líneas de Nazca (Perú)
+NZ_DARK = hexc("8a4a2a")
+NZ_LIGHT = hexc("e8c898")
+
+
+def _nz_pebbles(ctx, x0, y0, x1, y1, n, seed, persp=False, col=None):
+    rnd = np.random.default_rng(seed)
+    for k in range(n):
+        x = x0 + rnd.random() * (x1 - x0)
+        f = rnd.random()
+        y = y0 + (f ** 1.6 if persp else f) * (y1 - y0)
+        s = (2 + 8 * (y - y0) / max(1, (y1 - y0))) if persp else 3 + rnd.random() * 3
+        ellipse(ctx, x, y, s * (1 + rnd.random()), s * 0.6)
+        c = col or mix(hexc("6a3418"), hexc("9a5a34"), rnd.random())
+        fill(ctx, c)
+
+
+# --- geoglyph paths in unit coordinates (roughly -1..1), drawn as one continuous line
+def _hummingbird(ctx):
+    # beak
+    ctx.move_to(0.0, -1.0)
+    ctx.line_to(0.02, -0.45)
+    # head + body
+    ctx.curve_to(0.12, -0.42, 0.12, -0.3, 0.07, -0.25)
+    # right wing (fanned feathers)
+    ctx.line_to(0.12, -0.2)
+    for k in range(5):
+        a = -0.15 + k * 0.06
+        ctx.line_to(0.75 - k * 0.03, a - 0.05)
+        ctx.line_to(0.75 - k * 0.03, a + 0.01)
+        ctx.line_to(0.14, a + 0.06)
+    ctx.line_to(0.1, 0.25)
+    # tail
+    for k in range(4):
+        x = 0.08 - k * 0.055
+        ctx.line_to(x + 0.02, 0.62)
+        ctx.line_to(x - 0.02, 0.62)
+        ctx.line_to(x - 0.03, 0.3)
+    ctx.line_to(-0.1, 0.25)
+    # left wing
+    for k in range(5):
+        a = 0.09 - k * 0.06
+        ctx.line_to(-0.14, a + 0.06)
+        ctx.line_to(-0.75 + k * 0.03, a + 0.01)
+        ctx.line_to(-0.75 + k * 0.03, a - 0.05)
+    ctx.line_to(-0.12, -0.2)
+    ctx.line_to(-0.07, -0.25)
+    ctx.curve_to(-0.12, -0.3, -0.12, -0.42, -0.02, -0.45)
+    ctx.line_to(0.0, -1.0)
+    # legs
+    ctx.move_to(0.05, 0.2)
+    ctx.line_to(0.18, 0.38)
+    ctx.move_to(-0.05, 0.2)
+    ctx.line_to(-0.18, 0.38)
+
+
+def _monkey(ctx):
+    # spiral tail
+    n = 160
+    for i in range(n):
+        a = i / n * 3.2 * TAU
+        r = 0.32 * (1 - i / n) + 0.02
+        x, y = 0.45 + r * math.cos(a), 0.3 + r * math.sin(a)
+        if i == 0:
+            ctx.move_to(x, y)
+        else:
+            ctx.line_to(x, y)
+    ctx.move_to(0.77, 0.3)
+    ctx.curve_to(0.8, -0.05, 0.5, -0.2, 0.2, -0.1)
+    # body
+    ctx.curve_to(0.0, -0.05, -0.2, -0.05, -0.3, -0.2)
+    # head
+    ctx.curve_to(-0.45, -0.45, -0.75, -0.3, -0.62, -0.08)
+    ctx.curve_to(-0.55, 0.05, -0.4, 0.05, -0.3, 0.0)
+    # arms with long fingers
+    for s_ in (0, 1):
+        bx = -0.25 + s_ * 0.35
+        ctx.move_to(bx, -0.12)
+        ctx.line_to(bx - 0.05, -0.55)
+        for f in range(4):
+            ctx.line_to(bx - 0.12 + f * 0.05, -0.75)
+            ctx.line_to(bx - 0.1 + f * 0.05, -0.56)
+    # legs
+    for s_ in (0, 1):
+        bx = -0.15 + s_ * 0.3
+        ctx.move_to(bx, 0.0)
+        ctx.line_to(bx + 0.02, 0.45)
+        for f in range(3):
+            ctx.line_to(bx - 0.06 + f * 0.06, 0.6)
+            ctx.line_to(bx - 0.04 + f * 0.06, 0.46)
+
+
+def _spider(ctx):
+    ellipse(ctx, 0, -0.1, 0.16, 0.22)
+    ctx.new_sub_path()
+    ellipse(ctx, 0, 0.3, 0.22, 0.26)
+    for s_ in (-1, 1):
+        for k in range(4):
+            y = -0.2 + k * 0.1
+            ctx.move_to(s_ * 0.14, y)
+            ctx.line_to(s_ * (0.45 + 0.05 * k), y - 0.3 + k * 0.15)
+            ctx.line_to(s_ * (0.6 + 0.05 * k), y + 0.1 + k * 0.18)
+    # the elongated appendage on one leg (as in the real glyph)
+    ctx.move_to(0.6, 0.0)
+    ctx.line_to(0.78, 0.15)
+
+
+GLYPHS = {"hummingbird": _hummingbird, "monkey": _monkey, "spider": _spider}
+
+
+def _nz_glyph(ctx, name, cx, cy, size, reveal=1.0, width=10.0, col=NZ_LIGHT, rot=0.0):
+    ctx.save()
+    ctx.translate(cx, cy)
+    ctx.rotate(rot)
+    ctx.scale(size, size)
+    GLYPHS[name](ctx)
+    ctx.restore()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    if reveal < 1.0:
+        ctx.set_dash([max(0.1, reveal * size * 14), size * 30])
+    if col is NZ_LIGHT:
+        # dark halo of pushed-aside stones so the figure reads over the crossing lines
+        ctx.set_line_width(width * 3.2)
+        ctx.set_source_rgba(0.42, 0.18, 0.08, 1)
+        ctx.stroke_preserve()
+    ctx.set_line_width(width)
+    ctx.set_source_rgba(*col[:3], 1)
+    if reveal < 1.0:
+        ctx.set_dash([max(0.1, reveal * size * 14), size * 30])
+    ctx.stroke()
+    ctx.set_dash([])
+
+
+def sc_nzair(ctx, t, o):
+    """Top-down view of the pampa from a plane: dark stony ground with pale lines, trapezoids and figures."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, W, H, [(0, hexc("94502c")), (0.5, hexc("8a4626")), (1, hexc("7a3e22"))]))
+    _nz_pebbles(ctx, 0, 0, W, H, 900, 3)
+    drift = (t * 18) % 400 if o.get("fly", True) else 0
+    ctx.save()
+    ctx.translate(0, drift - 200)
+    # dry riverbed (huarango trees)
+    ctx.move_to(-40, H * 0.05)
+    ctx.curve_to(W * 0.3, H * 0.15, W * 0.1, H * 0.35, W + 40, H * 0.3)
+    ctx.set_line_width(60)
+    ctx.set_source_rgba(0.85, 0.72, 0.55, 0.35)
+    ctx.stroke()
+    # long straight lines and trapezoids criss-crossing
+    rnd = np.random.default_rng(11)
+    for k in range(o.get("nlines", 6 if (o.get("fig") or o.get("all")) else 9)):
+        x0, y0 = rnd.random() * W, -200
+        x1, y1 = rnd.random() * W, H + 400
+        ctx.move_to(x0, y0)
+        ctx.line_to(x1, y1)
+        ctx.set_line_width(6 + rnd.random() * 10)
+        ctx.set_source_rgba(*NZ_LIGHT[:3], 0.85)
+        ctx.stroke()
+    for k in range(o.get("ntrap", 2)):
+        x, y = W * (0.2 + 0.6 * rnd.random()), H * (0.2 + 0.6 * rnd.random())
+        poly(ctx, [(x - 30, y - 300), (x + 30, y - 300), (x + 140, y + 300), (x - 140, y + 300)])
+        fill(ctx, (*NZ_LIGHT[:3], 0.8))
+    ctx.restore()
+    rev = o.get("reveal")
+    rv = 1.0 if rev is None else min(1.0, max(0.02, t * rev))
+    fig = o.get("fig")
+    if fig:
+        _nz_glyph(ctx, fig, W * 0.5, H * 0.52, W * 0.42, rv, 12)
+    if o.get("all"):
+        _nz_glyph(ctx, "hummingbird", W * 0.28, H * 0.3, W * 0.2, 1.0, 6)
+        _nz_glyph(ctx, "monkey", W * 0.68, H * 0.56, W * 0.24, 1.0, 6)
+        _nz_glyph(ctx, "spider", W * 0.3, H * 0.78, W * 0.14, 1.0, 6)
+    if o.get("ai"):
+        # boxes appearing over newly detected faint figures
+        for k in range(int(t * 2) % 7 + 1):
+            x, y = W * (0.15 + (k * 0.37) % 0.7), H * (0.15 + (k * 0.23) % 0.7)
+            ctx.rectangle(x - 70, y - 70, 140, 140)
+            ctx.set_line_width(5)
+            ctx.set_source_rgba(0.3, 1, 0.6, 0.9)
+            ctx.stroke()
+            ctx.move_to(x - 40, y + 20)
+            ctx.curve_to(x - 20, y - 40, x + 30, y - 30, x + 40, y + 10)
+            ctx.set_line_width(4)
+            ctx.set_source_rgba(*NZ_LIGHT[:3], 0.6)
+            ctx.stroke()
+    # shadow of the plane sliding across
+    if o.get("shadow", True):
+        px = (t * 140) % (W + 600) - 300
+        py = H * 0.2 + 0.1 * px
+        ctx.save()
+        ctx.translate(px, py)
+        ctx.rotate(0.3)
+        ctx.set_source_rgba(0, 0, 0, 0.28)
+        ellipse(ctx, 0, 0, 120, 16)
+        ctx.fill()
+        poly(ctx, [(-20, -150), (20, -150), (30, 150), (-30, 150)])
+        ctx.fill()
+        poly(ctx, [(-100, -40), (-90, 40), (-120, 40)])
+        ctx.fill()
+        ctx.restore()
+    # heat shimmer haze
+    glow(ctx, W * 0.5, H * 0.5, 900, hexc("ffd8a0"), 0.08 + 0.03 * math.sin(t))
+
+
+def sc_nzdesert(ctx, t, o):
+    hor = 0.42
+    if o.get("sunset"):
+        sky(ctx, hexc("2a1a40"), hexc("f08848"), H * hor)
+    else:
+        sky(ctx, hexc("3a74b4"), hexc("e8dcc4"), H * hor)
+    # Andes foothills
+    for k, (c, amp, base) in enumerate(((hexc("8a6a70"), 160, 0.0), (hexc("a0705a"), 90, 20))):
+        ctx.move_to(-40, H * hor + base)
+        for j in range(12):
+            x = -40 + j * (W + 80) / 11
+            ctx.line_to(x, H * hor + base - amp * (0.4 + 0.6 * abs(math.sin(j * 1.3 + k))))
+        ctx.line_to(W + 40, H * hor + 40)
+        ctx.line_to(-40, H * hor + 40)
+        ctx.close_path()
+        fill(ctx, c)
+    if o.get("sunset"):
+        # sun setting exactly at the end of the line
+        sy = H * hor - 40 + min(60, t * 9)
+        glow(ctx, W * 0.5, sy, 300, hexc("ffc070"), 0.9)
+        ctx.arc(W * 0.5, sy, 46, 0, TAU)
+        fill(ctx, hexc("fff0b0"))
+    ctx.rectangle(-20, H * hor + 30, W + 40, H)
+    fill(ctx, lin(0, H * hor, 0, H, [(0, hexc("a8603a")), (1, hexc("6a3418"))]))
+    _nz_pebbles(ctx, -20, H * hor + 30, W + 20, H, 700, 4, persp=True)
+    if o.get("line", True):
+        # a straight pale line running to the horizon (perspective)
+        poly(ctx, [(W * 0.49, H * hor + 32), (W * 0.51, H * hor + 32), (W * 0.72, H + 10), (W * 0.28, H + 10)])
+        fill(ctx, lin(0, H * hor, 0, H, [(0, hexc("d8b088")), (1, NZ_LIGHT)]))
+        # stones pushed to the edges form low borders
+        for s_ in (-1, 1):
+            ctx.move_to(W * (0.5 + s_ * 0.012), H * hor + 32)
+            ctx.line_to(W * (0.5 + s_ * 0.23), H + 10)
+            ctx.set_line_width(8)
+            ctx.set_source_rgba(0.35, 0.16, 0.08, 0.8)
+            ctx.stroke()
+    if o.get("stakes"):
+        # wooden stakes and a taut rope marking a new line
+        for k in range(5):
+            y = H * (0.55 + k * 0.09)
+            x = W * 0.2 - k * 30
+            ctx.rectangle(x - 9, y - 110, 18, 110)
+            fill(ctx, hexc("6a4a2a"))
+            ctx.rectangle(W * 0.8 + k * 30 - 9, y - 110, 18, 110)
+            fill(ctx, hexc("6a4a2a"))
+        ctx.move_to(W * 0.2, H * 0.55 - 100)
+        ctx.line_to(W * 0.2 - 120, H * 0.91 - 100 + 6 * math.sin(t * 2))
+        ctx.move_to(W * 0.8, H * 0.55 - 100)
+        ctx.line_to(W * 0.8 + 120, H * 0.91 - 100 + 6 * math.sin(t * 2 + 1))
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(0.95, 0.9, 0.75, 1)
+        ctx.stroke()
+    if o.get("pots"):
+        rnd = np.random.default_rng(31)
+        for k in range(8):
+            x, y = W * (0.3 + rnd.random() * 0.4), H * (0.7 + rnd.random() * 0.25)
+            ctx.save()
+            ctx.translate(x, y)
+            ctx.rotate(rnd.random() * 3)
+            poly(ctx, [(-30, -10), (10, -24), (34, 0), (6, 18), (-24, 12)])
+            fill(ctx, hexc("c8703a"))
+            ctx.move_to(-20, -4)
+            ctx.line_to(20, -10)
+            ctx.set_line_width(5)
+            ctx.set_source_rgba(0.15, 0.1, 0.08, 1)
+            ctx.stroke()
+            ctx.move_to(-14, 6)
+            ctx.line_to(18, 2)
+            ctx.set_source_rgba(0.95, 0.9, 0.8, 1)
+            ctx.stroke()
+            ctx.restore()
+        glow(ctx, W * 0.5, H * 0.8, 120, (1, 1, 0.9), 0.15 + 0.1 * math.sin(t * 3))
+    if o.get("broom"):
+        # a woman sweeping the line clean with a broom (Maria Reiche), seen from behind
+        bx = W * 0.45 + 30 * math.sin(t * 0.5)
+        by = H * 0.86
+        sw = math.sin(t * 4)
+        ctx.set_line_width(8)
+        ctx.set_source_rgba(0.45, 0.32, 0.18, 1)
+        ctx.move_to(bx + 20, by - 160)
+        ctx.line_to(bx + 90 + 30 * sw, by)
+        ctx.stroke()
+        poly(ctx, [(bx + 70 + 30 * sw, by - 6), (bx + 120 + 30 * sw, by - 6), (bx + 130 + 30 * sw, by + 14), (bx + 60 + 30 * sw, by + 14)])
+        fill(ctx, hexc("c8a050"))
+        rrect(ctx, bx - 40, by - 220, 80, 150, 26)
+        fill(ctx, hexc("e8e4da"))
+        poly(ctx, [(bx - 46, by - 90), (bx + 46, by - 90), (bx + 56, by - 10), (bx - 56, by - 10)])
+        fill(ctx, hexc("6a6a70"))
+        ellipse(ctx, bx, by - 248, 26, 30)
+        fill(ctx, hexc("d8d4cc"))
+        ellipse(ctx, bx, by - 262, 56, 12)
+        fill(ctx, hexc("e8dcb8"))
+        for k in range(8):
+            ph = (t * 1.5 + k / 8) % 1.0
+            glow(ctx, bx + 100 + ph * 140, by - ph * 80, 14 + ph * 26, (0.75, 0.5, 0.3), 0.4 * (1 - ph))
+    if o.get("walk"):
+        # people in a procession walking along the line (Nazca period), small and distant
+        for k in range(6):
+            ph = (t * 0.05 + k * 0.12) % 1.0
+            y = H * (0.45 + ph * 0.5)
+            x = W * 0.5 + (W * 0.2) * (ph - 0.0) * (0.2 if k % 2 else -0.2)
+            s = 0.2 + ph * 0.9
+            rrect(ctx, x - 16 * s, y - 90 * s, 32 * s, 90 * s, 10 * s)
+            fill(ctx, (hexc("e0d0b0") if k % 2 else hexc("b84a2a")))
+            ellipse(ctx, x, y - 104 * s, 13 * s, 15 * s)
+            fill(ctx, hexc("7a4a2a"))
+    # dust devils / heat haze
+    for k in range(18):
+        x = (k * 173 + t * 30) % (W + 100) - 50
+        y = H * (0.5 + 0.03 * math.sin(k)) + k * 20
+        ctx.arc(x, y, 3, 0, TAU)
+        fill(ctx, (1, 0.9, 0.7, 0.25))
+
+
+def sc_nzplane(ctx, t, o):
+    sky(ctx, hexc("2a68b0"), hexc("d8e4ee"), H * 0.75)
+    clouds(ctx, t, 260, 5, (1, 1, 1, 0.7), 30, 0.9, 77.0)
+    # desert far below
+    ctx.rectangle(0, H * 0.72, W, H)
+    fill(ctx, lin(0, H * 0.72, 0, H, [(0, hexc("b07a52")), (1, hexc("8a4a2a"))]))
+    for k in range(8):
+        x = (k * 160 - t * 120) % (W + 200) - 100
+        ctx.move_to(x, H * 0.72)
+        ctx.line_to(x - 200, H)
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(*NZ_LIGHT[:3], 0.7)
+        ctx.stroke()
+    # 1940s high-wing monoplane
+    px, py = W * 0.5, H * 0.42 + 20 * math.sin(t * 0.9)
+    ctx.save()
+    ctx.translate(px, py)
+    ctx.scale(1.45, 1.45)
+    ctx.rotate(0.03 * math.sin(t * 0.7))
+    ctx.move_to(-300, 0)
+    ctx.curve_to(-200, -60, 160, -70, 260, -20)
+    ctx.line_to(270, 30)
+    ctx.curve_to(160, 50, -200, 40, -300, 0)
+    ctx.close_path()
+    fill(ctx, lin(0, -70, 0, 50, [(0, hexc("e8e2d0")), (1, hexc("a8a290"))]))
+    poly(ctx, [(-300, 0), (-360, -110), (-310, -110), (-250, -10)])
+    fill(ctx, hexc("c83a2a"))
+    rrect(ctx, -280, -100, 560, 28, 12)
+    fill(ctx, hexc("d03e2c"))
+    for k in range(3):
+        rrect(ctx, 40 + k * 60, -50, 46, 34, 6)
+        fill(ctx, hexc("2a3e5a"))
+    # pilot and passenger silhouettes
+    ellipse(ctx, 160, -30, 14, 16)
+    fill(ctx, hexc("1a1a1a"))
+    ellipse(ctx, 100, -30, 14, 16)
+    fill(ctx, hexc("1a1a1a"))
+    # struts + wheels
+    ctx.set_line_width(5)
+    ctx.set_source_rgba(0.2, 0.2, 0.22, 1)
+    ctx.move_to(20, 30)
+    ctx.line_to(-30, -72)
+    ctx.move_to(60, 30)
+    ctx.line_to(30, 80)
+    ctx.stroke()
+    ctx.arc(30, 90, 18, 0, TAU)
+    fill(ctx, hexc("1a1a1a"))
+    # propeller spinning
+    a = t * 40
+    ctx.save()
+    ctx.translate(276, 4)
+    ctx.scale(0.25, 1)
+    ctx.rotate(a)
+    poly(ctx, [(-4, -100), (4, -100), (4, 100), (-4, 100)])
+    fill(ctx, (0.1, 0.1, 0.1, 0.6))
+    ctx.restore()
+    ellipse(ctx, 276, 4, 10, 80)
+    fill(ctx, (0.6, 0.6, 0.6, 0.25))
+    ctx.restore()
+    # wind streaks
+    for k in range(12):
+        y = (k * 157) % (H * 0.7)
+        x = W - ((t * 900 + k * 200) % (W + 400))
+        ctx.move_to(x, y)
+        ctx.line_to(x + 120, y)
+        ctx.set_line_width(2)
+        ctx.set_source_rgba(1, 1, 1, 0.35)
+        ctx.stroke()
+
+
+def sc_nzmap(ctx, t, o):
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("2a1c14")), (1, hexc("120c08"))]))
+    # table with a large hand-drawn map
+    poly(ctx, [(W * 0.04, H * 0.3), (W * 0.96, H * 0.28), (W * 0.98, H * 0.86), (W * 0.02, H * 0.88)])
+    fill(ctx, lin(0, H * 0.3, 0, H * 0.9, [(0, hexc("efe2c2")), (1, hexc("d8c49c"))]))
+    rnd = np.random.default_rng(8)
+    n = int(min(1, t * 0.25) * 26) + 4 if o.get("grow") else 30
+    for k in range(n):
+        x0, y0 = W * (0.06 + rnd.random() * 0.88), H * (0.31 + rnd.random() * 0.55)
+        a = rnd.random() * TAU
+        L = 80 + rnd.random() * 300
+        ctx.move_to(x0, y0)
+        ctx.line_to(x0 + L * math.cos(a), y0 + L * math.sin(a) * 0.6)
+        ctx.set_line_width(2.5)
+        ctx.set_source_rgba(0.35, 0.2, 0.12, 0.8)
+        ctx.stroke()
+    _nz_glyph(ctx, "hummingbird", W * 0.3, H * 0.48, 90, 1.0, 3, hexc("5a2a1a"))
+    _nz_glyph(ctx, "monkey", W * 0.7, H * 0.62, 110, 1.0, 3, hexc("5a2a1a"))
+    _nz_glyph(ctx, "spider", W * 0.36, H * 0.75, 70, 1.0, 3, hexc("5a2a1a"))
+    # lamp glow and a pencil drawing
+    glow(ctx, W * 0.5, H * 0.45, 600, hexc("ffd890"), 0.3)
+    pxx, pyy = W * 0.6 + 80 * math.sin(t * 1.4), H * 0.5 + 30 * math.cos(t * 2.1)
+    ctx.set_line_width(14)
+    ctx.set_source_rgba(0.85, 0.65, 0.2, 1)
+    ctx.move_to(pxx, pyy)
+    ctx.line_to(pxx + 180, pyy - 180)
+    ctx.stroke()
+    ellipse(ctx, pxx + 200, pyy - 220, 60, 46)
+    fill(ctx, hexc("e0aa80"))
+
+
+SCENES_NZ = {"nzair": sc_nzair, "nzdesert": sc_nzdesert, "nzplane": sc_nzplane, "nzmap": sc_nzmap}
+
+
+
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
 SCENES.update(SCENES_P2)
@@ -6728,6 +7155,7 @@ SCENES.update(SCENES_DV)
 SCENES.update(SCENES_WW)
 SCENES.update(SCENES_RN)
 SCENES.update(SCENES_GT)
+SCENES.update(SCENES_NZ)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

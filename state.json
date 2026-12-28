@@ -1,69 +1,39 @@
 {
  "current_story": {
-  "id": "gobekli",
-  "title": "El templo más antiguo",
-  "subtitle": "TURQUÍA · 1994",
+  "id": "nazca",
+  "title": "Las líneas del desierto",
+  "subtitle": "PERÚ · 1941",
   "parts_planned": 3,
-  "url_sha": "f0a527eb446de88b7151ff50c2d85d791ee345e3",
+  "url_sha": "8d3b41c81b5ab4c583a84d67355072e052ad9eb4",
   "part1": {
-   "folder": "stories/gobekli/p1",
-   "publish_at": "2026-12-27 14:00 Europe/Madrid",
+   "folder": "stories/nazca/p1",
+   "url_sha": "8d3b41c81b5ab4c583a84d67355072e052ad9eb4",
+   "publish_at": "2026-12-28 21:30 Europe/Madrid",
    "options": {
-    "A": "Sigues cavando hacia abajo",
-    "B": "Buscas más pilares"
-   },
-   "published": "2026-12-27 13:51",
-   "instagram": {
-    "media_id": "17948251995390015",
-    "comment_a": "18188264206440399",
-    "comment_b": "18181417945458366"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Las estudias desde el suelo",
+    "B": "Dibujas el mapa entero"
    }
   },
   "part2": {
    "folders": {
-    "A": "stories/gobekli/p2a",
-    "B": "stories/gobekli/p2b"
+    "A": "stories/nazca/p2a",
+    "B": "stories/nazca/p2b"
    },
-   "publish_at": "2026-12-27 21:30 Europe/Madrid",
+   "publish_at": "2026-12-29 14:00 Europe/Madrid",
    "options": {
-    "A": "Quién lo construyó",
-    "B": "Por qué lo enterraron"
-   },
-   "branch": "A",
-   "published": "2026-12-27 21:21",
-   "instagram": {
-    "media_id": "18131208521291195",
-    "comment_a": "17982643722189067",
-    "comment_b": "18087204386347810"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "¿Un calendario del cielo?",
+    "B": "¿Cómo las hicieron?"
    }
   },
   "final": {
    "folders": {
-    "A": "stories/gobekli/p3a",
-    "B": "stories/gobekli/p3b"
+    "A": "stories/nazca/p3a",
+    "B": "stories/nazca/p3b"
    },
-   "publish_at": "2026-12-28 14:00 Europe/Madrid",
-   "branch": "A",
-   "published": "2026-12-28 13:51",
-   "instagram": {
-    "media_id": "18134508541846521",
-    "comment_close": "18454804927131659"
-   }
+   "publish_at": "2026-12-29 21:30 Europe/Madrid"
   },
-  "last_part_published": 3,
-  "finished": true
+  "last_part_published": 0,
+  "finished": false
  },
  "finished_stories": [
   "mary-celeste",
@@ -253,23 +223,23 @@
   }
  ],
  "previous_story": {
-  "id": "moais",
-  "title": "Los gigantes de piedra",
-  "subtitle": "ISLA DE PASCUA · 1722",
+  "id": "gobekli",
+  "title": "El templo más antiguo",
+  "subtitle": "TURQUÍA · 1994",
   "parts_planned": 3,
-  "url_sha": "d7f230cd209cfe8c23196074f192419cab1c4ccf",
+  "url_sha": "f0a527eb446de88b7151ff50c2d85d791ee345e3",
   "part1": {
-   "folder": "stories/moais/p1",
-   "publish_at": "2026-12-25 21:30 Europe/Madrid",
+   "folder": "stories/gobekli/p1",
+   "publish_at": "2026-12-27 14:00 Europe/Madrid",
    "options": {
-    "A": "Preguntas a la gente de la isla",
-    "B": "Buscas de dónde salió la piedra"
+    "A": "Sigues cavando hacia abajo",
+    "B": "Buscas más pilares"
    },
-   "published": "2026-12-25 21:21",
+   "published": "2026-12-27 13:51",
    "instagram": {
-    "media_id": "18612993856068180",
-    "comment_a": "18138120001899552",
-    "comment_b": "18162479776525491"
+    "media_id": "17948251995390015",
+    "comment_a": "18188264206440399",
+    "comment_b": "18181417945458366"
    },
    "winner": "A",
    "votes": {
@@ -280,20 +250,20 @@
   },
   "part2": {
    "folders": {
-    "A": "stories/moais/p2a",
-    "B": "stories/moais/p2b"
+    "A": "stories/gobekli/p2a",
+    "B": "stories/gobekli/p2b"
    },
-   "publish_at": "2026-12-26 14:00 Europe/Madrid",
+   "publish_at": "2026-12-27 21:30 Europe/Madrid",
    "options": {
-    "A": "Tumbados, sobre troncos",
-    "B": "De pie, con cuerdas"
+    "A": "Quién lo construyó",
+    "B": "Por qué lo enterraron"
    },
    "branch": "A",
-   "published": "2026-12-26 13:51",
+   "published": "2026-12-27 21:21",
    "instagram": {
-    "media_id": "18121951655590205",
-    "comment_a": "18144493957778999",
-    "comment_b": "18116691401622262"
+    "media_id": "18131208521291195",
+    "comment_a": "17982643722189067",
+    "comment_b": "18087204386347810"
    },
    "winner": "A",
    "votes": {
@@ -304,15 +274,15 @@
   },
   "final": {
    "folders": {
-    "A": "stories/moais/p3a",
-    "B": "stories/moais/p3b"
+    "A": "stories/gobekli/p3a",
+    "B": "stories/gobekli/p3b"
    },
-   "publish_at": "2026-12-26 21:30 Europe/Madrid",
+   "publish_at": "2026-12-28 14:00 Europe/Madrid",
    "branch": "A",
-   "published": "2026-12-26 21:21",
+   "published": "2026-12-28 13:51",
    "instagram": {
-    "media_id": "18146965279615166",
-    "comment_close": "18038730395857819"
+    "media_id": "18134508541846521",
+    "comment_close": "18454804927131659"
    }
   },
   "last_part_published": 3,

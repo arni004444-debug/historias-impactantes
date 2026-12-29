@@ -126,12 +126,6 @@
  "story_finished": true,
  "youtube_queue": [
   {
-   "item": "tunguska p2a",
-   "url_sha": "70d814b4bea46e9ccfd21a567ec0bd02b29e71de",
-   "path": "stories/tunguska/p2a/yt.mp4",
-   "title": "El cielo en llamas — Parte 2 | ¿Qué harías tú? 🔥 #shorts"
-  },
-  {
    "item": "tunguska p3a FINAL",
    "url_sha": "70d814b4bea46e9ccfd21a567ec0bd02b29e71de",
    "path": "stories/tunguska/p3a/yt.mp4",
@@ -376,6 +370,14 @@
    "title": "El cielo en llamas — Parte 1 | ¿Qué harías tú? 🔥 #shorts",
    "video_id": "Y_HRxWydn9k",
    "uploaded": "2026-12-28 09:06"
+  },
+  {
+   "item": "tunguska p2a",
+   "url_sha": "70d814b4bea46e9ccfd21a567ec0bd02b29e71de",
+   "path": "stories/tunguska/p2a/yt.mp4",
+   "title": "El cielo en llamas — Parte 2 | ¿Qué harías tú? 🔥 #shorts",
+   "video_id": "nWNpccljnmQ",
+   "uploaded": "2026-12-29 09:06"
   }
  ]
 }

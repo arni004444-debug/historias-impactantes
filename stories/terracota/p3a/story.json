@@ -1,0 +1,209 @@
+{
+ "story_id": "terracota",
+ "title": "El ejército bajo tierra",
+ "subtitle": "CHINA · 1974",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A, pedir que se abra la tumba.",
+   "vscene": {
+    "scene": "tcmound",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Pero los expertos dicen que no. Y tienen buenas razones.",
+   "vscene": {
+    "scene": "tcmound",
+    "actors": [
+     {
+      "name": "farmer70",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "truck_right",
+   "caption_y": 1720
+  },
+  {
+   "text": "Si con los soldados la pintura se perdió en minutos, imagina lo que pasaría con todo lo que hay dentro.",
+   "vscene": {
+    "scene": "tcsoldier",
+    "actors": [],
+    "opts": {
+     "fade": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Además, miden la tierra de la colina. Y encuentran mucho más mercurio de lo normal.",
+   "vscene": {
+    "scene": "tcmound",
+    "actors": [],
+    "opts": {
+     "mercury": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "mercurio",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Quizá los ríos de mercurio no eran una leyenda. Y abrirla podría ser peligroso.",
+   "vscene": {
+    "scene": "tctomb",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "peligroso"
+    }
+   ]
+  },
+  {
+   "text": "Así que China decide esperar, hasta tener la tecnología para hacerlo sin destruir nada.",
+   "vscene": {
+    "scene": "tcmound",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Hoy, el Ejército de Terracota es Patrimonio de la Humanidad. Es uno de los mayores descubrimientos del siglo veinte.",
+   "vscene": {
+    "scene": "tcpit",
+    "actors": [],
+    "opts": {
+     "hall": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "Patrimonio",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "EJÉRCITO DE TERRACOTA",
+     "word": "Terracota",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Y la tumba del emperador sigue cerrada. Nadie ha entrado en más de dos mil años.",
+   "vscene": {
+    "scene": "tcmound",
+    "actors": [],
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Quizá algún día, nuevas máquinas permitan ver dentro sin tener que abrirla.",
+   "vscene": {
+    "scene": "tcmound",
+    "actors": [],
+    "opts": {
+     "scan": true,
+     "night": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Mientras tanto, los arqueólogos siguen trabajando. Y todavía hoy salen de la tierra soldados nuevos.",
+   "vscene": {
+    "scene": "tcpit",
+    "actors": [],
+    "opts": {
+     "dust": true,
+     "hall": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "tierra"
+    }
+   ]
+  },
+  {
+   "text": "Es una historia real. Y empezó con unos campesinos que solo buscaban agua.",
+   "vscene": {
+    "scene": "tcfield",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "agua",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "XI'AN · CHINA",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

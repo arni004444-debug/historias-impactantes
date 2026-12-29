@@ -1,0 +1,240 @@
+{
+ "story_id": "terracota",
+ "title": "El ejército bajo tierra",
+ "subtitle": "CHINA · 1974",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A, seguir excavando entre los soldados.",
+   "vscene": {
+    "scene": "tcpit",
+    "actors": [],
+    "opts": {
+     "dust": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "excavando"
+    }
+   ]
+  },
+  {
+   "text": "Los soldados están en largos pasillos, separados por muros de tierra.",
+   "vscene": {
+    "scene": "tcpit",
+    "actors": [],
+    "opts": {
+     "dust": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true
+  },
+  {
+   "text": "Hay arqueros arrodillados, generales, y soldados con armas de bronce de verdad.",
+   "vscene": {
+    "scene": "tcsoldier",
+    "actors": [],
+    "opts": {
+     "weapon": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "verdad",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Y al limpiar uno, ves algo que nadie esperaba. Está pintado. Rojo, verde, azul.",
+   "vscene": {
+    "scene": "tcsoldier",
+    "actors": [],
+    "opts": {
+     "paint": 1.0
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "pintado"
+    }
+   ]
+  },
+  {
+   "text": "Pero en cuanto le da el aire, la pintura se seca y se cae en pocos minutos.",
+   "vscene": {
+    "scene": "tcsoldier",
+    "actors": [],
+    "opts": {
+     "fade": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "aire"
+    }
+   ]
+  },
+  {
+   "text": "Hay que parar y pensar cómo protegerlos.",
+   "vscene": {
+    "scene": "tcpit",
+    "actors": [
+     {
+      "name": "farmer70",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "dolly_out",
+   "caption_y": 1720
+  },
+  {
+   "text": "Pronto se descubre de quién era el ejército. De Qin Shi Huang, el primer emperador de China.",
+   "vscene": {
+    "scene": "tcscroll",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "emperador"
+    }
+   ]
+  },
+  {
+   "text": "Lo mandó hacer para que lo protegiera después de su muerte.",
+   "vscene": {
+    "scene": "tcpit",
+    "actors": [],
+    "opts": {
+     "hall": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true
+  },
+  {
+   "text": "Hay unos ocho mil soldados, con caballos y carros de guerra.",
+   "vscene": {
+    "scene": "tcpit",
+    "actors": [],
+    "opts": {
+     "hall": true,
+     "dust": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "ocho"
+    }
+   ],
+   "seed": 502
+  },
+  {
+   "text": "Y a poco más de un kilómetro está la tumba del emperador. Una colina hecha a mano, que nunca se ha abierto.",
+   "vscene": {
+    "scene": "tcmound",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "abierto",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Un historiador antiguo escribió que dentro había un palacio, con ríos de mercurio y trampas preparadas para disparar.",
+   "vscene": {
+    "scene": "tctomb",
+    "actors": [],
+    "opts": {
+     "crossbows": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "trampas"
+    }
+   ]
+  },
+  {
+   "text": "Y ahora, ¿qué haces?",
+   "seed": 92,
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "tcmound",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: pides que abran la tumba.",
+   "end": true,
+   "cards": "A",
+   "seed": 501
+  },
+  {
+   "text": "O la B: la estudias sin tocarla.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Pides abrir la tumba",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "La estudias sin tocarla",
+  "image": "cards/b.png"
+ }
+}

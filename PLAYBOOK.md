@@ -138,3 +138,6 @@ decide la Parte N+1" + hashtags (#historias #misterio #terror #historiasdemiedo 
 ## Nazca (nazca) — dic 2026
 - Escenas NZ: nzdesert (line, sunset, stakes, pots, broom, walk), nzair (fig=hummingbird/monkey/spider, all, reveal, ai, nlines, ntrap, shadow), nzplane (usar dolly_in, no truck), nzmap (grow). Personaje nuevo "historian" (años 40).
 - No correr qa.py mientras narra otra parte: el kernel mata procesos por memoria.
+
+## Terracota (terracota) — dic 2026
+- Escenas TC: tcfield (well, head, arrows), tcpit (paint, fade, hall, dust, archer), tcsoldier (paint, fade, weapon), tcmound (scan, mercury, night), tctomb (crossbows), tcscroll. Helper `_tcsoldier()` y `_farmer70()`; personaje "farmer70".

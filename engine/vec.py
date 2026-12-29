@@ -350,6 +350,8 @@ CHAR = {
                         skin=hexc("f0c8a8"), skin2=hexc("d0a080"), age=0.35),
     "historian": dict(coat=hexc("6e5a40"), coat2=hexc("4a3a28"), cap=hexc("3a3026"), hair=hexc("4a3a2a"), beard=None, moustache=hexc("4a3a2a"),
                       stubble=False, skin=hexc("ecc0a0"), skin2=hexc("cc9878"), age=0.45),
+    "farmer70": dict(coat=hexc("3a5a8a"), coat2=hexc("2a4268"), cap=hexc("2a3a5a"), hair=hexc("1a1a1a"), beard=None, moustache=None,
+                      stubble=False, skin=hexc("e0b088"), skin2=hexc("c09068"), age=0.4),
     "captain": dict(coat=hexc("1b2850"), coat2=hexc("121a36"), cap=hexc("f2f2ee"), capband=hexc("161c2c"), hair=hexc("e6e6e6"),
                     beard=hexc("ececea"), stubble=False, skin=hexc("e6b38e"), skin2=hexc("c48a68"), age=0.7, gold=True),
 }
@@ -7141,6 +7143,510 @@ SCENES_NZ = {"nzair": sc_nzair, "nzdesert": sc_nzdesert, "nzplane": sc_nzplane, 
 
 
 
+
+# ------------------------------------------------------------------ Guerreros de terracota (China)
+TC_CLAY = (hexc("b8a48a"), hexc("8e7a62"), hexc("5e4e3e"))
+
+
+def _tcsoldier(ctx, x, base, h, t=0.0, paint=0.0, kneel=False, k=0, light=1.0, detail=True):
+    """A life-size terracotta warrior standing on (x, base), height h, facing the viewer."""
+    c0, c1, c2 = TC_CLAY
+    c0 = mix(c2, c0, light)
+    c1 = mix(c2, c1, light)
+    u = h / 100.0
+    face_tints = (hexc("c8a890"), hexc("bca088"), hexc("c4a48c"))
+    col_robe = mix(c1, hexc("2a6a4a") if k % 2 else hexc("7a2a3a"), paint)
+    col_armor = mix(c0, hexc("3a2a2a"), paint * 0.8)
+    col_trim = mix(c1, hexc("d0a040"), paint)
+    col_skin = mix(face_tints[k % 3], hexc("e8b898"), paint * 0.7)
+    col_pants = mix(c1, hexc("3a5a9a"), paint)
+    ctx.save()
+    ctx.translate(x, base)
+    if kneel:
+        ctx.translate(0, 0)
+        ctx.scale(1, 0.72)
+    # legs / boots
+    for s_ in (-1, 1):
+        rrect(ctx, s_ * 7 * u - 6 * u, -32 * u, 12 * u, 32 * u, 3 * u)
+        fill(ctx, col_pants)
+        rrect(ctx, s_ * 7 * u - 7 * u, -6 * u, 14 * u, 6 * u, 2 * u)
+        fill(ctx, mix(c2, hexc("2a1e18"), paint))
+    # robe skirt
+    poly(ctx, [(-17 * u, -62 * u), (17 * u, -62 * u), (20 * u, -30 * u), (-20 * u, -30 * u)])
+    fill(ctx, col_robe)
+    # armour vest of small plates
+    rrect(ctx, -16 * u, -80 * u, 32 * u, 26 * u, 4 * u)
+    fill(ctx, col_armor)
+    if detail:
+        for r in range(4):
+            for c in range(5):
+                ctx.rectangle(-14 * u + c * 5.8 * u, -78 * u + r * 6 * u, 4.6 * u, 4.6 * u)
+                fill(ctx, (*col_trim[:3], 0.45 if paint < 0.5 else 0.9))
+    # arms
+    for s_ in (-1, 1):
+        ctx.set_line_width(8 * u)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_source_rgba(*col_robe[:3], 1)
+        ctx.move_to(s_ * 15 * u, -76 * u)
+        if s_ < 0:
+            ctx.line_to(-19 * u, -56 * u)
+            ctx.line_to(-12 * u, -50 * u)
+        else:
+            ctx.line_to(19 * u, -60 * u)
+            ctx.line_to(17 * u, -48 * u)
+        ctx.stroke()
+        ellipse(ctx, (-11 if s_ < 0 else 17) * u, (-49 if s_ < 0 else -47) * u, 3 * u, 3 * u)
+        fill(ctx, col_skin)
+    # neck + head with top-knot
+    ctx.rectangle(-4 * u, -86 * u, 8 * u, 7 * u)
+    fill(ctx, col_skin)
+    ellipse(ctx, 0, -93 * u, 8.5 * u, 10 * u)
+    fill(ctx, col_skin)
+    ellipse(ctx, 4 * u, -103 * u, 5 * u, 4 * u)
+    fill(ctx, mix(c2, hexc("1a1410"), max(paint, 0.4)))
+    ctx.arc(0, -96 * u, 8.6 * u, math.pi, TAU)
+    fill(ctx, mix(c2, hexc("1a1410"), max(paint, 0.4)))
+    if detail and h > 60:
+        # calm, individual face: brows, almond eyes, nose, upturned moustache, ears
+        lw = max(1.0, 1.0 * u)
+        ctx.set_source_rgba(0.22, 0.15, 0.1, 0.85)
+        for s_ in (-1, 1):
+            ellipse(ctx, s_ * 8.6 * u, -92 * u, 1.6 * u, 3 * u)
+            fill(ctx, mix(col_skin, (0, 0, 0, 1), 0.15))
+            ctx.move_to(s_ * 1.8 * u, -97.5 * u)
+            ctx.line_to(s_ * 6 * u, -98.3 * u - (k % 3) * 0.3 * u)
+            ctx.set_line_width(lw * 1.3)
+            ctx.set_source_rgba(0.22, 0.15, 0.1, 0.9)
+            ctx.stroke()
+            ellipse(ctx, s_ * 3.8 * u, -95 * u, 1.7 * u, 0.8 * u)
+            fill(ctx, (0.18, 0.12, 0.08, 0.9))
+        ctx.move_to(0, -95 * u)
+        ctx.line_to(-0.8 * u, -90.5 * u)
+        ctx.line_to(0.8 * u, -90.3 * u)
+        ctx.set_line_width(lw * 0.8)
+        ctx.set_source_rgba(0.3, 0.2, 0.14, 0.6)
+        ctx.stroke()
+        for s_ in (-1, 1):
+            ctx.move_to(0, -89.2 * u)
+            ctx.curve_to(s_ * 1.5 * u, -89.5 * u, s_ * 2.8 * u, -89.5 * u, s_ * 3.4 * u, -90.4 * u + (k % 2) * 0.3 * u)
+        ctx.set_line_width(lw * 0.8)
+        ctx.set_source_rgba(0.2, 0.14, 0.1, 0.9)
+        ctx.stroke()
+        ctx.move_to(-2 * u, -87 * u)
+        ctx.line_to(2 * u, -87 * u)
+        ctx.set_line_width(lw * 0.8)
+        ctx.stroke()
+    ctx.restore()
+
+
+def sc_tcfield(ctx, t, o):
+    hor = 0.4
+    sky(ctx, hexc("6a8ab4"), hexc("e8dcc0"), H * hor)
+    # Mount Li in the distance
+    ctx.move_to(-40, H * hor)
+    for j in range(10):
+        ctx.line_to(-40 + j * (W + 80) / 9, H * hor - 70 - 120 * abs(math.sin(j * 0.9 + 0.5)))
+    ctx.line_to(W + 40, H * hor + 20)
+    ctx.close_path()
+    fill(ctx, hexc("7a8a90"))
+    ctx.rectangle(-20, H * hor, W + 40, H)
+    fill(ctx, lin(0, H * hor, 0, H, [(0, hexc("c8aa78")), (1, hexc("8a6a42"))]))
+    # cracked dry earth (drought)
+    rnd = np.random.default_rng(7)
+    for k in range(70):
+        x, y = rnd.random() * W, H * (hor + 0.05 + rnd.random() ** 0.8 * 0.55)
+        ctx.move_to(x, y)
+        for j in range(3):
+            x += rnd.normal(0, 30)
+            y += rnd.normal(0, 8)
+            ctx.line_to(x, y)
+        ctx.set_line_width(2)
+        ctx.set_source_rgba(0.35, 0.25, 0.15, 0.45)
+        ctx.stroke()
+    # persimmon trees with orange fruit
+    for k, tx in enumerate((0.1, 0.84)):
+        X, Y = W * tx, H * (hor + 0.08)
+        ctx.set_line_width(14)
+        ctx.set_source_rgba(0.3, 0.2, 0.14, 1)
+        ctx.move_to(X, Y + 30)
+        ctx.line_to(X + 6, Y - 90)
+        ctx.stroke()
+        for j in range(7):
+            ellipse(ctx, X + 60 * math.cos(j * 0.9) + 4 * math.sin(t + j), Y - 120 + 30 * math.sin(j * 1.7), 50, 36)
+            fill(ctx, hexc("5a7a3a"))
+        for j in range(9):
+            ctx.arc(X + 70 * math.cos(j * 1.3), Y - 120 + 40 * math.sin(j * 2.1), 8, 0, TAU)
+            fill(ctx, hexc("f08a2a"))
+    if o.get("well", True):
+        # the well being dug: round shaft with a wooden windlass and a rope bucket going up and down
+        cx, cy = W * 0.5, H * 0.72
+        ellipse(ctx, cx, cy, 210, 60)
+        fill(ctx, hexc("2a1a10"))
+        ellipse(ctx, cx, cy + 6, 180, 44)
+        fill(ctx, hexc("140c06"))
+        for s_ in (-1, 1):
+            ctx.set_line_width(14)
+            ctx.set_source_rgba(0.45, 0.32, 0.2, 1)
+            ctx.move_to(cx + s_ * 200, cy + 10)
+            ctx.line_to(cx + s_ * 130, cy - 230)
+            ctx.stroke()
+        ctx.set_line_width(16)
+        ctx.move_to(cx - 140, cy - 220)
+        ctx.line_to(cx + 140, cy - 220)
+        ctx.stroke()
+        ph = 0.5 + 0.5 * math.sin(t * 1.2)
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(0.85, 0.75, 0.5, 1)
+        ctx.move_to(cx, cy - 220)
+        ctx.line_to(cx, cy - 40 - ph * 120)
+        ctx.stroke()
+        rrect(ctx, cx - 30, cy - 70 - ph * 120, 60, 50, 8)
+        fill(ctx, hexc("6a4a2a"))
+        # crank handle turning
+        a = t * 2.4
+        ctx.set_line_width(8)
+        ctx.set_source_rgba(0.3, 0.2, 0.12, 1)
+        ctx.move_to(cx + 140, cy - 220)
+        ctx.line_to(cx + 140 + 40 * math.cos(a), cy - 220 + 40 * math.sin(a))
+        ctx.stroke()
+        # heaps of dug soil
+        for s_ in (-1, 1):
+            ctx.move_to(cx + s_ * 230, cy + 40)
+            ctx.curve_to(cx + s_ * 280, cy - 70, cx + s_ * 380, cy - 60, cx + s_ * 430, cy + 50)
+            ctx.close_path()
+            fill(ctx, hexc("a86a42"))
+        # farmers (adults, 1970s jackets) working at the well
+        _farmer70(ctx, cx + 260, cy + 120, 1.0, t, 0, pull=True)
+        _farmer70(ctx, cx - 300, cy + 140, 1.05, t, 1, pull=False)
+    if o.get("head"):
+        # a terracotta head and broken pieces just brought up, lying on the soil
+        hx, hy = W * 0.5, H * 0.88
+        ellipse(ctx, hx, hy + 30, 220, 30)
+        fill(ctx, (0, 0, 0, 0.25))
+        _tcsoldier(ctx, hx, hy + 1338, 1600, t, detail=True, k=2)
+        ctx.rectangle(0, hy + 20, W, H)
+        fill(ctx, lin(0, hy, 0, H, [(0, hexc("9a6a42")), (1, hexc("6a4a2a"))]))
+        for j in range(6):
+            ctx.save()
+            ctx.translate(W * (0.2 + j * 0.12), hy + 60 + (j % 2) * 30)
+            ctx.rotate(j)
+            poly(ctx, [(-40, -10), (10, -30), (44, 4), (0, 26), (-30, 16)])
+            fill(ctx, TC_CLAY[1])
+            ctx.restore()
+        glow(ctx, hx, hy - 120, 200, (1, 0.95, 0.8), 0.12 + 0.06 * math.sin(t * 2))
+    if o.get("arrows"):
+        for j in range(10):
+            x, y = W * (0.25 + (j * 0.07) % 0.5), H * (0.84 + (j % 3) * 0.04)
+            ctx.save()
+            ctx.translate(x, y)
+            ctx.rotate(-0.4 + j * 0.3)
+            poly(ctx, [(0, -24), (8, 0), (0, 6), (-8, 0)])
+            fill(ctx, hexc("4a7a6a"))
+            ctx.rectangle(-2, 6, 4, 30)
+            fill(ctx, hexc("3a5a4a"))
+            ctx.restore()
+            if math.sin(t * 3 + j * 1.7) > 0.9:
+                glow(ctx, x, y - 10, 30, (0.8, 1, 0.9), 0.7)
+
+
+def _farmer70(ctx, x, y, s, t, k, pull=True):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    sw = math.sin(t * 2.4 + k)
+    ctx.rotate(0.06 * sw)
+    for dx in (-18, 6):
+        rrect(ctx, dx, -80, 16, 80, 6)
+        fill(ctx, hexc("2a2a30"))
+    rrect(ctx, -32, -200, 64, 128, 16)
+    fill(ctx, hexc("3a5a8a") if k % 2 == 0 else hexc("4a5a4a"))
+    for j in range(4):
+        ctx.arc(0, -186 + j * 28, 3, 0, TAU)
+        fill(ctx, hexc("1a1a1a"))
+    ellipse(ctx, 0, -226, 24, 27)
+    fill(ctx, hexc("d8a880"))
+    ctx.arc(0, -232, 25, math.pi, TAU)
+    fill(ctx, hexc("2a3a5a") if k % 2 == 0 else hexc("1a1a1a"))
+    ctx.rectangle(-28, -236, 60, 8)
+    fill(ctx, hexc("2a3a5a") if k % 2 == 0 else hexc("1a1a1a"))
+    ctx.set_line_width(14)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_source_rgba(*(hexc("3a5a8a") if k % 2 == 0 else hexc("4a5a4a"))[:3], 1)
+    if pull:
+        ctx.move_to(-26, -180)
+        ctx.line_to(-70, -160 - 30 * sw)
+        ctx.move_to(26, -180)
+        ctx.line_to(-60, -150 - 30 * sw)
+        ctx.stroke()
+    else:
+        # digging with a hoe
+        ctx.move_to(20, -180)
+        ctx.line_to(60, -120 + 20 * sw)
+        ctx.stroke()
+        ctx.set_line_width(7)
+        ctx.set_source_rgba(0.45, 0.32, 0.2, 1)
+        ctx.move_to(60, -120 + 20 * sw)
+        ctx.line_to(110, 0)
+        ctx.stroke()
+        poly(ctx, [(100, -6), (140, 4), (110, 14)])
+        fill(ctx, hexc("5a5a5a"))
+    ctx.restore()
+
+
+def sc_tcpit(ctx, t, o):
+    """Oblique view down into the long pit: earth walls separating corridors, rows of warriors to the horizon."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("3a2c22")), (1, hexc("6a5440"))]))
+    # roof girders of the museum hall
+    if o.get("hall"):
+        for k in range(8):
+            ctx.move_to(-40, H * 0.02 + k * 34)
+            ctx.line_to(W + 40, H * 0.04 + k * 30)
+            ctx.set_line_width(6)
+            ctx.set_source_rgba(0.55, 0.5, 0.45, 0.6)
+            ctx.stroke()
+    vx, vy = W * 0.5, H * 0.18
+    ncor = 5
+    paint = o.get("paint", 0.0)
+    if o.get("fade"):
+        paint = max(0.0, 1.0 - t * 0.22)
+    rows = 9
+    for r in range(rows, -1, -1):
+        f = (r + 1) / (rows + 1)
+        y = vy + (H * 1.02 - vy) * (1 - f) ** 1.6 * 1.0
+        sc = (y - vy) / (H - vy)
+        if sc <= 0.02:
+            continue
+        # earth wall ridges between corridors
+        for c in range(ncor + 1):
+            xw = vx + (c - ncor / 2) * (W * 0.34) * sc * 1.3
+            ctx.rectangle(xw - 26 * sc, y - 120 * sc, 52 * sc, 120 * sc)
+            fill(ctx, mix(hexc("5a4632"), hexc("8a6a4a"), sc))
+        for c in range(ncor):
+            for j in range(2):
+                xs = vx + (c - ncor / 2 + 0.33 + j * 0.34) * (W * 0.34) * sc * 1.3
+                if -100 < xs < W + 100:
+                    kk = r * 7 + c * 3 + j
+                    _tcsoldier(ctx, xs, y, 230 * sc, t, paint=paint, k=kk, light=0.65 + 0.35 * sc,
+                               kneel=(o.get("archer") and r == 1 and c == 2 and j == 0), detail=sc > 0.25)
+    if o.get("dust"):
+        for k in range(26):
+            x = (k * 151 + t * 22 * (1 + k % 3)) % W
+            y = (k * 233 + math.sin(t + k) * 40) % H
+            ctx.arc(x, y, 2 + k % 3, 0, TAU)
+            fill(ctx, (1, 0.92, 0.75, 0.3))
+    if o.get("flash"):
+        glow(ctx, W * 0.7, H * 0.6, 260, (1, 1, 1), 0.4 * max(0.0, math.sin(t * 3)) ** 8)
+
+
+def sc_tcsoldier(ctx, t, o):
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("2a2018")), (1, hexc("4a3a2c"))]))
+    for k in range(6):
+        y = H * (0.1 + k * 0.15)
+        ctx.move_to(-20, y)
+        for j in range(12):
+            ctx.line_to(-20 + j * (W + 40) / 11, y + 10 * math.sin(j * 1.2 + k))
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(0.9, 0.75, 0.5, 0.07)
+        ctx.stroke()
+    paint = o.get("paint", 0.0)
+    if o.get("fade"):
+        paint = max(0.0, 1.0 - t * 0.25)
+    # neighbours behind, slightly blurred by darkness
+    for k, x in enumerate((0.12, 0.88)):
+        _tcsoldier(ctx, W * x, H * 0.92, H * 0.6, t, paint=paint * 0.6, k=k + 4, light=0.55)
+    _tcsoldier(ctx, W * 0.5, H * 1.45, H * 1.15, t, paint=paint, k=o.get("k", 1), kneel=o.get("kneel", False))
+    if o.get("weapon"):
+        # bronze sword / crossbow trigger glinting
+        ctx.save()
+        ctx.translate(W * 0.75, H * 0.55)
+        ctx.rotate(-0.5)
+        rrect(ctx, -10, -320, 20, 380, 6)
+        fill(ctx, hexc("8a7a3a"))
+        poly(ctx, [(-10, -320), (10, -320), (0, -370)])
+        fill(ctx, hexc("b0a050"))
+        ctx.rectangle(-40, 40, 80, 14)
+        fill(ctx, hexc("6a5a2a"))
+        ctx.restore()
+        ph = (t * 0.6) % 1.0
+        glow(ctx, W * 0.75 + 140 - ph * 250, H * 0.55 - 260 + ph * 300, 50, (1, 1, 0.85), 0.8 * math.sin(ph * math.pi))
+    # dust in torchlight
+    for k in range(24):
+        x = (k * 131 + t * 16 * (1 + k % 3)) % W
+        y = (k * 211 + math.sin(t * 0.7 + k) * 40) % H
+        ctx.arc(x, y, 2 + k % 3, 0, TAU)
+        fill(ctx, (1, 0.9, 0.7, 0.22))
+
+
+def sc_tcmound(ctx, t, o):
+    hor = 0.55
+    if o.get("night"):
+        sky(ctx, hexc("0a1028"), hexc("2a2a4a"), H * hor)
+        _stars(ctx, t, n=140, ymax=0.45)
+    else:
+        sky(ctx, hexc("5a80b0"), hexc("e4d8c0"), H * hor)
+        clouds(ctx, t, 300, 4, (1, 1, 1, 0.6), 10, 0.9, 41.0)
+    # the burial mound: a flattened, tree-covered pyramid
+    ctx.move_to(W * 0.02, H * hor + 30)
+    ctx.line_to(W * 0.3, H * hor - 260)
+    ctx.line_to(W * 0.7, H * hor - 260)
+    ctx.line_to(W * 0.98, H * hor + 30)
+    ctx.close_path()
+    fill(ctx, lin(0, H * hor - 260, 0, H * hor, [(0, hexc("4a6a3a") if not o.get("night") else hexc("1a2a1c")), (1, hexc("3a5030") if not o.get("night") else hexc("101a12"))]))
+    rnd = np.random.default_rng(14)
+    for k in range(120):
+        f = rnd.random()
+        yy = H * hor - 250 + f * 270
+        half = W * (0.2 + 0.28 * f)
+        xx = W * 0.5 + (rnd.random() * 2 - 1) * half
+        ellipse(ctx, xx + 2 * math.sin(t + k), yy, 14, 20)
+        fill(ctx, (hexc("2e4a26") if not o.get("night") else hexc("0c160e")))
+    ctx.rectangle(-20, H * hor + 20, W + 40, H)
+    fill(ctx, lin(0, H * hor, 0, H, [(0, hexc("b49a6a") if not o.get("night") else hexc("2a2622")), (1, hexc("7a5e3a") if not o.get("night") else hexc("141210"))]))
+    if o.get("scan"):
+        # cut-away: the buried chamber outlined below the mound, scanner waves descending
+        poly(ctx, [(W * 0.32, H * 0.72), (W * 0.68, H * 0.72), (W * 0.64, H * 0.86), (W * 0.36, H * 0.86)])
+        ctx.set_line_width(5)
+        ctx.set_source_rgba(0.4, 0.95, 1, 0.5 + 0.3 * math.sin(t * 3))
+        ctx.stroke()
+        ctx.rectangle(W * 0.44, H * 0.75, W * 0.12, H * 0.07)
+        ctx.stroke()
+        for k in range(4):
+            ph = (t * 0.7 + k / 4) % 1.0
+            ellipse(ctx, W * 0.5, H * hor + ph * H * 0.32, 80 + ph * 300, 20 + ph * 50)
+            ctx.set_line_width(3)
+            ctx.set_source_rgba(0.4, 0.95, 1, 0.6 * (1 - ph))
+            ctx.stroke()
+    if o.get("mercury"):
+        # soil samples with a meter showing high readings
+        rrect(ctx, W * 0.6, H * 0.76, 300, 180, 14)
+        fill(ctx, hexc("2a2e34"))
+        rrect(ctx, W * 0.6 + 20, H * 0.76 + 20, 260, 90, 6)
+        fill(ctx, hexc("0a1a10"))
+        v = min(1.0, t * 0.4)
+        _text(ctx, "Hg", W * 0.6 + 34, H * 0.76 + 84, 54, (0.4, 1, 0.6, 1), font="DejaVu Sans", bold=True)
+        ctx.rectangle(W * 0.6 + 120, H * 0.76 + 46, 140 * v, 30)
+        fill(ctx, (1, 0.35 + 0.3 * (1 - v), 0.2, 1))
+        _farmer70(ctx, W * 0.42, H * 0.98, 1.0, t, 2, pull=False)
+    # a path with visitors walking toward the mound (small, adults)
+    for k in range(5):
+        ph = (t * 0.04 + k * 0.2) % 1.0
+        x = W * (0.1 + ph * 0.25)
+        y = H * (0.95 - ph * 0.3)
+        s = 0.5 - ph * 0.3
+        rrect(ctx, x - 16 * s, y - 90 * s, 32 * s, 90 * s, 10 * s)
+        fill(ctx, hexc("3a4a6a") if k % 2 else hexc("6a3a3a"))
+        ellipse(ctx, x, y - 104 * s, 13 * s, 15 * s)
+        fill(ctx, hexc("d8a880"))
+
+
+def sc_tctomb(ctx, t, o):
+    """Imagined interior of the emperor's tomb, as the ancient chronicle described it."""
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("0a0a1a")), (1, hexc("1a1410"))]))
+    # ceiling with pearls as stars
+    for k in range(120):
+        x, y = (k * 97) % W, (k * 61) % int(H * 0.3)
+        tw = 0.5 + 0.5 * math.sin(t * 2 + k)
+        ctx.arc(x, y, 2 + tw * 2, 0, TAU)
+        fill(ctx, (1, 0.95, 0.85, 0.4 + 0.5 * tw))
+    # palace hall silhouettes
+    for k in range(5):
+        x = W * (0.1 + k * 0.2)
+        rrect(ctx, x - 40, H * 0.32, 80, H * 0.35, 6)
+        fill(ctx, hexc("4a2a1a"))
+        poly(ctx, [(x - 90, H * 0.34), (x, H * 0.27), (x + 90, H * 0.34)])
+        fill(ctx, hexc("6a3a1a"))
+    glow(ctx, W * 0.5, H * 0.45, 500, hexc("ffb060"), 0.22 + 0.05 * math.sin(t * 9))
+    # rivers of mercury: shimmering silver bands
+    for k in range(3):
+        y0 = H * (0.7 + k * 0.08)
+        ctx.move_to(-20, y0)
+        for j in range(30):
+            x = -20 + j * (W + 40) / 29
+            ctx.line_to(x, y0 + 14 * math.sin(j * 0.6 + t * 1.5 + k))
+        ctx.line_to(W + 20, y0 + 60)
+        ctx.line_to(-20, y0 + 60)
+        ctx.close_path()
+        fill(ctx, lin(0, y0 - 14, 0, y0 + 60, [(0, hexc("e8eef4")), (0.4, hexc("9aa4b0")), (1, hexc("4a5460"))]))
+        for j in range(8):
+            ph = (t * 0.3 + j / 8 + k * 0.1) % 1.0
+            glow(ctx, ph * W, y0 + 10, 30, (1, 1, 1), 0.6)
+    if o.get("crossbows"):
+        # crossbows set as traps, aimed at the entrance
+        for k in range(4):
+            x, y = W * (0.12 + k * 0.25), H * 0.6
+            ctx.save()
+            ctx.translate(x, y)
+            rrect(ctx, -60, -6, 120, 12, 4)
+            fill(ctx, hexc("5a3a1a"))
+            ctx.move_to(-30, -50)
+            ctx.curve_to(10, -40, 10, 40, -30, 50)
+            ctx.set_line_width(8)
+            ctx.set_source_rgba(0.35, 0.25, 0.12, 1)
+            ctx.stroke()
+            poly(ctx, [(60, 0), (90, -8), (90, 8)])
+            fill(ctx, hexc("8a7a3a"))
+            ctx.restore()
+
+
+def sc_tcscroll(ctx, t, o):
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("1a1008")), (1, hexc("0a0604"))]))
+    fl = 0.85 + 0.1 * math.sin(t * 9)
+    glow(ctx, W * 0.22, H * 0.46, 600, hexc("ffb050"), 0.35 * fl)
+    # oil lamp
+    ellipse(ctx, W * 0.22, H * 0.52, 60, 20)
+    fill(ctx, hexc("6a4a2a"))
+    ctx.move_to(W * 0.22 - 10, H * 0.5)
+    ctx.curve_to(W * 0.22 - 14, H * 0.47, W * 0.22 + 4 * math.sin(t * 6), H * 0.45, W * 0.22, H * 0.44)
+    ctx.curve_to(W * 0.22 + 14, H * 0.47, W * 0.22 + 10, H * 0.49, W * 0.22 + 10, H * 0.5)
+    fill(ctx, (1, 0.7, 0.3, 0.95))
+    # bamboo-slip book unrolled on the table
+    ctx.rectangle(0, H * 0.55, W, H)
+    fill(ctx, hexc("3a2414"))
+    n = 16
+    for k in range(n):
+        x = W * 0.18 + k * (W * 0.7 / n)
+        ctx.rectangle(x, H * 0.58, W * 0.7 / n - 6, H * 0.3)
+        fill(ctx, mix(hexc("d8c088"), hexc("b8a068"), (k % 3) / 3))
+        # columns of characters (abstract strokes), appear one by one
+        shown = int(t * 3) % (n + 6)
+        if k < shown:
+            for j in range(9):
+                yy = H * 0.6 + j * 34
+                ctx.move_to(x + 8, yy + (j % 2) * 4)
+                ctx.line_to(x + W * 0.7 / n - 16, yy + 6)
+                ctx.move_to(x + 16, yy - 6)
+                ctx.line_to(x + 14 + (j % 3) * 4, yy + 14)
+                ctx.set_line_width(3)
+                ctx.set_source_rgba(0.12, 0.08, 0.05, 0.85)
+                ctx.stroke()
+    # brush held by a hand
+    bx, by = W * 0.72 + 30 * math.sin(t * 1.4), H * 0.62 + 20 * math.cos(t * 2.2)
+    ctx.set_line_width(12)
+    ctx.set_source_rgba(0.55, 0.4, 0.2, 1)
+    ctx.move_to(bx, by)
+    ctx.line_to(bx + 120, by - 200)
+    ctx.stroke()
+    poly(ctx, [(bx - 6, by - 4), (bx + 6, by + 4), (bx - 4, by + 26)])
+    fill(ctx, hexc("1a1a1a"))
+    ellipse(ctx, bx + 130, by - 220, 50, 36)
+    fill(ctx, hexc("d8a880"))
+    ctx.set_line_width(70)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_source_rgba(*hexc("7a2a2a")[:3], 1)
+    ctx.move_to(bx + 160, by - 230)
+    ctx.line_to(W + 100, by - 400)
+    ctx.stroke()
+
+
+SCENES_TC = {"tcfield": sc_tcfield, "tcpit": sc_tcpit, "tcsoldier": sc_tcsoldier, "tcmound": sc_tcmound,
+             "tctomb": sc_tctomb, "tcscroll": sc_tcscroll}
+
+
+
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
 SCENES.update(SCENES_P2)
@@ -7156,6 +7662,7 @@ SCENES.update(SCENES_WW)
 SCENES.update(SCENES_RN)
 SCENES.update(SCENES_GT)
 SCENES.update(SCENES_NZ)
+SCENES.update(SCENES_TC)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

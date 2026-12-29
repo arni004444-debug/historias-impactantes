@@ -1,0 +1,1269 @@
+{
+ "beats": [
+  {
+   "i": 0,
+   "s": 0.0,
+   "speech_end": 4.168,
+   "e": 4.348
+  },
+  {
+   "i": 1,
+   "s": 4.348,
+   "speech_end": 7.557,
+   "e": 7.737
+  },
+  {
+   "i": 2,
+   "s": 7.737,
+   "speech_end": 12.102,
+   "e": 12.282
+  },
+  {
+   "i": 3,
+   "s": 12.282,
+   "speech_end": 16.104,
+   "e": 16.284
+  },
+  {
+   "i": 4,
+   "s": 16.284,
+   "speech_end": 21.546,
+   "e": 21.726
+  },
+  {
+   "i": 5,
+   "s": 21.726,
+   "speech_end": 26.495,
+   "e": 26.675
+  },
+  {
+   "i": 6,
+   "s": 26.675,
+   "speech_end": 32.814,
+   "e": 32.994
+  },
+  {
+   "i": 7,
+   "s": 32.994,
+   "speech_end": 37.37,
+   "e": 37.55
+  },
+  {
+   "i": 8,
+   "s": 37.55,
+   "speech_end": 42.122,
+   "e": 42.302
+  },
+  {
+   "i": 9,
+   "s": 42.302,
+   "speech_end": 48.419,
+   "e": 48.599
+  },
+  {
+   "i": 10,
+   "s": 48.599,
+   "speech_end": 52.985,
+   "e": 53.165
+  },
+  {
+   "i": 11,
+   "s": 53.165,
+   "speech_end": 57.161,
+   "e": 57.341
+  },
+  {
+   "i": 12,
+   "s": 57.341,
+   "speech_end": 59.148,
+   "e": 59.328
+  }
+ ],
+ "words": [
+  {
+   "w": "En",
+   "s": 0.0,
+   "e": 0.09,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "el",
+   "s": 0.09,
+   "e": 0.21,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "vídeo",
+   "s": 0.21,
+   "e": 0.41,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "anterior",
+   "s": 0.41,
+   "e": 0.89,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "elegisteis",
+   "s": 0.89,
+   "e": 1.71,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "la",
+   "s": 1.71,
+   "e": 1.81,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "opción",
+   "s": 1.81,
+   "e": 2.13,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "B,",
+   "s": 2.13,
+   "e": 2.37,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "estudiar",
+   "s": 2.55,
+   "e": 2.97,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "la",
+   "s": 2.97,
+   "e": 3.07,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "tumba",
+   "s": 3.07,
+   "e": 3.33,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "sin",
+   "s": 3.33,
+   "e": 3.53,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "tocarla.",
+   "s": 3.53,
+   "e": 4.07,
+   "beat": 0,
+   "voice": "narrator"
+  },
+  {
+   "w": "Usas",
+   "s": 4.348,
+   "e": 4.617,
+   "beat": 1,
+   "voice": "narrator"
+  },
+  {
+   "w": "aparatos",
+   "s": 4.617,
+   "e": 5.157,
+   "beat": 1,
+   "voice": "narrator"
+  },
+  {
+   "w": "que",
+   "s": 5.157,
+   "e": 5.257,
+   "beat": 1,
+   "voice": "narrator"
+  },
+  {
+   "w": "miran",
+   "s": 5.257,
+   "e": 5.537,
+   "beat": 1,
+   "voice": "narrator"
+  },
+  {
+   "w": "bajo",
+   "s": 5.537,
+   "e": 5.677,
+   "beat": 1,
+   "voice": "narrator"
+  },
+  {
+   "w": "tierra,",
+   "s": 5.677,
+   "e": 6.117,
+   "beat": 1,
+   "voice": "narrator"
+  },
+  {
+   "w": "como",
+   "s": 6.297,
+   "e": 6.497,
+   "beat": 1,
+   "voice": "narrator"
+  },
+  {
+   "w": "una",
+   "s": 6.497,
+   "e": 6.677,
+   "beat": 1,
+   "voice": "narrator"
+  },
+  {
+   "w": "radiografía.",
+   "s": 6.677,
+   "e": 7.397,
+   "beat": 1,
+   "voice": "narrator"
+  },
+  {
+   "w": "Y",
+   "s": 7.737,
+   "e": 7.822,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "descubres",
+   "s": 7.822,
+   "e": 8.342,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "que",
+   "s": 8.342,
+   "e": 8.522,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "debajo",
+   "s": 8.522,
+   "e": 8.862,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "de",
+   "s": 8.862,
+   "e": 8.962,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "la",
+   "s": 8.962,
+   "e": 9.082,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "colina",
+   "s": 9.082,
+   "e": 9.502,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "hay",
+   "s": 9.502,
+   "e": 9.702,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "una",
+   "s": 9.702,
+   "e": 9.822,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "enorme",
+   "s": 9.822,
+   "e": 10.082,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "cámara,",
+   "s": 10.082,
+   "e": 10.622,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "rodeada",
+   "s": 10.842,
+   "e": 11.282,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "de",
+   "s": 11.282,
+   "e": 11.482,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "muros.",
+   "s": 11.482,
+   "e": 11.942,
+   "beat": 2,
+   "voice": "narrator"
+  },
+  {
+   "w": "Después",
+   "s": 12.282,
+   "e": 12.609,
+   "beat": 3,
+   "voice": "narrator"
+  },
+  {
+   "w": "mides",
+   "s": 12.609,
+   "e": 13.029,
+   "beat": 3,
+   "voice": "narrator"
+  },
+  {
+   "w": "la",
+   "s": 13.029,
+   "e": 13.229,
+   "beat": 3,
+   "voice": "narrator"
+  },
+  {
+   "w": "tierra.",
+   "s": 13.229,
+   "e": 13.609,
+   "beat": 3,
+   "voice": "narrator"
+  },
+  {
+   "w": "Y",
+   "s": 13.889,
+   "e": 13.929,
+   "beat": 3,
+   "voice": "narrator"
+  },
+  {
+   "w": "encuentras",
+   "s": 13.929,
+   "e": 14.389,
+   "beat": 3,
+   "voice": "narrator"
+  },
+  {
+   "w": "mucho",
+   "s": 14.389,
+   "e": 14.609,
+   "beat": 3,
+   "voice": "narrator"
+  },
+  {
+   "w": "más",
+   "s": 14.609,
+   "e": 14.849,
+   "beat": 3,
+   "voice": "narrator"
+  },
+  {
+   "w": "mercurio",
+   "s": 14.849,
+   "e": 15.409,
+   "beat": 3,
+   "voice": "narrator"
+  },
+  {
+   "w": "de",
+   "s": 15.409,
+   "e": 15.509,
+   "beat": 3,
+   "voice": "narrator"
+  },
+  {
+   "w": "lo",
+   "s": 15.509,
+   "e": 15.609,
+   "beat": 3,
+   "voice": "narrator"
+  },
+  {
+   "w": "normal.",
+   "s": 15.609,
+   "e": 15.929,
+   "beat": 3,
+   "voice": "narrator"
+  },
+  {
+   "w": "Justo",
+   "s": 16.284,
+   "e": 17.612,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "como",
+   "s": 16.948,
+   "e": 18.642,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "decía",
+   "s": 17.612,
+   "e": 19.672,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "el",
+   "s": 18.642,
+   "e": 19.712,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "historiador",
+   "s": 19.672,
+   "e": 19.752,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "antiguo.",
+   "s": 19.712,
+   "e": 20.012,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "Los",
+   "s": 19.752,
+   "e": 20.272,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "ríos",
+   "s": 20.012,
+   "e": 20.512,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "de",
+   "s": 20.272,
+   "e": 20.752,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "mercurio",
+   "s": 20.512,
+   "e": 20.842,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "podrían",
+   "s": 20.752,
+   "e": 20.932,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "ser",
+   "s": 20.842,
+   "e": 21.232,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "reales.",
+   "s": 20.932,
+   "e": 21.532,
+   "beat": 4,
+   "voice": "narrator"
+  },
+  {
+   "w": "Por",
+   "s": 21.726,
+   "e": 21.844,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "eso",
+   "s": 21.844,
+   "e": 22.024,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "nadie",
+   "s": 22.024,
+   "e": 22.304,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "se",
+   "s": 22.304,
+   "e": 22.484,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "atreve",
+   "s": 22.484,
+   "e": 22.824,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "a",
+   "s": 22.824,
+   "e": 22.884,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "abrirla.",
+   "s": 22.884,
+   "e": 23.304,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "Sería",
+   "s": 23.444,
+   "e": 23.684,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "peligroso,",
+   "s": 23.684,
+   "e": 24.384,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "y",
+   "s": 24.404,
+   "e": 24.504,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "podría",
+   "s": 24.504,
+   "e": 24.784,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "destruir",
+   "s": 24.784,
+   "e": 25.384,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "todo",
+   "s": 25.384,
+   "e": 25.664,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "lo",
+   "s": 25.664,
+   "e": 25.824,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "que",
+   "s": 25.824,
+   "e": 25.944,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "hay",
+   "s": 25.944,
+   "e": 26.044,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "dentro.",
+   "s": 26.044,
+   "e": 26.344,
+   "beat": 5,
+   "voice": "narrator"
+  },
+  {
+   "w": "Hoy,",
+   "s": 26.675,
+   "e": 26.874,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "el",
+   "s": 27.094,
+   "e": 27.214,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "Ejército",
+   "s": 27.214,
+   "e": 27.614,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "de",
+   "s": 27.614,
+   "e": 27.774,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "Terracota",
+   "s": 27.774,
+   "e": 28.354,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "es",
+   "s": 28.354,
+   "e": 28.494,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "Patrimonio",
+   "s": 28.494,
+   "e": 29.074,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "de",
+   "s": 29.074,
+   "e": 29.174,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "la",
+   "s": 29.174,
+   "e": 29.274,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "Humanidad.",
+   "s": 29.274,
+   "e": 29.754,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "Es",
+   "s": 29.994,
+   "e": 30.174,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "uno",
+   "s": 30.174,
+   "e": 30.314,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "de",
+   "s": 30.314,
+   "e": 30.434,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "los",
+   "s": 30.434,
+   "e": 30.534,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "mayores",
+   "s": 30.534,
+   "e": 30.914,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "descubrimientos",
+   "s": 30.914,
+   "e": 31.714,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "del",
+   "s": 31.714,
+   "e": 31.894,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "siglo",
+   "s": 31.894,
+   "e": 32.174,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "veinte.",
+   "s": 32.174,
+   "e": 32.614,
+   "beat": 6,
+   "voice": "narrator"
+  },
+  {
+   "w": "Y",
+   "s": 32.994,
+   "e": 33.07,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "la",
+   "s": 33.07,
+   "e": 33.17,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "tumba",
+   "s": 33.17,
+   "e": 33.51,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "del",
+   "s": 33.51,
+   "e": 33.69,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "emperador",
+   "s": 33.69,
+   "e": 34.21,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "sigue",
+   "s": 34.21,
+   "e": 34.53,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "cerrada.",
+   "s": 34.53,
+   "e": 35.11,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "Nadie",
+   "s": 35.31,
+   "e": 35.69,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "ha",
+   "s": 35.69,
+   "e": 35.73,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "entrado",
+   "s": 35.73,
+   "e": 36.11,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "en",
+   "s": 36.11,
+   "e": 36.21,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "más",
+   "s": 36.21,
+   "e": 36.37,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "de",
+   "s": 36.37,
+   "e": 36.51,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "dos",
+   "s": 36.51,
+   "e": 36.65,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "mil",
+   "s": 36.65,
+   "e": 36.85,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "años.",
+   "s": 36.85,
+   "e": 37.15,
+   "beat": 7,
+   "voice": "narrator"
+  },
+  {
+   "w": "Quizá",
+   "s": 37.55,
+   "e": 38.037,
+   "beat": 8,
+   "voice": "narrator"
+  },
+  {
+   "w": "algún",
+   "s": 38.037,
+   "e": 38.337,
+   "beat": 8,
+   "voice": "narrator"
+  },
+  {
+   "w": "día,",
+   "s": 38.337,
+   "e": 38.677,
+   "beat": 8,
+   "voice": "narrator"
+  },
+  {
+   "w": "nuevas",
+   "s": 38.837,
+   "e": 39.157,
+   "beat": 8,
+   "voice": "narrator"
+  },
+  {
+   "w": "máquinas",
+   "s": 39.157,
+   "e": 39.697,
+   "beat": 8,
+   "voice": "narrator"
+  },
+  {
+   "w": "permitan",
+   "s": 39.697,
+   "e": 40.237,
+   "beat": 8,
+   "voice": "narrator"
+  },
+  {
+   "w": "ver",
+   "s": 40.237,
+   "e": 40.397,
+   "beat": 8,
+   "voice": "narrator"
+  },
+  {
+   "w": "dentro",
+   "s": 40.397,
+   "e": 40.697,
+   "beat": 8,
+   "voice": "narrator"
+  },
+  {
+   "w": "sin",
+   "s": 40.697,
+   "e": 41.057,
+   "beat": 8,
+   "voice": "narrator"
+  },
+  {
+   "w": "tener",
+   "s": 41.057,
+   "e": 41.437,
+   "beat": 8,
+   "voice": "narrator"
+  },
+  {
+   "w": "que",
+   "s": 41.437,
+   "e": 41.557,
+   "beat": 8,
+   "voice": "narrator"
+  },
+  {
+   "w": "abrirla.",
+   "s": 41.557,
+   "e": 42.057,
+   "beat": 8,
+   "voice": "narrator"
+  },
+  {
+   "w": "Mientras",
+   "s": 42.302,
+   "e": 42.694,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "tanto,",
+   "s": 42.694,
+   "e": 43.334,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "los",
+   "s": 43.594,
+   "e": 43.674,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "arqueólogos",
+   "s": 43.674,
+   "e": 44.474,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "siguen",
+   "s": 44.474,
+   "e": 44.774,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "trabajando.",
+   "s": 44.774,
+   "e": 45.414,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "Y",
+   "s": 45.894,
+   "e": 45.934,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "todavía",
+   "s": 45.934,
+   "e": 46.354,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "hoy",
+   "s": 46.354,
+   "e": 46.594,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "salen",
+   "s": 46.594,
+   "e": 46.994,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "de",
+   "s": 46.994,
+   "e": 47.074,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "la",
+   "s": 47.074,
+   "e": 47.194,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "tierra",
+   "s": 47.194,
+   "e": 47.454,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "soldados",
+   "s": 47.454,
+   "e": 47.994,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "nuevos.",
+   "s": 47.994,
+   "e": 48.234,
+   "beat": 9,
+   "voice": "narrator"
+  },
+  {
+   "w": "Es",
+   "s": 48.599,
+   "e": 48.785,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "una",
+   "s": 48.785,
+   "e": 48.965,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "historia",
+   "s": 48.965,
+   "e": 49.345,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "real.",
+   "s": 49.345,
+   "e": 49.745,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "Y",
+   "s": 50.005,
+   "e": 50.065,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "empezó",
+   "s": 50.065,
+   "e": 50.525,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "con",
+   "s": 50.525,
+   "e": 50.725,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "unos",
+   "s": 50.725,
+   "e": 50.885,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "campesinos",
+   "s": 50.885,
+   "e": 51.565,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "que",
+   "s": 51.565,
+   "e": 51.805,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "solo",
+   "s": 51.805,
+   "e": 52.065,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "buscaban",
+   "s": 52.065,
+   "e": 52.585,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "agua.",
+   "s": 52.585,
+   "e": 52.845,
+   "beat": 10,
+   "voice": "narrator"
+  },
+  {
+   "w": "Esta",
+   "s": 53.165,
+   "e": 53.406,
+   "beat": 11,
+   "voice": "narrator"
+  },
+  {
+   "w": "historia",
+   "s": 53.406,
+   "e": 53.866,
+   "beat": 11,
+   "voice": "narrator"
+  },
+  {
+   "w": "ha",
+   "s": 53.866,
+   "e": 54.146,
+   "beat": 11,
+   "voice": "narrator"
+  },
+  {
+   "w": "terminado.",
+   "s": 54.146,
+   "e": 54.746,
+   "beat": 11,
+   "voice": "narrator"
+  },
+  {
+   "w": "Comenta",
+   "s": 54.906,
+   "e": 55.286,
+   "beat": 11,
+   "voice": "narrator"
+  },
+  {
+   "w": "qué",
+   "s": 55.286,
+   "e": 55.466,
+   "beat": 11,
+   "voice": "narrator"
+  },
+  {
+   "w": "historia",
+   "s": 55.466,
+   "e": 55.826,
+   "beat": 11,
+   "voice": "narrator"
+  },
+  {
+   "w": "quieres",
+   "s": 55.826,
+   "e": 56.146,
+   "beat": 11,
+   "voice": "narrator"
+  },
+  {
+   "w": "para",
+   "s": 56.146,
+   "e": 56.446,
+   "beat": 11,
+   "voice": "narrator"
+  },
+  {
+   "w": "la",
+   "s": 56.446,
+   "e": 56.586,
+   "beat": 11,
+   "voice": "narrator"
+  },
+  {
+   "w": "próxima.",
+   "s": 56.586,
+   "e": 56.886,
+   "beat": 11,
+   "voice": "narrator"
+  },
+  {
+   "w": "Y",
+   "s": 57.341,
+   "e": 57.432,
+   "beat": 12,
+   "voice": "narrator"
+  },
+  {
+   "w": "sígueme",
+   "s": 57.432,
+   "e": 57.892,
+   "beat": 12,
+   "voice": "narrator"
+  },
+  {
+   "w": "para",
+   "s": 57.892,
+   "e": 58.172,
+   "beat": 12,
+   "voice": "narrator"
+  },
+  {
+   "w": "no",
+   "s": 58.172,
+   "e": 58.352,
+   "beat": 12,
+   "voice": "narrator"
+  },
+  {
+   "w": "perdértela.",
+   "s": 58.352,
+   "e": 59.072,
+   "beat": 12,
+   "voice": "narrator"
+  }
+ ],
+ "engine": "clone",
+ "duration": 59.328
+}

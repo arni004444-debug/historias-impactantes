@@ -1,70 +1,38 @@
 {
  "current_story": {
-  "id": "nazca",
-  "title": "Las líneas del desierto",
-  "subtitle": "PERÚ · 1941",
+  "id": "terracota",
+  "title": "El ejército bajo tierra",
+  "subtitle": "CHINA · 1974",
   "parts_planned": 3,
-  "url_sha": "d75d97b5a4fa501cee50cc18daf7b425bed768ca",
+  "url_sha": "83619d5410cc84b6a46b574441c42c35829a83d4",
   "part1": {
-   "folder": "stories/nazca/p1",
-   "url_sha": "8d3b41c81b5ab4c583a84d67355072e052ad9eb4",
-   "publish_at": "2026-12-28 21:30 Europe/Madrid",
+   "folder": "stories/terracota/p1",
+   "publish_at": "2026-12-30 14:00 Europe/Madrid",
    "options": {
-    "A": "Las estudias desde el suelo",
-    "B": "Dibujas el mapa entero"
-   },
-   "published": "2026-12-28 21:21",
-   "instagram": {
-    "media_id": "18153678256604995",
-    "comment_a": "17923086666259071",
-    "comment_b": "18128328071472576"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Sigues excavando",
+    "B": "Buscas a quién protegía"
    }
   },
   "part2": {
    "folders": {
-    "A": "stories/nazca/p2a",
-    "B": "stories/nazca/p2b"
+    "A": "stories/terracota/p2a",
+    "B": "stories/terracota/p2b"
    },
-   "publish_at": "2026-12-29 14:00 Europe/Madrid",
+   "publish_at": "2026-12-30 21:30 Europe/Madrid",
    "options": {
-    "A": "¿Un calendario del cielo?",
-    "B": "¿Cómo las hicieron?"
-   },
-   "branch": "A",
-   "published": "2026-12-29 13:51",
-   "instagram": {
-    "media_id": "17996546784105320",
-    "comment_a": "18120991610617315",
-    "comment_b": "17923023033547967"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Pides abrir la tumba",
+    "B": "La estudias sin tocarla"
    }
   },
   "final": {
    "folders": {
-    "A": "stories/nazca/p3a",
-    "B": "stories/nazca/p3b"
+    "A": "stories/terracota/p3a",
+    "B": "stories/terracota/p3b"
    },
-   "publish_at": "2026-12-29 21:30 Europe/Madrid",
-   "branch": "A",
-   "published": "2026-12-29 21:21",
-   "instagram": {
-    "media_id": "18085084274382781",
-    "comment_close": "17962282659340746"
-   }
+   "publish_at": "2026-12-31 14:00 Europe/Madrid"
   },
-  "last_part_published": 3,
-  "finished": true
+  "last_part_published": 0,
+  "finished": false
  },
  "finished_stories": [
   "mary-celeste",
@@ -267,23 +235,24 @@
   }
  ],
  "previous_story": {
-  "id": "gobekli",
-  "title": "El templo más antiguo",
-  "subtitle": "TURQUÍA · 1994",
+  "id": "nazca",
+  "title": "Las líneas del desierto",
+  "subtitle": "PERÚ · 1941",
   "parts_planned": 3,
-  "url_sha": "f0a527eb446de88b7151ff50c2d85d791ee345e3",
+  "url_sha": "d75d97b5a4fa501cee50cc18daf7b425bed768ca",
   "part1": {
-   "folder": "stories/gobekli/p1",
-   "publish_at": "2026-12-27 14:00 Europe/Madrid",
+   "folder": "stories/nazca/p1",
+   "url_sha": "8d3b41c81b5ab4c583a84d67355072e052ad9eb4",
+   "publish_at": "2026-12-28 21:30 Europe/Madrid",
    "options": {
-    "A": "Sigues cavando hacia abajo",
-    "B": "Buscas más pilares"
+    "A": "Las estudias desde el suelo",
+    "B": "Dibujas el mapa entero"
    },
-   "published": "2026-12-27 13:51",
+   "published": "2026-12-28 21:21",
    "instagram": {
-    "media_id": "17948251995390015",
-    "comment_a": "18188264206440399",
-    "comment_b": "18181417945458366"
+    "media_id": "18153678256604995",
+    "comment_a": "17923086666259071",
+    "comment_b": "18128328071472576"
    },
    "winner": "A",
    "votes": {
@@ -294,20 +263,20 @@
   },
   "part2": {
    "folders": {
-    "A": "stories/gobekli/p2a",
-    "B": "stories/gobekli/p2b"
+    "A": "stories/nazca/p2a",
+    "B": "stories/nazca/p2b"
    },
-   "publish_at": "2026-12-27 21:30 Europe/Madrid",
+   "publish_at": "2026-12-29 14:00 Europe/Madrid",
    "options": {
-    "A": "Quién lo construyó",
-    "B": "Por qué lo enterraron"
+    "A": "¿Un calendario del cielo?",
+    "B": "¿Cómo las hicieron?"
    },
    "branch": "A",
-   "published": "2026-12-27 21:21",
+   "published": "2026-12-29 13:51",
    "instagram": {
-    "media_id": "18131208521291195",
-    "comment_a": "17982643722189067",
-    "comment_b": "18087204386347810"
+    "media_id": "17996546784105320",
+    "comment_a": "18120991610617315",
+    "comment_b": "17923023033547967"
    },
    "winner": "A",
    "votes": {
@@ -318,15 +287,15 @@
   },
   "final": {
    "folders": {
-    "A": "stories/gobekli/p3a",
-    "B": "stories/gobekli/p3b"
+    "A": "stories/nazca/p3a",
+    "B": "stories/nazca/p3b"
    },
-   "publish_at": "2026-12-28 14:00 Europe/Madrid",
+   "publish_at": "2026-12-29 21:30 Europe/Madrid",
    "branch": "A",
-   "published": "2026-12-28 13:51",
+   "published": "2026-12-29 21:21",
    "instagram": {
-    "media_id": "18134508541846521",
-    "comment_close": "18454804927131659"
+    "media_id": "18085084274382781",
+    "comment_close": "17962282659340746"
    }
   },
   "last_part_published": 3,

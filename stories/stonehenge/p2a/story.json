@@ -1,0 +1,214 @@
+{
+ "story_id": "stonehenge",
+ "title": "Las piedras viajeras",
+ "subtitle": "INGLATERRA · 1923",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A, viajar a Gales a buscar la cantera.",
+   "vscene": {
+    "scene": "shpreseli",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "Gales"
+    }
+   ]
+  },
+  {
+   "text": "Las colinas están llenas de rocas con una forma rarísima. Columnas naturales, como si alguien las hubiera cortado.",
+   "vscene": {
+    "scene": "shpreseli",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "caption_box": true
+  },
+  {
+   "text": "No había que tallarlas. Solo había que separarlas de la roca.",
+   "vscene": {
+    "scene": "shpreseli",
+    "actors": [],
+    "opts": {
+     "quarry": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "separarlas"
+    }
+   ]
+  },
+  {
+   "text": "Años después, los arqueólogos excavan aquí. Y encuentran cuñas de piedra, restos de hogueras y huecos donde faltan columnas.",
+   "vscene": {
+    "scene": "shpreseli",
+    "actors": [],
+    "opts": {
+     "quarry": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "cuñas"
+    }
+   ]
+  },
+  {
+   "text": "Y las fechas coinciden con la época en que se levantó Stonehenge. Esta era la cantera.",
+   "vscene": {
+    "scene": "shpreseli",
+    "actors": [],
+    "opts": {
+     "quarry": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "seed": 611
+  },
+  {
+   "text": "Desde aquí, cada columna tenía que recorrer más de doscientos kilómetros.",
+   "vscene": {
+    "scene": "shmap",
+    "actors": [],
+    "opts": {
+     "route": "preseli"
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Y las piedras grandes también guardan secretos. Pesan hasta veinticinco toneladas cada una.",
+   "vscene": {
+    "scene": "shclose",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "toneladas"
+    }
+   ]
+  },
+  {
+   "text": "Hasta hace poco, nadie sabía de dónde salieron exactamente. Un trozo perdido durante sesenta años dio la respuesta.",
+   "vscene": {
+    "scene": "shmap",
+    "actors": [],
+    "opts": {
+     "route": "sarsen"
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "trozo"
+    }
+   ]
+  },
+  {
+   "text": "Vienen de un bosque a unos veinticinco kilómetros.",
+   "vscene": {
+    "scene": "shmap",
+    "actors": [],
+    "opts": {
+     "route": "sarsen"
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Un obrero se lo había llevado a casa en unas obras de mil novecientos cincuenta y ocho. Y lo devolvió siendo ya anciano.",
+   "vscene": {
+    "scene": "shclose",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Ahora sabes de dónde vienen las piedras. Pero quedan dos preguntas.",
+   "vscene": {
+    "scene": "shplain",
+    "actors": [
+     {
+      "name": "historian",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "dolly_out",
+   "caption_y": 1720
+  },
+  {
+   "text": "Y ahora, ¿qué haces?",
+   "seed": 94,
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "shplain",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: intentas mover una piedra tú mismo.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: buscas por qué lo construyeron.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Mueves una piedra",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Por qué lo construyeron",
+  "image": "cards/b.png"
+ }
+}

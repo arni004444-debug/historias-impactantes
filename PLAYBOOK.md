@@ -141,3 +141,7 @@ decide la Parte N+1" + hashtags (#historias #misterio #terror #historiasdemiedo 
 
 ## Terracota (terracota) — dic 2026
 - Escenas TC: tcfield (well, head, arrows), tcpit (paint, fade, hall, dust, archer), tcsoldier (paint, fade, weapon), tcmound (scan, mercury, night), tctomb (crossbows), tcscroll. Helper `_tcsoldier()` y `_farmer70()`; personaje "farmer70".
+
+## Stonehenge (stonehenge) — dic 2026
+- Escenas SH: shplain (sunrise, crowd, night), shclose (sample), shmap (route=preseli/scotland/sarsen; mapa de Gran Bretaña GB_COAST), shpreseli (quarry), shsledge (people), shfeast. Helpers `_stonehenge()`, `_stone()`, `_neolithic()`.
+- Las tarjetas A/B recortan el centro: renderizar con zoom/focus sobre la acción.

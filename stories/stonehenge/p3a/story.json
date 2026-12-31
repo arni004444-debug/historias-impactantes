@@ -1,0 +1,210 @@
+{
+ "story_id": "stonehenge",
+ "title": "Las piedras viajeras",
+ "subtitle": "INGLATERRA · 1923",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A, intentar mover una piedra tú mismo.",
+   "vscene": {
+    "scene": "shsledge",
+    "actors": [],
+    "opts": {
+     "people": 3
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Pones la piedra sobre un trineo de madera, y debajo, troncos a modo de raíles.",
+   "vscene": {
+    "scene": "shsledge",
+    "actors": [],
+    "opts": {
+     "people": 3
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "thump",
+     "word": "trineo"
+    }
+   ]
+  },
+  {
+   "text": "Hace unos años, unos investigadores hicieron justo esta prueba, con una piedra de una tonelada.",
+   "vscene": {
+    "scene": "shsledge",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Y descubrieron que bastaban unas diez personas para moverla. Más rápido de lo que nadie esperaba.",
+   "vscene": {
+    "scene": "shsledge",
+    "actors": [],
+    "opts": {
+     "people": 8
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "rápido",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Quizá también usaron grasa de animales sobre los troncos, para que el trineo resbalara mejor.",
+   "vscene": {
+    "scene": "shsledge",
+    "actors": [],
+    "opts": {
+     "people": 8
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Con muchas manos y mucha paciencia, era posible.",
+   "vscene": {
+    "scene": "shpreseli",
+    "actors": [],
+    "opts": {
+     "quarry": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Pero en dos mil veinticuatro, Stonehenge dio otra sorpresa.",
+   "vscene": {
+    "scene": "shplain",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "sorpresa",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "La gran piedra del centro, de seis toneladas, no venía de Gales. Venía del norte de Escocia, a más de setecientos kilómetros.",
+   "vscene": {
+    "scene": "shmap",
+    "actors": [],
+    "opts": {
+     "route": "scotland"
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "Escocia"
+    }
+   ]
+  },
+  {
+   "text": "Nadie sabe todavía cómo la llevaron hasta allí.",
+   "vscene": {
+    "scene": "shmap",
+    "actors": [],
+    "opts": {
+     "route": "scotland"
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Hoy, cada verano, miles de personas siguen yendo a ver el amanecer entre las piedras.",
+   "vscene": {
+    "scene": "shplain",
+    "actors": [],
+    "opts": {
+     "sunrise": true,
+     "crowd": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "amanecer",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "STONEHENGE",
+     "word": "amanecer",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Es una historia real. Y empezó con un geólogo, y un trozo de piedra azul.",
+   "vscene": {
+    "scene": "shclose",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "azul",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "STONEHENGE · INGLATERRA",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "story_id": "stonehenge",
+ "title": "Las piedras viajeras",
+ "subtitle": "INGLATERRA · 1923",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B, buscar por qué lo construyeron.",
+   "vscene": {
+    "scene": "shplain",
+    "actors": [],
+    "opts": {
+     "sunrise": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "En el día más largo del año, el sol sale justo en la línea de las piedras. Y en el más corto, se pone al otro lado.",
+   "vscene": {
+    "scene": "shplain",
+    "actors": [],
+    "opts": {
+     "sunrise": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "sol",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Muy cerca había un poblado. Y allí se celebraban enormes banquetes en invierno.",
+   "vscene": {
+    "scene": "shfeast",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "crackle",
+     "word": "banquetes"
+    }
+   ]
+  },
+  {
+   "text": "En los huesos de los cerdos que se comieron, se ve que algunos llegaron desde Escocia.",
+   "vscene": {
+    "scene": "shfeast",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "crackle",
+     "word": "cerdos"
+    }
+   ]
+  },
+  {
+   "text": "Eran fiestas enormes. Quizá se juntaban allí miles de personas a la vez.",
+   "vscene": {
+    "scene": "shfeast",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "crackle",
+     "word": "fiestas"
+    }
+   ]
+  },
+  {
+   "text": "Gente de toda la isla se reunía aquí. Quizá Stonehenge era un lugar para unirlos a todos.",
+   "vscene": {
+    "scene": "shfeast",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "unirlos"
+    }
+   ]
+  },
+  {
+   "text": "Pero en dos mil veinticuatro, Stonehenge dio otra sorpresa.",
+   "vscene": {
+    "scene": "shplain",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "sorpresa",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "La gran piedra del centro, de seis toneladas, no venía de Gales. Venía del norte de Escocia, a más de setecientos kilómetros.",
+   "vscene": {
+    "scene": "shmap",
+    "actors": [],
+    "opts": {
+     "route": "scotland"
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "Escocia"
+    }
+   ]
+  },
+  {
+   "text": "Nadie sabe todavía cómo la llevaron hasta allí.",
+   "vscene": {
+    "scene": "shmap",
+    "actors": [],
+    "opts": {
+     "route": "scotland"
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Hoy, cada verano, miles de personas siguen yendo a ver el amanecer entre las piedras.",
+   "vscene": {
+    "scene": "shplain",
+    "actors": [],
+    "opts": {
+     "sunrise": true,
+     "crowd": true
+    }
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "amanecer",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "STONEHENGE",
+     "word": "amanecer",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Es una historia real. Y empezó con un geólogo, y un trozo de piedra azul.",
+   "vscene": {
+    "scene": "shclose",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "azul",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "STONEHENGE · INGLATERRA",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

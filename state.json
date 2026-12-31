@@ -41,6 +41,12 @@
     "media_id": "18027013130957599",
     "comment_a": "18097702772200985",
     "comment_b": "18181788346457043"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "final": {
@@ -48,10 +54,16 @@
     "A": "stories/terracota/p3a",
     "B": "stories/terracota/p3b"
    },
-   "publish_at": "2026-12-31 14:00 Europe/Madrid"
+   "publish_at": "2026-12-31 14:00 Europe/Madrid",
+   "branch": "A",
+   "published": "2026-12-31 13:51",
+   "instagram": {
+    "media_id": "18002550020834800",
+    "comment_close": "18108785315562674"
+   }
   },
-  "last_part_published": 2,
-  "finished": false
+  "last_part_published": 3,
+  "finished": true
  },
  "finished_stories": [
   "mary-celeste",
@@ -65,7 +77,8 @@
   "wow",
   "moais",
   "gobekli",
-  "nazca"
+  "nazca",
+  "terracota"
  ],
  "schedule": [
   "14:00 Europe/Madrid",
@@ -251,6 +264,12 @@
    "url_sha": "83619d5410cc84b6a46b574441c42c35829a83d4",
    "path": "stories/terracota/p2a/yt.mp4",
    "title": "El ejército bajo tierra — Parte 2 | ¿Qué harías tú? 🏺 #shorts"
+  },
+  {
+   "item": "terracota p3a FINAL",
+   "url_sha": "83619d5410cc84b6a46b574441c42c35829a83d4",
+   "path": "stories/terracota/p3a/yt.mp4",
+   "title": "El ejército bajo tierra — FINAL | El misterio real del Ejército de Terracota 🏺 #shorts"
   }
  ],
  "previous_story": {

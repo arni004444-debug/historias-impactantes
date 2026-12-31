@@ -7647,6 +7647,422 @@ SCENES_TC = {"tcfield": sc_tcfield, "tcpit": sc_tcpit, "tcsoldier": sc_tcsoldier
 
 
 
+
+# ------------------------------------------------------------------ Stonehenge (Inglaterra)
+SH_SARSEN = (hexc("b4ae9c"), hexc("8a8474"), hexc("5a564c"))
+SH_BLUE = (hexc("7a8494"), hexc("5a6474"), hexc("3a4250"))
+
+GB_COAST = [(-5.7, 50.05), (-4.2, 50.35), (-3.0, 50.7), (-1.3, 50.6), (0.3, 50.75), (1.4, 51.15), (0.9, 51.4), (1.75, 52.5),
+            (1.7, 52.75), (0.3, 53.1), (-0.2, 53.6), (-1.0, 54.5), (-1.6, 55.3), (-2.0, 55.8), (-2.6, 56.1), (-2.8, 56.5),
+            (-2.0, 57.2), (-1.8, 57.6), (-3.0, 57.7), (-4.0, 57.6), (-3.1, 58.6), (-5.0, 58.6), (-5.3, 58.3), (-5.7, 57.5),
+            (-5.6, 56.5), (-6.2, 56.3), (-5.6, 55.4), (-5.0, 55.0), (-4.8, 54.8), (-3.5, 54.9), (-3.3, 54.5), (-3.0, 54.0),
+            (-3.0, 53.4), (-4.6, 53.3), (-4.2, 53.0), (-4.7, 52.8), (-4.1, 52.4), (-4.6, 52.1), (-5.3, 51.9), (-5.0, 51.6),
+            (-4.2, 51.6), (-3.2, 51.4), (-3.0, 51.2), (-4.2, 51.2), (-5.0, 50.6)]
+SH_PLACES = {"stonehenge": (-1.83, 51.18), "preseli": (-4.73, 51.97), "scotland": (-3.4, 58.1), "westwoods": (-1.66, 51.4)}
+
+
+def _gb_xy(lon, lat):
+    s = H * 0.66 / (9.2 * 111)
+    x = W * 0.5 + (lon + 2.3) * 111 * 0.62 * s
+    y = H * 0.2 + (58.9 - lat) * 111 * s
+    return x, y
+
+
+def _stone(ctx, x, base, w, h, col, lean=0.0, k=0):
+    c0, c1, c2 = col
+    tilt = lean * h
+    poly(ctx, [(x - w / 2, base), (x - w / 2 * 0.92 + tilt, base - h), (x + w / 2 * 0.9 + tilt, base - h * 1.02), (x + w / 2, base)])
+    fill(ctx, lin(x - w / 2, 0, x + w / 2, 0, [(0, c1), (0.4, c0), (1, c2)]))
+    rnd = np.random.default_rng(k + 5)
+    for j in range(3):
+        yy = base - h * (0.2 + 0.25 * j + 0.1 * rnd.random())
+        ctx.move_to(x - w * 0.3, yy)
+        ctx.line_to(x + w * (0.1 + 0.2 * rnd.random()), yy + 6 * rnd.normal())
+        ctx.set_line_width(max(1.0, w * 0.03))
+        ctx.set_source_rgba(*c2[:3], 0.5)
+        ctx.stroke()
+    for j in range(4):
+        ellipse(ctx, x + rnd.normal(0, w * 0.2), base - rnd.random() * h, w * 0.08, w * 0.05)
+        fill(ctx, (0.55, 0.62, 0.45, 0.35))
+
+
+def _stonehenge(ctx, cx, cy, rx, ry, t, hgt, light=1.0, ruined=True):
+    """Sarsen circle with lintels, inner trilithons and bluestones, drawn back to front."""
+    sar = tuple(mix(SH_SARSEN[2], c, light) for c in SH_SARSEN)
+    blu = tuple(mix(SH_BLUE[2], c, light) for c in SH_BLUE)
+    items = []
+    n = 30
+    for k in range(n):
+        a = k / n * TAU
+        if ruined and (k in (4, 5, 11, 17, 18, 19, 23, 26) or (math.sin(a) > 0.35 and k % 2 == 0)):
+            continue
+        x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
+        items.append((y, "s", x, k, a))
+    for k in range(5):
+        a = math.pi * (0.15 + k * 0.175) + math.pi
+        x, y = cx + rx * 0.55 * math.cos(a), cy + ry * 0.45 * math.sin(a) - ry * 0.05
+        items.append((y, "t", x, k, a))
+    for k in range(18):
+        a = k / 18 * TAU + 0.1
+        x, y = cx + rx * 0.78 * math.cos(a), cy + ry * 0.78 * math.sin(a)
+        items.append((y + 0.1, "b", x, k, a))
+    items.sort()
+    prev = None
+    for y, kind, x, k, a in items:
+        sc = 0.75 + 0.25 * (y - (cy - ry)) / (2 * ry)
+        if kind == "s":
+            w, h = hgt * 0.33 * sc, hgt * sc
+            _stone(ctx, x, y, w, h, sar, k=k)
+            if prev is not None and k - prev[3] == 1 and k % 3 != 0:
+                px, py = prev[2], prev[0]
+                ps = 0.75 + 0.25 * (py - (cy - ry)) / (2 * ry)
+                poly(ctx, [(px - w * 0.3, py - hgt * ps - 4), (x + w * 0.3, y - h - 4), (x + w * 0.3, y - h - hgt * 0.16 * sc), (px - w * 0.3, py - hgt * ps - hgt * 0.16 * ps)])
+                fill(ctx, lin(0, y - h - hgt * 0.16, 0, y - h, [(0, sar[0]), (1, sar[1])]))
+            prev = (y, kind, x, k)
+        elif kind == "t":
+            th = hgt * (1.25 + 0.15 * (k == 2)) * sc
+            w = hgt * 0.32 * sc
+            for s_ in (-1, 1):
+                _stone(ctx, x + s_ * w * 0.55, y, w, th, sar, k=k * 3 + s_)
+            if k != 3:
+                rrect(ctx, x - w * 1.15, y - th - hgt * 0.17 * sc, w * 2.3, hgt * 0.18 * sc, 4)
+                fill(ctx, lin(0, y - th - hgt * 0.17, 0, y - th, [(0, sar[0]), (1, sar[1])]))
+        else:
+            _stone(ctx, x, y, hgt * 0.14 * sc, hgt * 0.5 * sc, blu, lean=0.03 * math.sin(k), k=k + 40)
+
+
+def _sh_land(ctx, t, o, hor=0.5):
+    if o.get("night"):
+        sky(ctx, hexc("0a1028"), hexc("2a2a4a"), H * hor)
+        _stars(ctx, t, n=160, ymax=hor * 0.9)
+    elif o.get("sunrise"):
+        sky(ctx, hexc("3a3a6a"), hexc("ffb070"), H * hor)
+        sy = H * hor - 10 - min(140, t * 18)
+        glow(ctx, W * 0.5, sy, 520, hexc("ffd890"), 0.85)
+        ctx.arc(W * 0.5, sy, 52, 0, TAU)
+        fill(ctx, hexc("fff2c0"))
+    else:
+        sky(ctx, hexc("4a6a94"), hexc("d8dce0"), H * hor)
+        clouds(ctx, t, 300, 5, (1, 1, 1, 0.65), 12, 0.9, 61.0)
+    ctx.move_to(-40, H * hor + 10)
+    for j in range(10):
+        ctx.line_to(-40 + j * (W + 80) / 9, H * hor - 18 * abs(math.sin(j * 1.1)))
+    ctx.line_to(W + 40, H * hor + 30)
+    ctx.line_to(-40, H * hor + 30)
+    ctx.close_path()
+    fill(ctx, hexc("5a7048") if not o.get("night") else hexc("1a2418"))
+    ctx.rectangle(-20, H * hor + 20, W + 40, H)
+    gc = (hexc("7a9a52"), hexc("4a6a32")) if not o.get("night") else (hexc("1e2a1a"), hexc("0e140c"))
+    if o.get("sunrise"):
+        gc = (hexc("7a7a48"), hexc("3a4a2a"))
+    fill(ctx, lin(0, H * hor, 0, H, [(0, gc[0]), (1, gc[1])]))
+    for k in range(80):
+        x = (k * 137) % W
+        y = H * hor + 40 + ((k * 89) % 100) / 100 * (H * (1 - hor) - 40)
+        ctx.move_to(x, y)
+        ctx.line_to(x + 4 + 5 * math.sin(t * 1.5 + k), y - 14 - (y - H * hor) * 0.03)
+        ctx.set_line_width(2)
+        ctx.set_source_rgba(0.85, 0.9, 0.6, 0.35)
+        ctx.stroke()
+
+
+def sc_shplain(ctx, t, o):
+    hor = 0.5
+    _sh_land(ctx, t, o, hor)
+    light = 0.45 if o.get("night") else (0.75 if o.get("sunrise") else 1.0)
+    if o.get("sunrise"):
+        # long shadows and a beam of light along the axis
+        poly(ctx, [(W * 0.47, H * hor), (W * 0.53, H * hor), (W * 0.8, H), (W * 0.2, H)])
+        fill(ctx, (1, 0.85, 0.55, 0.18 + 0.05 * math.sin(t)))
+    _stonehenge(ctx, W * 0.5, H * 0.64, W * 0.42, H * 0.1, t, H * 0.15, light=light)
+    if o.get("crowd"):
+        for k in range(26):
+            x = W * (0.03 + (k * 0.37) % 0.94)
+            y = H * (0.8 + (k % 4) * 0.04)
+            s = 0.6 + (y - H * 0.8) / H * 3
+            bob = 3 * math.sin(t * 2 + k)
+            rrect(ctx, x - 16 * s, y - 90 * s + bob, 32 * s, 90 * s, 10 * s)
+            fill(ctx, (hexc("3a3a4a"), hexc("6a3a3a"), hexc("3a5a6a"), hexc("5a5a3a"))[k % 4])
+            ellipse(ctx, x, y - 104 * s + bob, 13 * s, 15 * s)
+            fill(ctx, hexc("1a1a1a") if o.get("sunrise") else hexc("d8b090"))
+            if k % 5 == 0:
+                ctx.set_line_width(5 * s)
+                ctx.set_source_rgba(0.1, 0.1, 0.1, 1)
+                ctx.move_to(x + 10 * s, y - 80 * s + bob)
+                ctx.line_to(x + 26 * s, y - 140 * s + bob - 10 * math.sin(t * 2 + k))
+                ctx.stroke()
+    if o.get("birds", True):
+        for k in range(5):
+            bx = (t * 40 + k * 230) % (W + 200) - 100
+            by = H * (0.2 + 0.03 * k) + 10 * math.sin(t * 2 + k)
+            ctx.move_to(bx - 14, by)
+            ctx.line_to(bx, by + 6 * math.sin(t * 8 + k))
+            ctx.line_to(bx + 14, by)
+            ctx.set_line_width(3)
+            ctx.set_source_rgba(0.15, 0.15, 0.2, 0.8)
+            ctx.stroke()
+
+
+def sc_shclose(ctx, t, o):
+    sky(ctx, hexc("5a7aa4"), hexc("d8dce0"), H * 0.6)
+    clouds(ctx, t, 300, 4, (1, 1, 1, 0.6), 14, 0.9, 63.0)
+    ctx.rectangle(0, H * 0.82, W, H)
+    fill(ctx, lin(0, H * 0.82, 0, H, [(0, hexc("6a8a4a")), (1, hexc("3a5a2a"))]))
+    # a big sarsen on the left, a bluestone in front
+    _stone(ctx, W * 0.2, H * 0.9, W * 0.5, H * 0.78, SH_SARSEN, k=3)
+    _stone(ctx, W * 0.7, H * 0.95, W * 0.26, H * 0.44, SH_BLUE, k=8)
+    if o.get("sample"):
+        # hammer tapping the bluestone, chips flying
+        a = -0.5 + 0.5 * max(0.0, math.sin(t * 5))
+        ctx.save()
+        ctx.translate(W * 0.95, H * 0.7)
+        ctx.rotate(a)
+        rrect(ctx, -12, -240, 24, 240, 8)
+        fill(ctx, hexc("7a5a3a"))
+        rrect(ctx, -60, -260, 120, 40, 6)
+        fill(ctx, hexc("4a4a50"))
+        ctx.restore()
+        for k in range(6):
+            ph = (t * 1.3 + k / 6) % 1.0
+            x = W * 0.8 - ph * 200 + k * 10
+            y = H * 0.62 - 150 * ph * (1 - ph) * 3 + ph * 120
+            poly(ctx, [(x, y), (x + 8, y - 6), (x + 12, y + 4)])
+            fill(ctx, (0.5, 0.56, 0.65, 1 - ph))
+    if o.get("lichen", True):
+        for k in range(12):
+            ellipse(ctx, W * (0.1 + (k * 0.07) % 0.25), H * (0.3 + (k * 0.11) % 0.5), 20, 12)
+            fill(ctx, (0.75, 0.8, 0.45, 0.35))
+
+
+def sc_shmap(ctx, t, o):
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("1a3a5a")), (1, hexc("0e2236"))]))
+    for k in range(10):
+        y = H * (0.1 + k * 0.09)
+        ctx.move_to(0, y)
+        for j in range(20):
+            ctx.line_to(j * W / 19, y + 6 * math.sin(j * 0.8 + t * 1.2 + k))
+        ctx.set_line_width(2)
+        ctx.set_source_rgba(1, 1, 1, 0.06)
+        ctx.stroke()
+    pts = [_gb_xy(*p) for p in GB_COAST]
+    ctx.move_to(*pts[0])
+    for p in pts[1:]:
+        ctx.line_to(*p)
+    ctx.close_path()
+    fill(ctx, lin(0, H * 0.2, 0, H * 0.9, [(0, hexc("6a8a5a")), (1, hexc("8aa06a"))]))
+    ctx.move_to(*pts[0])
+    for p in pts[1:]:
+        ctx.line_to(*p)
+    ctx.close_path()
+    ctx.set_line_width(4)
+    ctx.set_source_rgba(0.95, 0.95, 0.85, 0.8)
+    ctx.stroke()
+    sx, sy = _gb_xy(*SH_PLACES["stonehenge"])
+    pul = 0.5 + 0.5 * math.sin(t * 4)
+    glow(ctx, sx, sy, 50 + 10 * pul, hexc("ffd070"), 0.7)
+    ctx.arc(sx, sy, 12, 0, TAU)
+    fill(ctx, hexc("ffffff"))
+    _text(ctx, "Stonehenge", sx + 24, sy + 14, 40, (1, 1, 1, 1), font="DejaVu Sans", bold=True)
+    for key, label, km, col in (("preseli", "Gales", "225 km", hexc("7ac8ff")), ("scotland", "Escocia", "700 km", hexc("ff9a6a")),
+                                ("westwoods", "", "25 km", hexc("ffe08a"))):
+        if o.get("route") not in (key, "all") and not (key == "westwoods" and o.get("route") == "sarsen"):
+            continue
+        px, py = _gb_xy(*SH_PLACES[key])
+        r = min(1.0, t * 0.5)
+        ex, ey = sx + (px - sx) * r, sy + (py - sy) * r
+        ctx.set_dash([18, 12], -t * 40)
+        ctx.move_to(sx, sy)
+        ctx.line_to(ex, ey)
+        ctx.set_line_width(7)
+        ctx.set_source_rgba(*col[:3], 1)
+        ctx.stroke()
+        ctx.set_dash([])
+        ctx.arc(px, py, 14, 0, TAU)
+        fill(ctx, col)
+        if r >= 1.0:
+            if label:
+                _text(ctx, label, px - 200 if key == "preseli" else px + 24, py - 20, 44, (*col[:3], 1), font="DejaVu Sans", bold=True)
+            _text(ctx, km, (px + sx) / 2 + 20, (py + sy) / 2 - 10, 46, (1, 1, 1, 1), font="DejaVu Sans", bold=True)
+    # a small moving stone icon along the route
+    if o.get("route") in ("preseli", "scotland"):
+        px, py = _gb_xy(*SH_PLACES[o["route"]])
+        ph = (t * 0.25) % 1.0
+        x, y = px + (sx - px) * ph, py + (sy - py) * ph
+        rrect(ctx, x - 14, y - 22, 28, 44, 6)
+        fill(ctx, hexc("c8c8d0"))
+
+
+def sc_shpreseli(ctx, t, o):
+    hor = 0.48
+    sky(ctx, hexc("5a6a84"), hexc("c8ccd0"), H * hor)
+    clouds(ctx, t, 320, 6, (0.95, 0.95, 0.98, 0.75), 20, 0.9, 71.0)
+    # rolling Welsh hills
+    for k, (c, amp, base) in enumerate(((hexc("6a7a6a"), 120, 0), (hexc("5a6a4a"), 80, 30))):
+        ctx.move_to(-40, H * hor + base)
+        for j in range(12):
+            ctx.line_to(-40 + j * (W + 80) / 11, H * hor + base - amp * (0.5 + 0.5 * math.sin(j * 0.9 + k * 2)))
+        ctx.line_to(W + 40, H * hor + 60)
+        ctx.line_to(-40, H * hor + 60)
+        ctx.close_path()
+        fill(ctx, c)
+    ctx.rectangle(-20, H * hor + 50, W + 40, H)
+    fill(ctx, lin(0, H * hor, 0, H, [(0, hexc("6a7a42")), (1, hexc("3a4a28"))]))
+    # heather patches
+    for k in range(40):
+        ellipse(ctx, (k * 173) % W, H * hor + 80 + (k * 71) % int(H * 0.45), 40, 14)
+        fill(ctx, (0.55, 0.35, 0.5, 0.35))
+    # the rocky outcrop made of natural stone pillars
+    base = H * 0.78
+    for k in range(9):
+        x = W * (0.15 + k * 0.085)
+        hgt = H * (0.2 + 0.08 * math.sin(k * 1.7) + (0.06 if 2 < k < 7 else 0))
+        _stone(ctx, x, base + (k % 2) * 10, W * 0.08, hgt, SH_BLUE, lean=0.02 * (k - 4) / 4, k=k + 60)
+    if o.get("quarry"):
+        # a pillar being levered out with wooden wedges; people pulling ropes (Neolithic, adults)
+        lev = 0.06 * (0.5 + 0.5 * math.sin(t * 1.5))
+        ctx.save()
+        ctx.translate(W * 0.75, base + 20)
+        ctx.rotate(-0.2 - lev)
+        _stone(ctx, 0, 0, W * 0.08, H * 0.26, SH_BLUE, k=77)
+        ctx.restore()
+        for k in range(3):
+            poly(ctx, [(W * 0.71 + k * 14, base + 10), (W * 0.72 + k * 14, base - 40), (W * 0.73 + k * 14, base + 10)])
+            fill(ctx, hexc("8a6a3a"))
+        for k in range(4):
+            _neolithic(ctx, W * (0.92 - k * 0.06), H * 0.93, 0.9, t, k, pull=True)
+        ctx.set_line_width(5)
+        ctx.set_source_rgba(0.75, 0.62, 0.4, 1)
+        ctx.move_to(W * 0.77, base - H * 0.2)
+        ctx.line_to(W * 0.98, H * 0.93 - 150)
+        ctx.stroke()
+        glow(ctx, W * 0.3, H * 0.9, 120, hexc("ff8a3a"), 0.4 + 0.1 * math.sin(t * 9))
+
+
+def _neolithic(ctx, x, y, s, t, k, pull=False):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    sw = math.sin(t * 2.5 + k * 1.3)
+    ctx.rotate((-0.25 if pull else 0) + 0.05 * sw)
+    for dx in (-18, 6):
+        rrect(ctx, dx, -80, 14, 80, 6)
+        fill(ctx, hexc("b8865a"))
+    poly(ctx, [(-34, -200), (34, -200), (40, -70), (-40, -70)])
+    fill(ctx, (hexc("8a6a42"), hexc("6a5a3a"), hexc("9a7a4a"))[k % 3])
+    ctx.move_to(-34, -150)
+    ctx.line_to(34, -140)
+    ctx.set_line_width(5)
+    ctx.set_source_rgba(0.35, 0.25, 0.15, 1)
+    ctx.stroke()
+    ellipse(ctx, 0, -226, 24, 27)
+    fill(ctx, hexc("c8946a"))
+    ctx.arc(0, -232, 26, math.pi * 0.9, TAU + 0.1)
+    fill(ctx, hexc("3a2a1a"))
+    ctx.set_line_width(13)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_source_rgba(0.75, 0.52, 0.36, 1)
+    ctx.move_to(-20, -185)
+    ctx.line_to(-80, -170 - 20 * sw)
+    ctx.move_to(20, -185)
+    ctx.line_to(-70, -160 - 20 * sw)
+    ctx.stroke()
+    ctx.restore()
+
+
+def sc_shsledge(ctx, t, o):
+    hor = 0.48
+    _sh_land(ctx, t, o, hor)
+    # timber rails laid on the ground in perspective, the sledge with a stone sliding along
+    off = (t * 30) % 90
+    for k in range(-2, 16):
+        x = k * 90 - off
+        poly(ctx, [(x, H * 0.79), (x + 40, H * 0.79), (x + 60, H * 0.87), (x + 20, H * 0.87)])
+        fill(ctx, hexc("6a4a2a"))
+    for yy in (0.8, 0.855):
+        ctx.move_to(-20, H * yy)
+        ctx.line_to(W + 20, H * yy - 10)
+        ctx.set_line_width(16)
+        ctx.set_source_rgba(0.55, 0.4, 0.25, 1)
+        ctx.stroke()
+    sx = W * 0.32 + 10 * math.sin(t * 0.5)
+    rrect(ctx, sx - 200, H * 0.76, 400, 40, 10)
+    fill(ctx, hexc("7a5a36"))
+    ctx.save()
+    ctx.translate(sx, H * 0.76 - 52)
+    ctx.rotate(math.pi / 2)
+    _stone(ctx, 0, 180, 110, 360, SH_BLUE, k=88)
+    ctx.restore()
+    ctx.set_line_width(6)
+    ctx.set_source_rgba(0.8, 0.68, 0.45, 1)
+    for k in range(3):
+        ctx.move_to(sx + 200, H * 0.77 + k * 10)
+        ctx.line_to(W * 0.98, H * 0.74 + k * 30)
+    ctx.stroke()
+    n = o.get("people", 6)
+    for k in range(n):
+        _neolithic(ctx, W * (0.6 + k * 0.07), H * (0.95 - (k % 2) * 0.03), 0.95, t, k, pull=True)
+
+
+def sc_shfeast(ctx, t, o):
+    sky(ctx, hexc("060814"), hexc("1a1426"), H * 0.52)
+    _stars(ctx, t, n=150, ymax=0.45)
+    ctx.rectangle(0, H * 0.5, W, H)
+    fill(ctx, lin(0, H * 0.5, 0, H, [(0, hexc("1a2014")), (1, hexc("0a0c08"))]))
+    _stonehenge(ctx, W * 0.5, H * 0.56, W * 0.32, H * 0.035, t, H * 0.09, light=0.35)
+    fl = 0.8 + 0.15 * math.sin(t * 11) + 0.08 * math.sin(t * 27)
+    fx, fy = W * 0.5, H * 0.82
+    glow(ctx, fx, fy - 60, 800, hexc("ff8a2a"), 0.35 * fl)
+    # timber houses of the nearby village
+    for k, x in enumerate((0.1, 0.88)):
+        poly(ctx, [(W * x - 90, H * 0.7), (W * x, H * 0.6), (W * x + 90, H * 0.7)])
+        fill(ctx, hexc("3a2a18"))
+        ctx.rectangle(W * x - 70, H * 0.7, 140, 70)
+        fill(ctx, hexc("2a1e12"))
+    for k, (x, s) in enumerate(((0.22, 0.95), (0.36, 0.85), (0.64, 0.85), (0.78, 0.95))):
+        ctx.save()
+        ctx.translate(W * x, H * 0.88)
+        ctx.scale(s, s)
+        ctx.rotate(0.04 * math.sin(t * 1.3 + k))
+        rrect(ctx, -38, -200, 76, 200, 26)
+        fill(ctx, hexc("1a100a"))
+        ellipse(ctx, 0, -226, 26, 30)
+        fill(ctx, hexc("1a100a"))
+        ctx.restore()
+    for k in range(7):
+        ph = t * 3 + k
+        hh = 110 + 40 * math.sin(ph * 1.7)
+        x = fx - 60 + k * 20
+        ctx.move_to(x - 26, fy)
+        ctx.curve_to(x - 30, fy - hh * 0.5, x + 10 * math.sin(ph), fy - hh * 0.8, x + 4 * math.sin(ph * 1.3), fy - hh)
+        ctx.curve_to(x + 20, fy - hh * 0.6, x + 26, fy - hh * 0.3, x + 26, fy)
+        ctx.close_path()
+        fill(ctx, (1, 0.45 + 0.1 * (k % 3), 0.1, 0.8))
+    # pig roasting on a spit, turning
+    ctx.set_line_width(6)
+    ctx.set_source_rgba(0.3, 0.2, 0.1, 1)
+    ctx.move_to(fx - 200, fy - 150)
+    ctx.line_to(fx + 200, fy - 150)
+    ctx.stroke()
+    ctx.save()
+    ctx.translate(fx, fy - 150)
+    ctx.rotate(0.15 * math.sin(t * 1.5))
+    ellipse(ctx, 0, 0, 120, 50)
+    fill(ctx, hexc("8a3a1a"))
+    ellipse(ctx, 110, -10, 34, 26)
+    fill(ctx, hexc("7a321a"))
+    ctx.restore()
+    for k in range(24):
+        ph = (t * 0.6 + k / 24) % 1.0
+        ctx.arc(fx + 80 * math.sin(k * 2.7 + ph * 3), fy - 60 - ph * 700, 3, 0, TAU)
+        fill(ctx, (1, 0.75, 0.3, 1 - ph))
+
+
+SCENES_SH = {"shplain": sc_shplain, "shclose": sc_shclose, "shmap": sc_shmap, "shpreseli": sc_shpreseli,
+             "shsledge": sc_shsledge, "shfeast": sc_shfeast}
+
+
+
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
 SCENES.update(SCENES_P2)
@@ -7663,6 +8079,7 @@ SCENES.update(SCENES_RN)
 SCENES.update(SCENES_GT)
 SCENES.update(SCENES_NZ)
 SCENES.update(SCENES_TC)
+SCENES.update(SCENES_SH)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

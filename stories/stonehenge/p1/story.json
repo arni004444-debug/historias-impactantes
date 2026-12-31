@@ -1,0 +1,267 @@
+{
+ "story_id": "stonehenge",
+ "title": "Las piedras viajeras",
+ "subtitle": "INGLATERRA · 1923",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "part": 1,
+ "beats": [
+  {
+   "text": "Mil novecientos veintitrés. Una llanura del sur de Inglaterra.",
+   "vscene": {
+    "scene": "shplain",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "Inglaterra"
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "INGLATERRA · 1923",
+     "word": "Inglaterra",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Aquí se levanta un círculo de piedras gigantes, que lleva en pie cinco mil años. Stonehenge.",
+   "vscene": {
+    "scene": "shplain",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "Stonehenge",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Tú eres geólogo. Y te han pedido resolver una pregunta muy sencilla.",
+   "vscene": {
+    "scene": "shplain",
+    "actors": [
+     {
+      "name": "historian",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.5,
+      "view": "back"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "¿De dónde salieron estas piedras?",
+   "vscene": {
+    "scene": "shclose",
+    "actors": [
+     {
+      "name": "historian",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Las grandes son de la zona. Pero hay otras más pequeñas, de un color azulado.",
+   "vscene": {
+    "scene": "shclose",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Y esa roca no existe en ningún lugar cerca de aquí.",
+   "vscene": {
+    "scene": "shclose",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "ningún"
+    }
+   ]
+  },
+  {
+   "text": "Tomas una muestra con tu martillo, y la comparas con rocas de todo el país.",
+   "vscene": {
+    "scene": "shclose",
+    "actors": [],
+    "opts": {
+     "sample": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "rock",
+     "word": "martillo"
+    }
+   ]
+  },
+  {
+   "text": "Durante meses, ninguna encaja. Hasta que llega una de unas colinas de Gales.",
+   "vscene": {
+    "scene": "shpreseli",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "Gales"
+    }
+   ]
+  },
+  {
+   "text": "Es exactamente la misma piedra.",
+   "vscene": {
+    "scene": "shpreseli",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "misma"
+    }
+   ]
+  },
+  {
+   "text": "Pero esas colinas están a más de doscientos kilómetros de Stonehenge.",
+   "vscene": {
+    "scene": "shmap",
+    "actors": [],
+    "opts": {
+     "route": "preseli"
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "kilómetros",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Y cada piedra pesa como un coche. Hay más de ochenta.",
+   "vscene": {
+    "scene": "shmap",
+    "actors": [],
+    "opts": {
+     "route": "preseli"
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Hace cinco mil años no había ruedas, ni caballos para tirar, ni carreteras.",
+   "vscene": {
+    "scene": "shplain",
+    "actors": [],
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "¿Cómo pudieron traerlas desde tan lejos? ¿Y por qué?",
+   "vscene": {
+    "scene": "shplain",
+    "actors": [
+     {
+      "name": "historian",
+      "kind": "bust",
+      "expr": "scared",
+      "look": -0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Y ahora, ¿qué haces?",
+   "seed": 93,
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "shplain",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: viajas a Gales a buscar la cantera.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: investigas cómo pudieron traerlas.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver la parte dos.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Viajas a Gales",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Cómo las trajeron",
+  "image": "cards/b.png"
+ }
+}

@@ -1,69 +1,39 @@
 {
  "current_story": {
-  "id": "terracota",
-  "title": "El ejército bajo tierra",
-  "subtitle": "CHINA · 1974",
+  "id": "stonehenge",
+  "title": "Las piedras viajeras",
+  "subtitle": "INGLATERRA · 1923",
   "parts_planned": 3,
-  "url_sha": "83619d5410cc84b6a46b574441c42c35829a83d4",
+  "url_sha": "710abca915016fb001afc40fcbaadf0c9d23b942",
   "part1": {
-   "folder": "stories/terracota/p1",
-   "publish_at": "2026-12-30 14:00 Europe/Madrid",
+   "folder": "stories/stonehenge/p1",
+   "url_sha": "710abca915016fb001afc40fcbaadf0c9d23b942",
+   "publish_at": "2026-12-31 21:30 Europe/Madrid",
    "options": {
-    "A": "Sigues excavando",
-    "B": "Buscas a quién protegía"
-   },
-   "published": "2026-12-30 13:51",
-   "instagram": {
-    "media_id": "17919117369569706",
-    "comment_a": "18179667967459655",
-    "comment_b": "18137958826796763"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Viajas a Gales",
+    "B": "Cómo las trajeron"
    }
   },
   "part2": {
    "folders": {
-    "A": "stories/terracota/p2a",
-    "B": "stories/terracota/p2b"
+    "A": "stories/stonehenge/p2a",
+    "B": "stories/stonehenge/p2b"
    },
-   "publish_at": "2026-12-30 21:30 Europe/Madrid",
+   "publish_at": "2027-01-01 14:00 Europe/Madrid",
    "options": {
-    "A": "Pides abrir la tumba",
-    "B": "La estudias sin tocarla"
-   },
-   "branch": "A",
-   "published": "2026-12-30 21:21",
-   "instagram": {
-    "media_id": "18027013130957599",
-    "comment_a": "18097702772200985",
-    "comment_b": "18181788346457043"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Mueves una piedra",
+    "B": "Por qué lo construyeron"
    }
   },
   "final": {
    "folders": {
-    "A": "stories/terracota/p3a",
-    "B": "stories/terracota/p3b"
+    "A": "stories/stonehenge/p3a",
+    "B": "stories/stonehenge/p3b"
    },
-   "publish_at": "2026-12-31 14:00 Europe/Madrid",
-   "branch": "A",
-   "published": "2026-12-31 13:51",
-   "instagram": {
-    "media_id": "18002550020834800",
-    "comment_close": "18108785315562674"
-   }
+   "publish_at": "2027-01-01 21:30 Europe/Madrid"
   },
-  "last_part_published": 3,
-  "finished": true
+  "last_part_published": 0,
+  "finished": false
  },
  "finished_stories": [
   "mary-celeste",
@@ -273,24 +243,23 @@
   }
  ],
  "previous_story": {
-  "id": "nazca",
-  "title": "Las líneas del desierto",
-  "subtitle": "PERÚ · 1941",
+  "id": "terracota",
+  "title": "El ejército bajo tierra",
+  "subtitle": "CHINA · 1974",
   "parts_planned": 3,
-  "url_sha": "d75d97b5a4fa501cee50cc18daf7b425bed768ca",
+  "url_sha": "83619d5410cc84b6a46b574441c42c35829a83d4",
   "part1": {
-   "folder": "stories/nazca/p1",
-   "url_sha": "8d3b41c81b5ab4c583a84d67355072e052ad9eb4",
-   "publish_at": "2026-12-28 21:30 Europe/Madrid",
+   "folder": "stories/terracota/p1",
+   "publish_at": "2026-12-30 14:00 Europe/Madrid",
    "options": {
-    "A": "Las estudias desde el suelo",
-    "B": "Dibujas el mapa entero"
+    "A": "Sigues excavando",
+    "B": "Buscas a quién protegía"
    },
-   "published": "2026-12-28 21:21",
+   "published": "2026-12-30 13:51",
    "instagram": {
-    "media_id": "18153678256604995",
-    "comment_a": "17923086666259071",
-    "comment_b": "18128328071472576"
+    "media_id": "17919117369569706",
+    "comment_a": "18179667967459655",
+    "comment_b": "18137958826796763"
    },
    "winner": "A",
    "votes": {
@@ -301,20 +270,20 @@
   },
   "part2": {
    "folders": {
-    "A": "stories/nazca/p2a",
-    "B": "stories/nazca/p2b"
+    "A": "stories/terracota/p2a",
+    "B": "stories/terracota/p2b"
    },
-   "publish_at": "2026-12-29 14:00 Europe/Madrid",
+   "publish_at": "2026-12-30 21:30 Europe/Madrid",
    "options": {
-    "A": "¿Un calendario del cielo?",
-    "B": "¿Cómo las hicieron?"
+    "A": "Pides abrir la tumba",
+    "B": "La estudias sin tocarla"
    },
    "branch": "A",
-   "published": "2026-12-29 13:51",
+   "published": "2026-12-30 21:21",
    "instagram": {
-    "media_id": "17996546784105320",
-    "comment_a": "18120991610617315",
-    "comment_b": "17923023033547967"
+    "media_id": "18027013130957599",
+    "comment_a": "18097702772200985",
+    "comment_b": "18181788346457043"
    },
    "winner": "A",
    "votes": {
@@ -325,15 +294,15 @@
   },
   "final": {
    "folders": {
-    "A": "stories/nazca/p3a",
-    "B": "stories/nazca/p3b"
+    "A": "stories/terracota/p3a",
+    "B": "stories/terracota/p3b"
    },
-   "publish_at": "2026-12-29 21:30 Europe/Madrid",
+   "publish_at": "2026-12-31 14:00 Europe/Madrid",
    "branch": "A",
-   "published": "2026-12-29 21:21",
+   "published": "2026-12-31 13:51",
    "instagram": {
-    "media_id": "18085084274382781",
-    "comment_close": "17962282659340746"
+    "media_id": "18002550020834800",
+    "comment_close": "18108785315562674"
    }
   },
   "last_part_published": 3,

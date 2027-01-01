@@ -1,0 +1,199 @@
+{
+ "story_id": "pirireis",
+ "title": "El mapa del almirante",
+ "subtitle": "ESTAMBUL · 1929",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "part": 2,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B, comparar el mapa con uno moderno.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "compare": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Europa y África están casi perfectas. Las costas, los cabos, hasta algunas islas.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "compare": true
+    }
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "América también se parece bastante. Se ven las islas del Caribe y la costa de Brasil.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "compare": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Pero abajo del todo pasa algo raro. La costa de América, en vez de seguir hacia el sur, gira hacia el este.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "south": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "gira"
+    }
+   ]
+  },
+  {
+   "text": "Y se alarga de una forma que no aparece en ningún mapa de la época.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "south": true
+    }
+   },
+   "move": "crane_down",
+   "caption_box": true
+  },
+  {
+   "text": "Como si el almirante hubiera dibujado una tierra que nadie conocía.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [
+     {
+      "name": "historian",
+      "kind": "bust",
+      "expr": "worried",
+      "look": 0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "dolly_out",
+   "caption_y": 1720
+  },
+  {
+   "text": "Piri Reis no era un cualquiera. Fue uno de los mejores marinos de su tiempo.",
+   "vscene": {
+    "scene": "prship",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "marinos"
+    }
+   ]
+  },
+  {
+   "text": "Y escribió un libro enorme, con mapas de todas las costas e islas del Mediterráneo.",
+   "vscene": {
+    "scene": "prship",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Su libro se copió a mano durante siglos, y hoy hay ejemplares en museos de todo el mundo.",
+   "vscene": {
+    "scene": "prlibrary",
+    "actors": [],
+    "opts": {
+     "open": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "libro"
+    }
+   ]
+  },
+  {
+   "text": "Pero su mapa de América guarda dos misterios. Uno tiene que ver con Colón. Y el otro, con el fin del mundo.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "south": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "misterios"
+    }
+   ]
+  },
+  {
+   "text": "Y ahora, ¿qué haces?",
+   "seed": 96,
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: buscas el mapa perdido de Colón.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: investigas qué hay al sur del mapa.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver el final.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "El mapa de Colón",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Lo que hay al sur",
+  "image": "cards/b.png"
+ }
+}

@@ -145,3 +145,7 @@ decide la Parte N+1" + hashtags (#historias #misterio #terror #historiasdemiedo 
 ## Stonehenge (stonehenge) — dic 2026
 - Escenas SH: shplain (sunrise, crowd, night), shclose (sample), shmap (route=preseli/scotland/sarsen; mapa de Gran Bretaña GB_COAST), shpreseli (quarry), shsledge (people), shfeast. Helpers `_stonehenge()`, `_stone()`, `_neolithic()`.
 - Las tarjetas A/B recortan el centro: renderizar con zoom/focus sobre la acción.
+
+## Piri Reis (pirireis) — ene 2027
+- Escenas PR: prmap (notes, magnifier, compare, south, missing), prpalace (night), prlibrary (open, crate), prship (galera otomana), price (Antártida). Helper `_pr_map()`.
+- Nunca encadenar narrate + render dentro de un comando en primer plano de más de 10 min: usar nohup y comprobar después (un timeout mató una narración a medias).

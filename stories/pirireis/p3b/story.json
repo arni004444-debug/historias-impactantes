@@ -1,0 +1,198 @@
+{
+ "story_id": "pirireis",
+ "title": "El mapa del almirante",
+ "subtitle": "ESTAMBUL · 1929",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "B",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción B, investigar qué hay al sur del mapa.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "south": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "En los años sesenta, un profesor publicó un libro con una idea increíble.",
+   "vscene": {
+    "scene": "prlibrary",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "libro"
+    }
+   ]
+  },
+  {
+   "text": "Decía que esa costa del sur era la Antártida. Pero sin hielo.",
+   "vscene": {
+    "scene": "price",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "hielo"
+    }
+   ]
+  },
+  {
+   "text": "Y que alguien la había dibujado hace miles de años, antes de que se congelara.",
+   "vscene": {
+    "scene": "price",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "congelara"
+    }
+   ]
+  },
+  {
+   "text": "El problema es que la Antártida no se descubrió hasta trescientos años después. Y lleva millones de años bajo el hielo.",
+   "vscene": {
+    "scene": "price",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Los expertos tienen otra explicación. Al almirante se le acabó el pergamino, y dobló la costa hacia el este para que cupiera.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "south": true,
+     "compare": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "pergamino"
+    }
+   ]
+  },
+  {
+   "text": "Hoy, el mapa de Piri Reis se guarda en el mismo palacio donde apareció. Casi nunca se enseña, porque es muy frágil.",
+   "vscene": {
+    "scene": "prpalace",
+    "actors": [],
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "frágil",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "MAPA DE PIRI REIS",
+     "word": "Reis",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Y los dos tercios que faltan nunca se han encontrado. Quizá sigan en algún archivo, esperando a que alguien abra la caja correcta.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "missing": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Hoy es uno de los mapas más famosos de la historia. Turquía llegó a ponerlo incluso en uno de sus billetes.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "billetes"
+    }
+   ]
+  },
+  {
+   "text": "Es una historia real. Y empezó con un trozo de piel olvidado en un palacio.",
+   "vscene": {
+    "scene": "prlibrary",
+    "actors": [],
+    "opts": {
+     "open": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "palacio",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "ESTAMBUL · TURQUÍA",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

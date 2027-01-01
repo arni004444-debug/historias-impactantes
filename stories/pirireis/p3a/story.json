@@ -1,0 +1,192 @@
+{
+ "story_id": "pirireis",
+ "title": "El mapa del almirante",
+ "subtitle": "ESTAMBUL · 1929",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "branch": "A",
+ "final": true,
+ "part": 3,
+ "beats": [
+  {
+   "text": "En el vídeo anterior elegisteis la opción A, buscar el mapa perdido de Colón.",
+   "vscene": {
+    "scene": "prship",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true
+  },
+  {
+   "text": "Colón dibujó mapas de sus viajes. Pero ninguno hecho por él ha llegado hasta hoy.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "mapas"
+    }
+   ]
+  },
+  {
+   "text": "Se cree que uno acabó en manos turcas tras una batalla en el mar, y así llegó hasta Piri Reis.",
+   "vscene": {
+    "scene": "prship",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "batalla"
+    }
+   ]
+  },
+  {
+   "text": "Por eso este mapa es tan valioso. Es lo más parecido que existe a ver el Nuevo Mundo con los ojos de Colón.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "ojos",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Incluso tiene sus errores. Algunas islas del Caribe aparecen donde él creía que estaban, no donde están de verdad.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "magnifier": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Buscas el original en archivos de medio mundo. Pero el mapa de Colón sigue sin aparecer.",
+   "vscene": {
+    "scene": "prlibrary",
+    "actors": [],
+    "opts": {
+     "crate": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Hoy, el mapa de Piri Reis se guarda en el mismo palacio donde apareció. Casi nunca se enseña, porque es muy frágil.",
+   "vscene": {
+    "scene": "prpalace",
+    "actors": [],
+    "opts": {
+     "night": true
+    }
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "frágil",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "MAPA DE PIRI REIS",
+     "word": "Reis",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Y los dos tercios que faltan nunca se han encontrado. Quizá sigan en algún archivo, esperando a que alguien abra la caja correcta.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "missing": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true
+  },
+  {
+   "text": "Hoy es uno de los mapas más famosos de la historia. Turquía llegó a ponerlo incluso en uno de sus billetes.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "billetes"
+    }
+   ]
+  },
+  {
+   "text": "Es una historia real. Y empezó con un trozo de piel olvidado en un palacio.",
+   "vscene": {
+    "scene": "prlibrary",
+    "actors": [],
+    "opts": {
+     "open": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "palacio",
+     "offset": -0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "ESTAMBUL · TURQUÍA",
+     "word": "real",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "Esta historia ha terminado. Comenta qué historia quieres para la próxima.",
+   "end": true,
+   "hold": true
+  },
+  {
+   "text": "Y sígueme para no perdértela.",
+   "end": true,
+   "hold": true
+  }
+ ]
+}

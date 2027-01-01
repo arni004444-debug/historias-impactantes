@@ -128,12 +128,6 @@
  "story_finished": true,
  "youtube_queue": [
   {
-   "item": "voynich p2a",
-   "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
-   "path": "stories/voynich/p2a/yt.mp4",
-   "title": "El libro que nadie puede leer — Parte 2 | ¿Qué harías tú? 📜 #shorts"
-  },
-  {
    "item": "voynich p3a FINAL",
    "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
    "path": "stories/voynich/p3a/yt.mp4",
@@ -420,6 +414,14 @@
    "title": "El libro que nadie puede leer — Parte 1 | ¿Qué harías tú? 📜 #shorts",
    "video_id": "pl64Zx9iWlg",
    "uploaded": "2026-12-31 09:06"
+  },
+  {
+   "item": "voynich p2a",
+   "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
+   "path": "stories/voynich/p2a/yt.mp4",
+   "title": "El libro que nadie puede leer — Parte 2 | ¿Qué harías tú? 📜 #shorts",
+   "video_id": "bxm6QUOy4kY",
+   "uploaded": "2027-01-01 09:06"
   }
  ]
 }

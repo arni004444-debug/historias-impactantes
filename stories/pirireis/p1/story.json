@@ -1,0 +1,266 @@
+{
+ "story_id": "pirireis",
+ "title": "El mapa del almirante",
+ "subtitle": "ESTAMBUL · 1929",
+ "ambience": [
+  "wind"
+ ],
+ "music": true,
+ "particles": "none",
+ "toon": false,
+ "cover_image": "cards/cover.png",
+ "part": 1,
+ "beats": [
+  {
+   "text": "Mil novecientos veintinueve. Estambul, en Turquía.",
+   "vscene": {
+    "scene": "prpalace",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "gust",
+     "word": "Estambul"
+    }
+   ],
+   "fx": [
+    {
+     "type": "title",
+     "text": "ESTAMBUL · 1929",
+     "word": "Estambul",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "text": "El antiguo palacio de los sultanes se está convirtiendo en un museo.",
+   "vscene": {
+    "scene": "prpalace",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Tú eres historiador. Y te han pedido ordenar su biblioteca, cerrada durante siglos.",
+   "vscene": {
+    "scene": "prlibrary",
+    "actors": [
+     {
+      "name": "historian",
+      "x": 0.5,
+      "y": 1.0,
+      "h": 0.5,
+      "view": "back"
+     }
+    ],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "footsteps",
+     "word": "biblioteca"
+    }
+   ]
+  },
+  {
+   "text": "Entre montañas de papeles viejos, encuentras una caja olvidada.",
+   "vscene": {
+    "scene": "prlibrary",
+    "actors": [],
+    "opts": {
+     "crate": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "door",
+     "word": "caja"
+    }
+   ]
+  },
+  {
+   "text": "Dentro hay un pergamino enrollado, hecho de piel de gacela.",
+   "vscene": {
+    "scene": "prlibrary",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "pergamino"
+    }
+   ]
+  },
+  {
+   "text": "Lo abres con cuidado. Y te quedas sin palabras.",
+   "vscene": {
+    "scene": "prlibrary",
+    "actors": [],
+    "opts": {
+     "open": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "palabras",
+     "offset": -0.5
+    }
+   ]
+  },
+  {
+   "text": "Es un mapa. Con barcos, brújulas, montañas y animales dibujados a mano.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "crane_up",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "paper",
+     "word": "mapa"
+    }
+   ]
+  },
+  {
+   "text": "Al pie hay una firma. Piri Reis, almirante de la flota turca.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "notes": true,
+     "magnifier": true
+    }
+   },
+   "move": "push_focus",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "word": "almirante"
+    }
+   ]
+  },
+  {
+   "text": "Y una fecha. Mil quinientos trece. Solo veintiún años después del primer viaje de Colón.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in",
+   "caption_box": true,
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "trece"
+    }
+   ]
+  },
+  {
+   "text": "En él aparece América. Pero en esa época, casi nadie en Europa sabía cómo era.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "truck_right",
+   "caption_box": true
+  },
+  {
+   "text": "Además, el mapa está roto. Solo se conserva una parte. El resto ha desaparecido.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "missing": true
+    }
+   },
+   "move": "dolly_out",
+   "caption_box": true
+  },
+  {
+   "text": "Con los años, muchos lo llamarán uno de los mapas más misteriosos del mundo.",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {
+     "magnifier": true
+    }
+   },
+   "move": "truck_left",
+   "caption_box": true
+  },
+  {
+   "text": "¿Cómo pudo un almirante turco dibujar América tan pronto?",
+   "vscene": {
+    "scene": "prmap",
+    "actors": [
+     {
+      "name": "historian",
+      "kind": "bust",
+      "expr": "scared",
+      "look": -0.3
+     }
+    ],
+    "opts": {},
+    "bg_blur": 5,
+    "caption_y": 1720
+   },
+   "move": "push_focus",
+   "caption_y": 1720
+  },
+  {
+   "text": "Y ahora, ¿qué haces?",
+   "seed": 95,
+   "pause": 0.3,
+   "caption_box": true,
+   "vscene": {
+    "scene": "prmap",
+    "actors": [],
+    "opts": {}
+   },
+   "move": "dolly_in"
+  },
+  {
+   "text": "La A: lees las notas escritas en el mapa.",
+   "end": true,
+   "cards": "A"
+  },
+  {
+   "text": "O la B: lo comparas con un mapa moderno.",
+   "hold": true,
+   "end": true,
+   "cards": "AB"
+  },
+  {
+   "text": "Sígueme para ver la parte dos.",
+   "hold": true,
+   "end": true
+  }
+ ],
+ "option_a": {
+  "label": "Lees las notas",
+  "image": "cards/a.png"
+ },
+ "option_b": {
+  "label": "Lo comparas",
+  "image": "cards/b.png"
+ }
+}

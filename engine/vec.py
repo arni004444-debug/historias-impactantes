@@ -8063,6 +8063,349 @@ SCENES_SH = {"shplain": sc_shplain, "shclose": sc_shclose, "shmap": sc_shmap, "s
 
 
 
+
+# ------------------------------------------------------------------ Mapa de Piri Reis (Estambul)
+PR_PARCH = (hexc("e8d2a0"), hexc("c8a870"), hexc("8a6a3a"))
+
+# simplified coastlines in map-unit coords (0..1 across the surviving fragment)
+PR_SA = [(0.05, 0.02), (0.16, 0.06), (0.24, 0.14), (0.34, 0.2), (0.42, 0.3), (0.46, 0.38), (0.44, 0.46), (0.4, 0.54),
+         (0.36, 0.62), (0.34, 0.7), (0.38, 0.78), (0.5, 0.84), (0.66, 0.88), (0.82, 0.9), (0.96, 0.92), (0.96, 1.0), (0.0, 1.0), (0.0, 0.02)]
+PR_AF = [(1.0, 0.18), (0.9, 0.2), (0.84, 0.28), (0.82, 0.36), (0.86, 0.44), (0.9, 0.5), (0.92, 0.6), (1.0, 0.64)]
+PR_EU = [(1.0, 0.0), (0.88, 0.02), (0.84, 0.08), (0.88, 0.12), (1.0, 0.12)]
+PR_ISLES = [(0.3, 0.1, 0.05, 0.02), (0.36, 0.13, 0.03, 0.015), (0.27, 0.15, 0.02, 0.01), (0.62, 0.24, 0.012, 0.01), (0.64, 0.33, 0.01, 0.008)]
+
+
+def _pr_map(ctx, x0, y0, w, h, t, o):
+    """Draw the surviving fragment of the 1513 map on gazelle-skin parchment."""
+    # ragged parchment shape
+    rnd = np.random.default_rng(3)
+    edge = []
+    for k in range(24):
+        edge.append((x0 + w * k / 23, y0 + rnd.normal(0, 6)))
+    for k in range(24):
+        edge.append((x0 + w + rnd.normal(0, 6), y0 + h * k / 23))
+    for k in range(24):
+        edge.append((x0 + w - w * k / 23 - (w * 0.2 * (k / 23) ** 3), y0 + h + rnd.normal(0, 6)))
+    for k in range(24):
+        edge.append((x0 + rnd.normal(0, 6), y0 + h - h * k / 23))
+    poly(ctx, edge)
+    fill(ctx, lin(x0, y0, x0 + w, y0 + h, [(0, PR_PARCH[0]), (0.6, PR_PARCH[1]), (1, PR_PARCH[2])]))
+    ctx.save()
+    poly(ctx, edge)
+    ctx.clip()
+    # stains and wear
+    for k in range(14):
+        ellipse(ctx, x0 + rnd.random() * w, y0 + rnd.random() * h, 30 + rnd.random() * 60, 20 + rnd.random() * 40)
+        fill(ctx, (0.55, 0.4, 0.2, 0.08))
+    P = lambda pts: [(x0 + px * w, y0 + py * h) for px, py in pts]  # noqa: E731
+    # rhumb lines radiating from compass roses
+    for cx, cy in ((0.55, 0.35), (0.7, 0.7)):
+        for k in range(16):
+            a = k / 16 * TAU
+            ctx.move_to(x0 + cx * w, y0 + cy * h)
+            ctx.line_to(x0 + cx * w + math.cos(a) * w, y0 + cy * h + math.sin(a) * w)
+        ctx.set_line_width(1.5)
+        ctx.set_source_rgba(0.6, 0.3, 0.2, 0.35)
+        ctx.stroke()
+    # land: South America (left, coast bending east at the bottom), Africa and Iberia (right)
+    for pts, col in ((PR_SA, hexc("b89858")), (PR_AF, hexc("b89858")), (PR_EU, hexc("b89858"))):
+        poly(ctx, P(pts))
+        fill(ctx, (*col[:3], 0.55))
+        poly(ctx, P(pts))
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(0.35, 0.22, 0.1, 0.9)
+        ctx.stroke()
+    for ix, iy, rx, ry in PR_ISLES:
+        ellipse(ctx, x0 + ix * w, y0 + iy * h, rx * w, ry * h)
+        fill(ctx, hexc("c84a3a"))
+    # mountains, rivers and little animals inside South America
+    for k in range(7):
+        mx, my = x0 + w * (0.08 + (k % 4) * 0.06), y0 + h * (0.2 + (k // 4) * 0.25 + 0.05 * (k % 2))
+        poly(ctx, [(mx - 18, my + 14), (mx, my - 14), (mx + 18, my + 14)])
+        fill(ctx, (0.45, 0.3, 0.2, 0.75))
+    ctx.move_to(x0 + w * 0.05, y0 + h * 0.4)
+    ctx.curve_to(x0 + w * 0.2, y0 + h * 0.35, x0 + w * 0.25, y0 + h * 0.45, x0 + w * 0.38, y0 + h * 0.4)
+    ctx.set_line_width(4)
+    ctx.set_source_rgba(0.2, 0.35, 0.6, 0.8)
+    ctx.stroke()
+    # compass roses
+    for cx, cy, r in ((0.55, 0.35, 0.06), (0.7, 0.7, 0.05)):
+        X, Y, R = x0 + cx * w, y0 + cy * h, r * w
+        for k in range(8):
+            a = k / 8 * TAU + t * 0.05
+            poly(ctx, [(X, Y), (X + math.cos(a - 0.2) * R * 0.4, Y + math.sin(a - 0.2) * R * 0.4), (X + math.cos(a) * R, Y + math.sin(a) * R), (X + math.cos(a + 0.2) * R * 0.4, Y + math.sin(a + 0.2) * R * 0.4)])
+            fill(ctx, hexc("a83a2a") if k % 2 else hexc("2a4a7a"))
+    # a little ship on the ocean (bobbing)
+    sx, sy = x0 + w * 0.62, y0 + h * 0.52 + 4 * math.sin(t * 2)
+    poly(ctx, [(sx - 40, sy), (sx + 40, sy), (sx + 28, sy + 16), (sx - 28, sy + 16)])
+    fill(ctx, hexc("6a3a1a"))
+    poly(ctx, [(sx - 4, sy), (sx - 4, sy - 60), (sx + 34, sy - 10)])
+    fill(ctx, hexc("f0e6d0"))
+    # lines of script (notes) — emphasised when asked
+    notes = o.get("notes")
+    for k, (nx, ny) in enumerate(((0.12, 0.62), (0.5, 0.12), (0.62, 0.8), (0.2, 0.8))):
+        for j in range(4):
+            yy = y0 + h * (ny + j * 0.025)
+            ctx.move_to(x0 + w * nx, yy)
+            for q in range(12):
+                ctx.line_to(x0 + w * (nx + q * 0.012), yy + 3 * math.sin(q * 2.1 + j + k))
+            ctx.set_line_width(2.5 if not notes else 3.5)
+            ctx.set_source_rgba(0.25, 0.12, 0.08, 0.85)
+            ctx.stroke()
+        if notes:
+            glow(ctx, x0 + w * (nx + 0.07), y0 + h * (ny + 0.04), 90, (1, 0.95, 0.6), 0.25 + 0.15 * math.sin(t * 3 + k))
+    if o.get("compare"):
+        # modern coastline overlay in a pale dashed line, with the real coast of South America turning south
+        ctx.set_dash([14, 10], -t * 20)
+        ctx.move_to(x0 + w * 0.05, y0 + h * 0.02)
+        for px, py in ((0.2, 0.08), (0.34, 0.18), (0.46, 0.32), (0.44, 0.48), (0.36, 0.62), (0.28, 0.76), (0.22, 0.9), (0.18, 1.0)):
+            ctx.line_to(x0 + px * w, y0 + py * h)
+        ctx.set_line_width(5)
+        ctx.set_source_rgba(0.1, 0.55, 0.9, 0.9)
+        ctx.stroke()
+        ctx.set_dash([])
+    if o.get("south"):
+        glow(ctx, x0 + w * 0.6, y0 + h * 0.88, 260, (1, 1, 1), 0.2 + 0.15 * math.sin(t * 3))
+        ellipse(ctx, x0 + w * 0.62, y0 + h * 0.88, w * 0.35, h * 0.07)
+        ctx.set_line_width(6)
+        ctx.set_source_rgba(0.9, 0.2, 0.2, 0.85)
+        ctx.stroke()
+    ctx.restore()
+    poly(ctx, edge)
+    ctx.set_line_width(6)
+    ctx.set_source_rgba(*PR_PARCH[2][:3], 0.8)
+    ctx.stroke()
+    if o.get("missing"):
+        # the lost two thirds: dashed outline of the full map continuing to the right
+        ctx.set_dash([20, 14])
+        ctx.rectangle(x0, y0, w * 2.6, h)
+        ctx.set_line_width(4)
+        ctx.set_source_rgba(1, 1, 1, 0.5)
+        ctx.stroke()
+        ctx.set_dash([])
+
+
+def sc_prmap(ctx, t, o):
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("2a1a10")), (1, hexc("140c06"))]))
+    # wooden table grain
+    for k in range(18):
+        y = H * (0.05 + k * 0.055)
+        ctx.move_to(0, y)
+        ctx.curve_to(W * 0.3, y + 8, W * 0.6, y - 8, W, y + 4)
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(0.5, 0.3, 0.15, 0.25)
+        ctx.stroke()
+    glow(ctx, W * 0.5, H * 0.45, 800, hexc("ffd890"), 0.2)
+    mw, mh = W * 0.86, H * 0.66
+    x0 = W * 0.07 if not o.get("missing") else W * 0.04
+    _pr_map(ctx, x0, H * 0.16, mw if not o.get("missing") else mw * 0.36, mh, t, o)
+    if o.get("magnifier"):
+        mx = W * (0.35 + 0.15 * math.sin(t * 0.6))
+        my = H * (0.5 + 0.1 * math.cos(t * 0.5))
+        ctx.arc(mx, my, 140, 0, TAU)
+        fill(ctx, (1, 1, 0.95, 0.15))
+        ctx.arc(mx, my, 140, 0, TAU)
+        ctx.set_line_width(16)
+        ctx.set_source_rgba(0.55, 0.42, 0.2, 1)
+        ctx.stroke()
+        ctx.set_line_width(26)
+        ctx.move_to(mx + 100, my + 100)
+        ctx.line_to(mx + 230, my + 230)
+        ctx.set_source_rgba(0.25, 0.15, 0.08, 1)
+        ctx.stroke()
+
+
+def sc_prpalace(ctx, t, o):
+    hor = 0.6
+    if o.get("night"):
+        sky(ctx, hexc("0a1028"), hexc("3a2a4a"), H * hor)
+        _stars(ctx, t, n=120, ymax=0.5)
+    else:
+        sky(ctx, hexc("3a3a6a"), hexc("f0a060"), H * hor)
+        glow(ctx, W * 0.75, H * hor - 60, 360, hexc("ffc070"), 0.6)
+    # skyline of domes and minarets
+    base = H * hor
+    col = hexc("2a1e2a") if not o.get("night") else hexc("14101c")
+    for k, (x, r) in enumerate(((0.22, 110), (0.5, 160), (0.78, 120))):
+        X = W * x
+        ctx.rectangle(X - r * 1.2, base - r * 0.9, r * 2.4, r * 0.9)
+        fill(ctx, col)
+        ctx.arc(X, base - r * 0.9, r, math.pi, TAU)
+        fill(ctx, col)
+        ctx.rectangle(X - 3, base - r * 1.9 - 30, 6, 40)
+        fill(ctx, col)
+        for s_ in (-1, 1):
+            mx = X + s_ * r * 1.5
+            ctx.rectangle(mx - 10, base - r * 2.4, 20, r * 2.4)
+            fill(ctx, col)
+            poly(ctx, [(mx - 12, base - r * 2.4), (mx, base - r * 2.8), (mx + 12, base - r * 2.4)])
+            fill(ctx, col)
+            ctx.rectangle(mx - 16, base - r * 1.8, 32, 8)
+            fill(ctx, col)
+    # lit windows
+    for k in range(20):
+        x, y = W * (0.05 + (k * 0.047) % 0.9), base - 30 - (k % 3) * 24
+        a = 0.5 + 0.5 * math.sin(t * 0.8 + k * 1.7)
+        ctx.rectangle(x, y, 10, 14)
+        fill(ctx, (1, 0.8, 0.4, 0.4 + 0.5 * a))
+    # the Bosphorus with reflections and boats
+    ctx.rectangle(0, base, W, H)
+    fill(ctx, lin(0, base, 0, H, [(0, hexc("3a3a5a") if not o.get("night") else hexc("0e1224")), (1, hexc("14182a"))]))
+    for k in range(40):
+        y = base + 20 + (k * 37) % int(H * 0.38)
+        x = (k * 131 + t * 20) % W
+        ctx.move_to(x, y)
+        ctx.line_to(x + 50, y)
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(1, 0.8, 0.5, 0.25)
+        ctx.stroke()
+    bx = (t * 30) % (W + 300) - 150
+    poly(ctx, [(bx - 80, H * 0.75), (bx + 80, H * 0.75), (bx + 60, H * 0.78), (bx - 60, H * 0.78)])
+    fill(ctx, hexc("1a1218"))
+    for k in range(5):
+        glow(ctx, W * (0.1 + k * 0.2), base + 60, 40, hexc("ffc070"), 0.2)
+
+
+def sc_prlibrary(ctx, t, o):
+    ctx.rectangle(0, 0, W, H)
+    fill(ctx, lin(0, 0, 0, H, [(0, hexc("2a1c12")), (1, hexc("120a06"))]))
+    # tiled arch at the back
+    ctx.arc(W * 0.5, H * 0.32, W * 0.34, math.pi, TAU)
+    ctx.line_to(W * 0.84, H * 0.62)
+    ctx.line_to(W * 0.16, H * 0.62)
+    ctx.close_path()
+    fill(ctx, hexc("1e3a4a"))
+    for r in range(6):
+        for c in range(8):
+            x, y = W * 0.18 + c * W * 0.08, H * 0.32 + r * H * 0.05
+            ctx.rectangle(x, y, W * 0.07, H * 0.045)
+            fill(ctx, (0.25 + 0.1 * ((r + c) % 2), 0.5, 0.6, 0.35))
+    # shelves with old books and scrolls
+    for s_ in (0, 1):
+        x0 = W * 0.0 if s_ == 0 else W * 0.78
+        for r in range(7):
+            y = H * (0.08 + r * 0.11)
+            ctx.rectangle(x0, y + H * 0.09, W * 0.22, 10)
+            fill(ctx, hexc("4a3020"))
+            for k in range(6):
+                bw = W * 0.03
+                ctx.rectangle(x0 + 6 + k * (bw + 4), y + H * 0.02 + (k % 2) * 6, bw, H * 0.07)
+                fill(ctx, (hexc("6a2a1a"), hexc("3a4a2a"), hexc("5a4a2a"))[(k + r) % 3])
+    # dust in a shaft of light
+    poly(ctx, [(W * 0.35, 0), (W * 0.55, 0), (W * 0.75, H), (W * 0.35, H)])
+    fill(ctx, (1, 0.9, 0.7, 0.07))
+    for k in range(30):
+        x = W * 0.4 + ((k * 61 + t * 12) % (W * 0.3))
+        y = (k * 197 + t * 8 * (1 + k % 3)) % H
+        ctx.arc(x, y, 2 + k % 3, 0, TAU)
+        fill(ctx, (1, 0.9, 0.7, 0.35))
+    # table with the rolled / unrolled parchment
+    ctx.rectangle(0, H * 0.72, W, H)
+    fill(ctx, hexc("3a2414"))
+    if o.get("open"):
+        un = min(1.0, t * 0.35)
+        _pr_map(ctx, W * 0.2, H * 0.74, W * 0.6 * max(0.08, un), H * 0.18, t, {})
+    else:
+        rrect(ctx, W * 0.25, H * 0.76, W * 0.5, 60, 30)
+        fill(ctx, lin(0, H * 0.76, 0, H * 0.76 + 60, [(0, PR_PARCH[0]), (1, PR_PARCH[2])]))
+        ctx.rectangle(W * 0.48, H * 0.76, 20, 60)
+        fill(ctx, hexc("8a2a2a"))
+    if o.get("crate"):
+        rrect(ctx, W * 0.6, H * 0.6, W * 0.3, H * 0.14, 6)
+        fill(ctx, hexc("6a4a2a"))
+        for k in range(3):
+            ctx.rectangle(W * 0.6, H * 0.62 + k * H * 0.04, W * 0.3, 8)
+            fill(ctx, hexc("4a3018"))
+
+
+def sc_prship(ctx, t, o):
+    sky(ctx, hexc("3a6aa4"), hexc("e8e0cc"), H * 0.55)
+    clouds(ctx, t, 300, 5, (1, 1, 1, 0.7), 20, 0.9, 53.0)
+    ctx.rectangle(0, H * 0.55, W, H)
+    fill(ctx, lin(0, H * 0.55, 0, H, [(0, hexc("2a5a7a")), (1, hexc("0e2a3e"))]))
+    for k in range(30):
+        y = H * 0.56 + (k * 53) % int(H * 0.44)
+        x = (k * 157 - t * 40) % (W + 100) - 50
+        ctx.move_to(x, y)
+        ctx.curve_to(x + 20, y - 8, x + 40, y - 8, x + 60, y)
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(1, 1, 1, 0.35)
+        ctx.stroke()
+    # Ottoman galley: long hull, oars rowing, lateen sails with crescent flag
+    bob = 8 * math.sin(t * 1.2)
+    cx, cy = W * 0.5, H * 0.66 + bob
+    ctx.move_to(cx - 420, cy - 30)
+    ctx.curve_to(cx - 300, cy + 40, cx + 300, cy + 40, cx + 460, cy - 60)
+    ctx.line_to(cx + 380, cy - 20)
+    ctx.line_to(cx - 400, cy - 20)
+    ctx.close_path()
+    fill(ctx, lin(0, cy - 60, 0, cy + 40, [(0, hexc("8a4a22")), (1, hexc("4a2410"))]))
+    ctx.rectangle(cx - 380, cy - 30, 760, 10)
+    fill(ctx, hexc("c8a040"))
+    for k in range(14):
+        a = 0.5 + 0.35 * math.sin(t * 2.2 - k * 0.2)
+        x = cx - 330 + k * 50
+        ctx.move_to(x, cy - 10)
+        ctx.line_to(x - 40 * math.cos(a), cy + 90 * math.sin(a))
+        ctx.set_line_width(5)
+        ctx.set_source_rgba(0.35, 0.22, 0.1, 1)
+        ctx.stroke()
+    for mx, hh in ((cx - 60, 420), (cx + 180, 330)):
+        ctx.rectangle(mx - 7, cy - 20 - hh, 14, hh)
+        fill(ctx, hexc("4a2a14"))
+        sw = 14 * math.sin(t * 1.5)
+        poly(ctx, [(mx - 180, cy - 40 - hh * 0.2), (mx + 20, cy - 20 - hh), (mx + 60 + sw, cy - 60 - hh * 0.25)])
+        fill(ctx, hexc("f0e8d8"))
+        ctx.move_to(mx - 180, cy - 40 - hh * 0.2)
+        ctx.line_to(mx + 20, cy - 20 - hh)
+        ctx.set_line_width(5)
+        ctx.set_source_rgba(0.4, 0.25, 0.12, 1)
+        ctx.stroke()
+    fx, fy = cx - 53, cy - 460
+    ctx.rectangle(fx, fy, 70 + 6 * math.sin(t * 5), 44)
+    fill(ctx, hexc("c8202a"))
+    ctx.arc(fx + 28, fy + 22, 12, 0, TAU)
+    fill(ctx, hexc("ffffff"))
+    ctx.arc(fx + 33, fy + 22, 10, 0, TAU)
+    fill(ctx, hexc("c8202a"))
+
+
+def sc_price(ctx, t, o):
+    sky(ctx, hexc("3a5a8a"), hexc("dce8f0"), H * 0.55)
+    ctx.rectangle(0, H * 0.55, W, H)
+    fill(ctx, lin(0, H * 0.55, 0, H, [(0, hexc("2a4a6a")), (1, hexc("0e2030"))]))
+    # ice cliffs of Antarctica
+    ctx.move_to(-20, H * 0.6)
+    for j in range(12):
+        ctx.line_to(-20 + j * (W + 40) / 11, H * (0.42 + 0.03 * math.sin(j * 1.9)))
+    ctx.line_to(W + 20, H * 0.62)
+    ctx.close_path()
+    fill(ctx, lin(0, H * 0.4, 0, H * 0.62, [(0, hexc("ffffff")), (1, hexc("a8c8e0"))]))
+    for j in range(14):
+        x = W * j / 13
+        ctx.move_to(x, H * 0.46)
+        ctx.line_to(x + 10, H * 0.6)
+        ctx.set_line_width(3)
+        ctx.set_source_rgba(0.5, 0.7, 0.85, 0.6)
+        ctx.stroke()
+    # icebergs drifting
+    for k in range(3):
+        x = (W * (0.2 + k * 0.33) + t * 10 * (k + 1)) % (W + 200) - 100
+        poly(ctx, [(x - 80, H * 0.72), (x - 40, H * 0.64), (x + 30, H * 0.66), (x + 90, H * 0.72)])
+        fill(ctx, hexc("eef6fc"))
+    # snowfall
+    for k in range(60):
+        x = (k * 97 + t * 20) % W
+        y = (k * 211 + t * 60 * (1 + k % 3)) % H
+        ctx.arc(x, y, 2 + k % 3, 0, TAU)
+        fill(ctx, (1, 1, 1, 0.7))
+
+
+SCENES_PR = {"prmap": sc_prmap, "prpalace": sc_prpalace, "prlibrary": sc_prlibrary, "prship": sc_prship, "price": sc_price}
+
+
+
 SCENES = {"island": sc_island, "harbour": sc_harbour, "hill": sc_hill, "deck": sc_deck, "jetty": sc_jetty,
           "kitchen": sc_kitchen, "tower": sc_tower, "gate": sc_gate, "black": sc_black}
 SCENES.update(SCENES_P2)
@@ -8080,6 +8423,7 @@ SCENES.update(SCENES_GT)
 SCENES.update(SCENES_NZ)
 SCENES.update(SCENES_TC)
 SCENES.update(SCENES_SH)
+SCENES.update(SCENES_PR)
 
 
 def render(scene, t, cam=(0.0, 0.0, 1.0, 0.0), actors=(), opts=None, snow=False):

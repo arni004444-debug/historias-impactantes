@@ -18,6 +18,12 @@
     "media_id": "17882306796576657",
     "comment_a": "17953808568069811",
     "comment_b": "17890496481511023"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "part2": {
@@ -29,6 +35,13 @@
    "options": {
     "A": "Mueves una piedra",
     "B": "Por qué lo construyeron"
+   },
+   "branch": "A",
+   "published": "2027-01-01 13:51",
+   "instagram": {
+    "media_id": "17928509331221920",
+    "comment_a": "18034442282929287",
+    "comment_b": "17979980433236869"
    }
   },
   "final": {
@@ -38,7 +51,7 @@
    },
    "publish_at": "2027-01-01 21:30 Europe/Madrid"
   },
-  "last_part_published": 1,
+  "last_part_published": 2,
   "finished": false
  },
  "finished_stories": [
@@ -246,6 +259,12 @@
    "url_sha": "710abca915016fb001afc40fcbaadf0c9d23b942",
    "path": "stories/stonehenge/p1/yt.mp4",
    "title": "Las piedras viajeras — Parte 1 | ¿Qué harías tú? 🪨 #shorts"
+  },
+  {
+   "item": "stonehenge p2a",
+   "url_sha": "25feeed913c64b22636fc43ba1fd1fd5ca99d79a",
+   "path": "stories/stonehenge/p2a/yt.mp4",
+   "title": "Las piedras viajeras — Parte 2 | ¿Qué harías tú? 🪨 #shorts"
   }
  ],
  "previous_story": {

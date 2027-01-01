@@ -1,70 +1,39 @@
 {
  "current_story": {
-  "id": "stonehenge",
-  "title": "Las piedras viajeras",
-  "subtitle": "INGLATERRA · 1923",
+  "id": "pirireis",
+  "title": "El mapa del almirante",
+  "subtitle": "ESTAMBUL · 1929",
   "parts_planned": 3,
-  "url_sha": "25feeed913c64b22636fc43ba1fd1fd5ca99d79a",
+  "url_sha": "589901701add20e51866a89dfb69325074e33684",
   "part1": {
-   "folder": "stories/stonehenge/p1",
-   "url_sha": "710abca915016fb001afc40fcbaadf0c9d23b942",
-   "publish_at": "2026-12-31 21:30 Europe/Madrid",
+   "folder": "stories/pirireis/p1",
+   "url_sha": "589901701add20e51866a89dfb69325074e33684",
+   "publish_at": "2027-01-02 14:00 Europe/Madrid",
    "options": {
-    "A": "Viajas a Gales",
-    "B": "Cómo las trajeron"
-   },
-   "published": "2026-12-31 21:21",
-   "instagram": {
-    "media_id": "17882306796576657",
-    "comment_a": "17953808568069811",
-    "comment_b": "17890496481511023"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "Lees las notas",
+    "B": "Lo comparas"
    }
   },
   "part2": {
    "folders": {
-    "A": "stories/stonehenge/p2a",
-    "B": "stories/stonehenge/p2b"
+    "A": "stories/pirireis/p2a",
+    "B": "stories/pirireis/p2b"
    },
-   "publish_at": "2027-01-01 14:00 Europe/Madrid",
+   "publish_at": "2027-01-02 21:30 Europe/Madrid",
    "options": {
-    "A": "Mueves una piedra",
-    "B": "Por qué lo construyeron"
-   },
-   "branch": "A",
-   "published": "2027-01-01 13:51",
-   "instagram": {
-    "media_id": "17928509331221920",
-    "comment_a": "18034442282929287",
-    "comment_b": "17979980433236869"
-   },
-   "winner": "A",
-   "votes": {
-    "A": 0,
-    "B": 0,
-    "rule": "sin votos -> A"
+    "A": "El mapa de Colón",
+    "B": "Lo que hay al sur"
    }
   },
   "final": {
    "folders": {
-    "A": "stories/stonehenge/p3a",
-    "B": "stories/stonehenge/p3b"
+    "A": "stories/pirireis/p3a",
+    "B": "stories/pirireis/p3b"
    },
-   "publish_at": "2027-01-01 21:30 Europe/Madrid",
-   "branch": "A",
-   "published": "2027-01-01 21:21",
-   "instagram": {
-    "media_id": "18345850015273879",
-    "comment_close": "18112981844566467"
-   }
+   "publish_at": "2027-01-03 14:00 Europe/Madrid"
   },
-  "last_part_published": 3,
-  "finished": true
+  "last_part_published": 0,
+  "finished": false
  },
  "finished_stories": [
   "mary-celeste",
@@ -287,23 +256,24 @@
   }
  ],
  "previous_story": {
-  "id": "terracota",
-  "title": "El ejército bajo tierra",
-  "subtitle": "CHINA · 1974",
+  "id": "stonehenge",
+  "title": "Las piedras viajeras",
+  "subtitle": "INGLATERRA · 1923",
   "parts_planned": 3,
-  "url_sha": "83619d5410cc84b6a46b574441c42c35829a83d4",
+  "url_sha": "25feeed913c64b22636fc43ba1fd1fd5ca99d79a",
   "part1": {
-   "folder": "stories/terracota/p1",
-   "publish_at": "2026-12-30 14:00 Europe/Madrid",
+   "folder": "stories/stonehenge/p1",
+   "url_sha": "710abca915016fb001afc40fcbaadf0c9d23b942",
+   "publish_at": "2026-12-31 21:30 Europe/Madrid",
    "options": {
-    "A": "Sigues excavando",
-    "B": "Buscas a quién protegía"
+    "A": "Viajas a Gales",
+    "B": "Cómo las trajeron"
    },
-   "published": "2026-12-30 13:51",
+   "published": "2026-12-31 21:21",
    "instagram": {
-    "media_id": "17919117369569706",
-    "comment_a": "18179667967459655",
-    "comment_b": "18137958826796763"
+    "media_id": "17882306796576657",
+    "comment_a": "17953808568069811",
+    "comment_b": "17890496481511023"
    },
    "winner": "A",
    "votes": {
@@ -314,20 +284,20 @@
   },
   "part2": {
    "folders": {
-    "A": "stories/terracota/p2a",
-    "B": "stories/terracota/p2b"
+    "A": "stories/stonehenge/p2a",
+    "B": "stories/stonehenge/p2b"
    },
-   "publish_at": "2026-12-30 21:30 Europe/Madrid",
+   "publish_at": "2027-01-01 14:00 Europe/Madrid",
    "options": {
-    "A": "Pides abrir la tumba",
-    "B": "La estudias sin tocarla"
+    "A": "Mueves una piedra",
+    "B": "Por qué lo construyeron"
    },
    "branch": "A",
-   "published": "2026-12-30 21:21",
+   "published": "2027-01-01 13:51",
    "instagram": {
-    "media_id": "18027013130957599",
-    "comment_a": "18097702772200985",
-    "comment_b": "18181788346457043"
+    "media_id": "17928509331221920",
+    "comment_a": "18034442282929287",
+    "comment_b": "17979980433236869"
    },
    "winner": "A",
    "votes": {
@@ -338,15 +308,15 @@
   },
   "final": {
    "folders": {
-    "A": "stories/terracota/p3a",
-    "B": "stories/terracota/p3b"
+    "A": "stories/stonehenge/p3a",
+    "B": "stories/stonehenge/p3b"
    },
-   "publish_at": "2026-12-31 14:00 Europe/Madrid",
+   "publish_at": "2027-01-01 21:30 Europe/Madrid",
    "branch": "A",
-   "published": "2026-12-31 13:51",
+   "published": "2027-01-01 21:21",
    "instagram": {
-    "media_id": "18002550020834800",
-    "comment_close": "18108785315562674"
+    "media_id": "18345850015273879",
+    "comment_close": "18112981844566467"
    }
   },
   "last_part_published": 3,

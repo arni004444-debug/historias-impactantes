@@ -42,6 +42,12 @@
     "media_id": "17928509331221920",
     "comment_a": "18034442282929287",
     "comment_b": "17979980433236869"
+   },
+   "winner": "A",
+   "votes": {
+    "A": 0,
+    "B": 0,
+    "rule": "sin votos -> A"
    }
   },
   "final": {
@@ -49,10 +55,16 @@
     "A": "stories/stonehenge/p3a",
     "B": "stories/stonehenge/p3b"
    },
-   "publish_at": "2027-01-01 21:30 Europe/Madrid"
+   "publish_at": "2027-01-01 21:30 Europe/Madrid",
+   "branch": "A",
+   "published": "2027-01-01 21:21",
+   "instagram": {
+    "media_id": "18345850015273879",
+    "comment_close": "18112981844566467"
+   }
   },
-  "last_part_published": 2,
-  "finished": false
+  "last_part_published": 3,
+  "finished": true
  },
  "finished_stories": [
   "mary-celeste",
@@ -67,7 +79,8 @@
   "moais",
   "gobekli",
   "nazca",
-  "terracota"
+  "terracota",
+  "stonehenge"
  ],
  "schedule": [
   "14:00 Europe/Madrid",
@@ -265,6 +278,12 @@
    "url_sha": "25feeed913c64b22636fc43ba1fd1fd5ca99d79a",
    "path": "stories/stonehenge/p2a/yt.mp4",
    "title": "Las piedras viajeras — Parte 2 | ¿Qué harías tú? 🪨 #shorts"
+  },
+  {
+   "item": "stonehenge p3a FINAL",
+   "url_sha": "25feeed913c64b22636fc43ba1fd1fd5ca99d79a",
+   "path": "stories/stonehenge/p3a/yt.mp4",
+   "title": "Las piedras viajeras — FINAL | El misterio real de Stonehenge 🪨 #shorts"
   }
  ],
  "previous_story": {

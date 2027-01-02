@@ -12,6 +12,12 @@
    "options": {
     "A": "Lees las notas",
     "B": "Lo comparas"
+   },
+   "published": "2027-01-02 13:51",
+   "instagram": {
+    "media_id": "18041765930906706",
+    "comment_a": "18134451256927442",
+    "comment_b": "18083887445775048"
    }
   },
   "part2": {
@@ -32,7 +38,7 @@
    },
    "publish_at": "2027-01-03 14:00 Europe/Madrid"
   },
-  "last_part_published": 0,
+  "last_part_published": 1,
   "finished": false
  },
  "finished_stories": [
@@ -247,6 +253,12 @@
    "url_sha": "25feeed913c64b22636fc43ba1fd1fd5ca99d79a",
    "path": "stories/stonehenge/p3a/yt.mp4",
    "title": "Las piedras viajeras — FINAL | El misterio real de Stonehenge 🪨 #shorts"
+  },
+  {
+   "item": "pirireis p1",
+   "url_sha": "589901701add20e51866a89dfb69325074e33684",
+   "path": "stories/pirireis/p1/yt.mp4",
+   "title": "El mapa del almirante — Parte 1 | ¿Qué harías tú? 🗺️ #shorts"
   }
  ],
  "previous_story": {

@@ -123,12 +123,6 @@
  "story_finished": true,
  "youtube_queue": [
   {
-   "item": "voynich p3a FINAL",
-   "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
-   "path": "stories/voynich/p3a/yt.mp4",
-   "title": "El libro que nadie puede leer — FINAL | El misterio real del manuscrito Voynich 📜 #shorts"
-  },
-  {
    "item": "piedras p1",
    "url_sha": "a994f5ee6e6acce4229b821e9900b3672f256260",
    "path": "stories/piedras/p1/yt.mp4",
@@ -430,6 +424,14 @@
    "title": "El libro que nadie puede leer — Parte 2 | ¿Qué harías tú? 📜 #shorts",
    "video_id": "bxm6QUOy4kY",
    "uploaded": "2027-01-01 09:06"
+  },
+  {
+   "item": "voynich p3a FINAL",
+   "url_sha": "40557efde029b84a91951c4dc7e0268ba9520dc9",
+   "path": "stories/voynich/p3a/yt.mp4",
+   "title": "El libro que nadie puede leer — FINAL | El misterio real del manuscrito Voynich 📜 #shorts",
+   "video_id": "MunOsXgpOhw",
+   "uploaded": "2027-01-02 09:06"
   }
  ]
 }
